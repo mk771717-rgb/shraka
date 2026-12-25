@@ -1,1535 +1,971 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة أرباح مشروع اللاندسكيب - محمد خالد ومحمد خميس</title>
-    <!-- خط Cairo العربي -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            box-sizing: border-box;
-        }
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #f1f5f9;
-            font-family: 'Cairo', 'sans-serif';
-            -webkit-tap-highlight-color: transparent;
-        }
-        .tab-active {
-            border-bottom: 3px solid #059669;
-            color: #059669;
-            font-weight: 800;
-            background-color: #ecfdf5;
-        }
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-    </style>
-</head>
-<body class="text-slate-800 pb-16 min-h-screen flex flex-col">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>حاسبة أرباح مشروع اللاندسكيب - Landy</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --primary: #146c43;
+      --primary-dark: #0d4d30;
+      --primary-soft: #e6f3ec;
+      --accent: #0d6efd;
+      --accent-soft: #e7f1ff;
+      --warn: #997404;
+      --warn-soft: #fff3cd;
+      --danger: #b02a37;
+      --danger-soft: #f8d7da;
+      --text: #1c2420;
+      --muted: #607068;
+      --border: #dce5e0;
+      --radius: 16px;
+    }
 
-    <!-- شريط وضع المشاهدة فقط (يظهر لخميس فقط عند الفتح بالرابط الخاص ?mode=view) -->
-    <div id="view-only-banner" class="hidden bg-blue-900 text-white px-4 py-2.5 text-xs sm:text-sm font-bold border-b border-blue-700 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="bg-blue-500/30 border border-blue-400/40 p-1 rounded-lg">
-                    <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                </span>
-                <span>وضع المشاهدة فقط — الحسابات تتحدث تلقائياً من عند محمد خالد</span>
-            </div>
-            <button type="button" id="btn-manual-refresh" class="bg-blue-700 hover:bg-blue-600 active:scale-95 transition px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 border border-blue-500/50">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span>تحديث البيانات</span>
-            </button>
-        </div>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(20, 108, 67, 0.16);
+      margin-bottom: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .hero-sub {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      max-width: 100%;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-light { background: #fff; color: var(--primary-dark); }
+    .btn-blue { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 10px; }
+
+    .view-banner {
+      background: #1d2939;
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+    }
+
+    .stat-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-value { font-size: 1.12rem; font-weight: 800; margin-top: 2px; }
+    .stat-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e6ece9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .person-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed #edf2ef;
+    }
+
+    .kv:last-child { border-bottom: none; }
+
+    .net-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .net-box.negative {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .absence-box {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1 1 150px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .villa-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #eef2f0;
+      flex-wrap: wrap;
+    }
+
+    .villa-item:last-child { border-bottom: none; }
+
+    .villa-name { font-weight: 800; font-size: 0.92rem; }
+    .villa-price { font-size: 0.8rem; color: var(--muted); }
+
+    .status-paid {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .status-unpaid {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5ece8;
+      font-size: 0.82rem;
+    }
+
+    .log-item:last-child { border-bottom: none; }
+
+    .footer-credit {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 14px 6px 24px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden-view-only { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="viewBanner" class="view-banner">
+      <span>وضع المشاهدة فقط (خاص بـ محمد خميس) — التحديث لحظي من عند محمد خالد</span>
     </div>
 
-    <!-- الهيدر العلوي -->
-    <header id="main-header" class="bg-gradient-to-l from-emerald-900 via-emerald-700 to-emerald-600 text-white shadow-md sticky top-0 z-30 w-full overflow-hidden">
-        <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0 max-w-full">
-                <div class="bg-white/15 p-2 rounded-xl backdrop-blur-sm shrink-0">
-                    <svg class="w-6 h-6 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L4 14h5l-3 6h12l-3-6h5L12 3z" />
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-base sm:text-xl font-black tracking-tight leading-tight">حاسبة اللاندسكيب</h1>
-                        <!-- مؤشر حالة المزامنة اللحظية -->
-                        <span id="sync-badge" class="inline-flex items-center gap-1 bg-emerald-950/40 border border-emerald-400/30 px-2 py-0.5 rounded-full text-[10px] font-bold text-emerald-100 whitespace-nowrap">
-                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span id="sync-text">جاري الاتصال...</span>
-                        </span>
-                    </div>
-                    <p class="text-emerald-100 text-[11px] sm:text-xs font-semibold leading-snug">محمد خالد (60%) • محمد خميس (40%) • نظام 4 زيارات شهرياً</p>
-                </div>
-            </div>
-            
-            <!-- أزرار الهيدر -->
-            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap w-full sm:w-auto justify-start sm:justify-end">
-                <!-- زر نسخ رابط خميس (يظهر للمدير محمد خالد فقط) -->
-                <button type="button" id="btn-share-khamis-link" class="admin-only flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-500 text-white active:scale-95 transition px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold shadow-sm border border-blue-400/30 flex-1 sm:flex-none whitespace-nowrap">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                    </svg>
-                    <span>لينك خميس (مشاهدة فقط)</span>
-                </button>
-
-                <!-- زر تقرير الواتساب -->
-                <button type="button" id="btn-whatsapp-report" class="flex items-center justify-center gap-1 bg-white text-emerald-800 hover:bg-emerald-50 active:scale-95 transition px-2.5 sm:px-3 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold shadow-sm flex-1 sm:flex-none whitespace-nowrap">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                    </svg>
-                    <span>تقرير واتساب</span>
-                </button>
-
-                <!-- زر تصفير الشهر (للمدير فقط) -->
-                <button type="button" id="btn-open-reset" class="admin-only flex items-center justify-center bg-emerald-950/40 hover:bg-emerald-950/60 text-white border border-emerald-400/30 active:scale-95 transition p-2 rounded-xl shrink-0" title="تصفير الشهر">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                </button>
-            </div>
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>حاسبة أرباح مشروع اللاندسكيب</h1>
+          <div class="hero-sub">محمد خالد (60%) • محمد خميس (40%) • العامل (1,000 ج / 4 زيارات)</div>
         </div>
+        <div class="sync-badge">
+          <span class="dot" id="syncDot"></span>
+          <span id="syncText">متصل بـ Firebase</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-blue hidden-view-only" id="btnCopyKhamisLink" type="button">
+          لينك خميس (مشاهدة فقط)
+        </button>
+        <button class="btn btn-light" id="btnWhatsapp" type="button">
+          تقرير واتساب
+        </button>
+        <button class="btn btn-ghost hidden-view-only" id="btnResetMonth" type="button">
+          تصفير الشهر
+        </button>
+      </div>
     </header>
 
-    <main class="max-w-4xl w-full mx-auto px-4 pt-5 space-y-4 flex-1">
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <div class="stat-label">إجمالي التحصيل الحالي</div>
+          <div style="font-size:1.25rem; font-weight:800;">
+            <span id="collectedTotal">0</span> جنيه من أصل <span id="expectedTotal">13,000</span> جنيه
+          </div>
+        </div>
+        <span class="pill" id="paidCountPill">0 من 9 فيلل دفعت</span>
+      </div>
 
-        <!-- 1. بطاقة ملخص التحصيل -->
-        <section aria-label="ملخص التحصيل" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-            <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
-                <div>
-                    <span class="text-xs font-bold text-slate-400 block">إجمالي التحصيل الحالي</span>
-                    <div class="flex items-baseline gap-2 mt-0.5">
-                        <span id="dash-collected" class="text-3xl sm:text-4xl font-black text-emerald-600">0</span>
-                        <span class="text-xs sm:text-sm font-semibold text-slate-500">جنيه من أصل <strong id="dash-target" class="text-slate-800">13,000</strong> جنيه</span>
-                    </div>
-                </div>
-                <span id="dash-villas-count" class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-extrabold border border-emerald-200">
-                    0 من 9 فيلل دفعت
-                </span>
-            </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
 
-            <!-- شريط التقدم -->
-            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5 border border-slate-200/60">
-                <div id="dash-progress-bar" class="bg-gradient-to-l from-emerald-500 to-emerald-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
+      <div id="coverageAlert" class="alert-warn"></div>
 
-            <!-- شارة تغطية مستحق العامل الفعلي والمصاريف -->
-            <div id="coverage-alert" class="mt-3 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 flex items-center gap-2 text-xs">
-                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span id="coverage-text" class="text-amber-800 font-bold">متبقي 1,000 ج لتغطية مستحق العامل والمصاريف قبل بدء توزيع الأرباح</span>
-            </div>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">صافي الربح القابل للتوزيع</div>
+          <div class="stat-value" id="distributableProfit">0 ج</div>
+          <div class="stat-sub" id="expensesSummary">مصاريف: 0 ج</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">المتوقع لو الكل دفع</div>
+          <div class="stat-value">12,000 ج</div>
+          <div class="stat-sub">7,200 خالد • 4,800 خميس</div>
+        </div>
+      </div>
+    </section>
 
-            <!-- صافي الربح الحالي والمتوقع -->
-            <div class="grid grid-cols-2 gap-3 mt-4 pt-3.5 border-t border-slate-100">
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                    <span class="text-[11px] text-slate-500 block font-bold">صافي الربح القابل للتوزيع:</span>
-                    <strong id="dash-net-profit" class="text-lg sm:text-xl font-black text-slate-800">0 ج</strong>
-                </div>
-                <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
-                    <span class="text-[11px] text-emerald-700 block font-bold">المتوقع لو الكل دفع:</span>
-                    <div class="flex items-baseline gap-1.5 flex-wrap">
-                        <strong id="dash-expected-profit" class="text-lg sm:text-xl font-black text-emerald-700">12,000 ج</strong>
-                        <span id="dash-expected-split" class="text-[11px] font-bold text-emerald-600">(7,200 / 4,800)</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="people-grid">
+      <!-- محمد خالد -->
+      <div class="card">
+        <div class="person-header">
+          <strong>محمد خالد (أنا)</strong>
+          <span class="pill">نسبته 60%</span>
+        </div>
+        <div class="kv"><span>نصيبه قبل الغياب:</span><strong id="khaledShare">0 ج</strong></div>
+        <div class="kv"><span>خصم الغياب:</span><strong id="khaledAbsenceCut">0 ج</strong></div>
+        <div class="kv"><span>سُلف مسحوبة:</span><strong id="khaledAdvances">0 ج</strong></div>
 
-        <!-- 2. بطاقات الشريكين والعامل مع عدادات الغياب (نظام 4 زيارات شهرياً) -->
-        <section aria-label="توزيع الأرباح والمستحقات" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            
-            <!-- بطاقة محمد خالد (60%) -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-100 text-emerald-800">نسبته 60%</span>
-                    </div>
-                    <h2 id="p1-card-title" class="text-lg font-black text-slate-800 mb-3">محمد خالد (أنا)</h2>
-                    
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-600">
-                            <span>نصيبه قبل الغياب:</span>
-                            <span id="p1-gross" class="font-bold text-slate-800">0 ج</span>
-                        </div>
-
-                        <!-- عداد أيام الغياب لمحمد خالد -->
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">أيام الغياب</span>
-                                <span class="text-[11px] font-bold text-slate-500"><span id="p1-absence-days">0</span> من 4 زيارات</span>
-                            </div>
-                            <div class="admin-only flex items-center gap-1.5">
-                                <button type="button" data-action="change-absence" data-person="p1" data-delta="-1" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">-</button>
-                                <span id="p1-absence-badge" class="w-6 text-center font-black text-sm text-slate-800">0</span>
-                                <button type="button" data-action="change-absence" data-person="p1" data-delta="1" class="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">+</button>
-                            </div>
-                        </div>
-
-                        <div id="p1-absence-ded-row" class="flex justify-between text-rose-600">
-                            <span>خصم الغياب (<span id="p1-absence-count-lbl">0</span> يوم):</span>
-                            <span id="p1-absence-deduction" class="font-bold">- 0 ج</span>
-                        </div>
-
-                        <div class="flex justify-between text-rose-600">
-                            <span>السُلف المسحوبة:</span>
-                            <span id="p1-advances" class="font-bold">- 0 ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-baseline">
-                    <span class="text-xs font-bold text-slate-500">الصافي المستحق:</span>
-                    <span id="p1-net" class="text-2xl font-black text-emerald-600">0 ج</span>
-                </div>
-            </div>
-
-            <!-- بطاقة محمد خميس (40%) -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-100 text-blue-800">نسبته 40%</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h2 id="p2-card-title" class="text-lg font-black text-slate-800">محمد خميس</h2>
-                        <button type="button" id="btn-open-payout" class="admin-only bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold px-3 py-2 rounded-xl flex items-center gap-1 shadow-sm active:scale-95 transition">
-                            <span>+ تسليم فلوس لخميس</span>
-                        </button>
-                    </div>
-                    
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-600">
-                            <span>نصيبه قبل الغياب:</span>
-                            <span id="p2-gross" class="font-bold text-slate-800">0 ج</span>
-                        </div>
-
-                        <!-- عداد أيام الغياب لمحمد خميس -->
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">أيام الغياب</span>
-                                <span class="text-[11px] font-bold text-slate-500"><span id="p2-absence-days">0</span> من 4 زيارات</span>
-                            </div>
-                            <div class="admin-only flex items-center gap-1.5">
-                                <button type="button" data-action="change-absence" data-person="p2" data-delta="-1" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">-</button>
-                                <span id="p2-absence-badge" class="w-6 text-center font-black text-sm text-slate-800">0</span>
-                                <button type="button" data-action="change-absence" data-person="p2" data-delta="1" class="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">+</button>
-                            </div>
-                        </div>
-
-                        <div id="p2-absence-ded-row" class="flex justify-between text-rose-600">
-                            <span>خصم الغياب (<span id="p2-absence-count-lbl">0</span> يوم):</span>
-                            <span id="p2-absence-deduction" class="font-bold">- 0 ج</span>
-                        </div>
-
-                        <div class="flex justify-between text-emerald-700">
-                            <span>الفلوس اللي استلمها:</span>
-                            <span id="p2-payouts" class="font-bold">- 0 ج</span>
-                        </div>
-                        <div id="p2-adv-row" class="flex justify-between text-rose-600 hidden">
-                            <span>السُلف المسحوبة:</span>
-                            <span id="p2-advances" class="font-bold">- 0 ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-100">
-                    <div class="flex justify-between items-baseline">
-                        <span id="p2-net-label" class="text-xs font-bold text-slate-500">الباقي لخميس:</span>
-                        <span id="p2-net" class="text-2xl font-black text-blue-600">0 ج</span>
-                    </div>
-                    <p id="p2-overpaid-note" class="hidden mt-1.5 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
-                        مقدم / زيادة مع خميس — هتتخصم تلقائياً لما باقي الفيلل تدفع
-                    </p>
-                </div>
-
-                <!-- سجل الدفعات المُسلّمة لخميس -->
-                <div class="mt-3 pt-3 border-t border-slate-100">
-                    <button type="button" id="btn-toggle-history" class="w-full flex items-center justify-between text-xs font-extrabold text-slate-600 hover:text-blue-600 transition py-1">
-                        <span>سجل الدفعات المُسلّمة (<span id="p2-payout-count">0</span>)</span>
-                        <svg id="p2-history-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div id="p2-payout-history" class="mt-2 space-y-1.5 max-h-44 overflow-y-auto">
-                        <!-- يتم توليد سجل الدفعات هنا -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- بطاقة العامل (1,000 ج) -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-center mb-3">
-                        <div class="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-100 text-amber-800">اليوم = 250 ج</span>
-                    </div>
-                    <h2 class="text-lg font-black text-slate-800 mb-3">العامل</h2>
-                    
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-600">
-                            <span>الراتب الأساسي:</span>
-                            <span id="worker-salary-display" class="font-bold text-slate-800">1,000 ج</span>
-                        </div>
-
-                        <!-- عداد أيام الغياب للعامل -->
-                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-extrabold text-slate-700 block">أيام الغياب</span>
-                                <span class="text-[11px] font-bold text-slate-500"><span id="worker-absence-days">0</span> من 4 زيارات</span>
-                            </div>
-                            <div class="admin-only flex items-center gap-1.5">
-                                <button type="button" data-action="change-absence" data-person="worker" data-delta="-1" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">-</button>
-                                <span id="worker-absence-badge" class="w-6 text-center font-black text-sm text-slate-800">0</span>
-                                <button type="button" data-action="change-absence" data-person="worker" data-delta="1" class="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 active:scale-95 font-black text-base flex items-center justify-center shadow-sm transition">+</button>
-                            </div>
-                        </div>
-
-                        <div class="flex justify-between text-rose-600">
-                            <span>خصم الغياب (<span id="worker-absence-count-lbl">0</span> يوم):</span>
-                            <span id="worker-absence-deduction" class="font-bold">- 0 ج</span>
-                        </div>
-
-                        <div class="flex justify-between text-slate-600">
-                            <span>المستحق بعد الغياب:</span>
-                            <span id="worker-effective-salary" class="font-bold text-slate-800">1,000 ج</span>
-                        </div>
-
-                        <div class="flex justify-between text-rose-600">
-                            <span>السُلف المسحوبة:</span>
-                            <span id="worker-advances" class="font-bold">- 0 ج</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-baseline">
-                    <span class="text-xs font-bold text-slate-500">الباقي له دلوقتي:</span>
-                    <span id="worker-net" class="text-2xl font-black text-amber-600">1,000 ج</span>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- 3. التبويبات الرئيسية (الفيلل / السُلف والمصاريف) -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-            <div class="flex border-b border-slate-200 bg-slate-50">
-                <button type="button" id="tab-btn-villas" class="flex-1 py-3.5 px-3 text-center text-sm tab-active flex items-center justify-center gap-2 transition">
-                    <span>الفيلل (<span id="tab-villas-badge">0/9</span>)</span>
-                </button>
-                <button type="button" id="tab-btn-finance" class="flex-1 py-3.5 px-3 text-center text-sm font-bold text-slate-500 hover:text-slate-800 flex items-center justify-center gap-2 transition">
-                    <span>السُلف والمصاريف (<span id="tab-finance-badge">0</span>)</span>
-                </button>
-            </div>
-
-            <!-- القسم الأول: قائمة الفيلل -->
-            <div id="section-villas" class="p-4 sm:p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h3 class="font-black text-slate-800 text-base sm:text-lg">قائمة الفيلل والاشتراكات</h3>
-                        <p id="villas-subtitle" class="text-xs text-slate-500">اضغط على زر الدفع لأي فيلا لحساب الأرباح تلقائياً</p>
-                    </div>
-                    <button type="button" id="btn-open-add-villa" class="admin-only bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 transition">
-                        <span>+ إضافة فيلا</span>
-                    </button>
-                </div>
-
-                <!-- شبكة بطاقات الفيلل -->
-                <div id="villas-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- يتم توليد البطاقات هنا عبر JS -->
-                </div>
-            </div>
-
-            <!-- القسم الثاني: السُلف والمصاريف -->
-            <div id="section-finance" class="p-4 sm:p-6 hidden space-y-6">
-                
-                <!-- قسم السُلف -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                    <h3 class="font-extrabold text-slate-800 mb-3 text-sm sm:text-base">
-                        سجل السُلف (تُخصم تلقائياً من صاحبها)
-                    </h3>
-                    <form id="form-add-advance" class="admin-only grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">مين خد السُلفة؟</label>
-                            <select id="adv-person" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                                <option value="p1">محمد خالد (60%)</option>
-                                <option value="p2">محمد خميس (40%)</option>
-                                <option value="worker">العامل</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (جنيه)</label>
-                            <input type="number" id="adv-amount" min="1" step="any" required placeholder="مثال: 500" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">ملاحظة (اختياري)</label>
-                            <input type="text" id="adv-note" placeholder="مثال: سُلفة شخصية" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div class="flex items-end">
-                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm active:scale-95 transition">
-                                خصم السُلفة
-                            </button>
-                        </div>
-                    </form>
-
-                    <!-- قائمة السُلف المسجلة -->
-                    <div id="advances-list" class="space-y-2"></div>
-                </div>
-
-                <!-- مصاريف التشغيل العامة -->
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                    <h3 class="font-extrabold text-slate-800 mb-1 text-sm sm:text-base">
-                        مصاريف تشغيل عامة (تُخصم قبل توزيع الأرباح)
-                    </h3>
-                    <p class="text-xs text-slate-500 mb-3">مثل: بنزين، سماد، مبيدات، صيانة معدات...</p>
-
-                    <form id="form-add-expense" class="admin-only grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">بند المصروف</label>
-                            <input type="text" id="exp-title" required placeholder="مثال: بنزين ومبيدات" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ (جنيه)</label>
-                            <input type="number" id="exp-amount" min="1" step="any" required placeholder="مثال: 300" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div class="flex items-end">
-                            <button type="submit" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm active:scale-95 transition">
-                                إضافة مصروف
-                            </button>
-                        </div>
-                    </form>
-
-                    <!-- قائمة المصروفات المسجلة -->
-                    <div id="expenses-list" class="space-y-2"></div>
-                </div>
-
-            </div>
+        <div class="absence-box">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700;">أيام الغياب</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="khaledAbsenceLabel">0 من 4 زيارات</div>
+          </div>
+          <div class="stepper hidden-view-only">
+            <button type="button" onclick="changeAbsence('khaled', -1)">-</button>
+            <strong id="khaledAbsenceNum">0</strong>
+            <button type="button" onclick="changeAbsence('khaled', 1)">+</button>
+          </div>
         </div>
 
-    </main>
-
-    <!-- الفوتر (حقوق التصميم والتنفيذ) -->
-    <footer class="max-w-4xl w-full mx-auto px-4 mt-8 text-center">
-        <p class="text-xs font-bold text-slate-500 bg-white/80 inline-block px-4 py-2 rounded-full border border-slate-200/80 shadow-sm">
-            فكرة وتنفيذ م/ محمد خالد
-        </p>
-    </footer>
-
-    <!-- نافذة مشاركة رابط خميس (View-Only Link Modal) -->
-    <div id="share-link-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-            <div class="flex justify-between items-center mb-3">
-                <div class="flex items-center gap-2">
-                    <div class="bg-blue-100 text-blue-700 p-2 rounded-xl">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-black text-slate-800">رابط المشاهدة لمحمد خميس</h3>
-                </div>
-                <button type="button" id="btn-close-share-link" class="text-slate-400 hover:text-slate-600 p-1.5 text-lg font-bold">✕</button>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">
-                ابعت اللينك ده لخميس على واتساب؛ هيفتحله الحسابات لحظة بلحظة أول ما تعدل أي حاجة من عندك، ومش هيقدر يغير أو يمسح أي رقم.
-            </p>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 mb-4">
-                <input type="text" id="khamis-link-input" readonly dir="ltr" class="w-full bg-transparent text-xs font-mono text-slate-700 focus:outline-none select-all">
-            </div>
-            <div class="flex gap-2">
-                <button type="button" id="btn-copy-khamis-link" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-1.5">
-                    <span>نسخ اللينك</span>
-                </button>
-                <button type="button" id="btn-done-share-link" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إغلاق</button>
-            </div>
+        <div class="net-box" id="khaledNetBox">
+          <span>الصافي ليا دلوقتي:</span>
+          <span id="khaledNet">0 ج</span>
         </div>
-    </div>
+      </div>
 
-    <!-- نافذة تسليم فلوس لمحمد خميس -->
-    <div id="payout-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-black text-slate-800">تسليم فلوس لمحمد خميس</h3>
-                <button type="button" id="btn-close-payout" class="text-slate-400 hover:text-slate-600 p-1.5 text-lg font-bold">✕</button>
-            </div>
-            <form id="form-khamis-payout" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">المبلغ المُسلّم (جنيه)</label>
-                    <input type="number" id="payout-amount-input" min="1" step="any" required placeholder="مثال: 1000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-black text-slate-800 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">التاريخ</label>
-                    <input type="date" id="payout-date-input" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:outline-none focus:border-blue-500">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">ملاحظة (اختياري)</label>
-                    <input type="text" id="payout-note-input" placeholder="مثال: كاش، إنستاباي، من فيلا حسين..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-blue-500">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition">تسجيل وخصم</button>
-                    <button type="button" id="btn-cancel-payout" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
-                </div>
-            </form>
+      <!-- محمد خميس -->
+      <div class="card">
+        <div class="person-header">
+          <strong>محمد خميس</strong>
+          <span class="pill">نسبته 40%</span>
         </div>
-    </div>
+        <div class="kv"><span>نصيبه قبل الغياب:</span><strong id="khamisShare">0 ج</strong></div>
+        <div class="kv"><span>خصم الغياب:</span><strong id="khamisAbsenceCut">0 ج</strong></div>
+        <div class="kv"><span>سُلف مسحوبة:</span><strong id="khamisAdvances">0 ج</strong></div>
+        <div class="kv"><span>تم تسليمه نقداً:</span><strong id="khamisDelivered">0 ج</strong></div>
 
-    <!-- نافذة إضافة / تعديل فيلا -->
-    <div id="villa-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-            <div class="flex justify-between items-center mb-4">
-                <h3 id="villa-modal-title" class="text-lg font-black text-slate-800">إضافة فيلا جديدة</h3>
-                <button type="button" id="btn-close-villa" class="text-slate-400 hover:text-slate-600 p-1.5 text-lg font-bold">✕</button>
-            </div>
-            <form id="form-save-villa" class="space-y-4">
-                <input type="hidden" id="villa-edit-id">
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">اسم الفيلا / العميل</label>
-                    <input type="text" id="villa-name-input" required placeholder="مثال: فيلا المهندس طارق" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500">
-                </div>
-                <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">قيمة الاشتراك الشهري (جنيه)</label>
-                    <input type="number" id="villa-price-input" min="1" required placeholder="1500" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                </div>
-                <div class="flex gap-2 pt-2">
-                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition">حفظ</button>
-                    <button type="button" id="btn-cancel-villa" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إلغاء</button>
-                </div>
-            </form>
+        <div class="absence-box">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700;">أيام الغياب</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="khamisAbsenceLabel">0 من 4 زيارات</div>
+          </div>
+          <div class="stepper hidden-view-only">
+            <button type="button" onclick="changeAbsence('khamis', -1)">-</button>
+            <strong id="khamisAbsenceNum">0</strong>
+            <button type="button" onclick="changeAbsence('khamis', 1)">+</button>
+          </div>
         </div>
-    </div>
 
-    <!-- نافذة تأكيد تصفير الشهر -->
-    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl text-center">
-            <h3 class="text-lg font-black text-slate-800 mb-2">تصفير حسابات الشهر؟</h3>
-            <p class="text-sm text-slate-500 mb-5">سيتم إعادة حالة جميع الفيلل إلى "لم يدفع" وتصفير أيام الغياب ومسح الدفعات المُسلّمة لخميس والسُلف والمصاريف لبداية شهر جديد، مع الاحتفاظ بقائمة الفيلل.</p>
-            <div class="flex gap-2">
-                <button type="button" id="btn-confirm-reset" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition">نعم، ابدأ شهر جديد</button>
-                <button type="button" id="btn-cancel-reset" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">تراجع</button>
-            </div>
+        <div class="net-box" id="khamisNetBox">
+          <span id="khamisNetLabel">الباقي لخميس:</span>
+          <span id="khamisNet">0 ج</span>
         </div>
-    </div>
 
-    <!-- نافذة احتياطية لعرض تقرير الواتساب -->
-    <div id="report-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
-            <div class="flex justify-between items-center mb-3">
-                <h3 class="text-base font-black text-slate-800">تقرير الواتساب الجاهز</h3>
-                <button type="button" id="btn-close-report" class="text-slate-400 hover:text-slate-600 p-1 text-lg font-bold">✕</button>
-            </div>
-            <textarea id="report-textarea" readonly rows="11" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs font-semibold text-slate-800 focus:outline-none"></textarea>
-            <div class="flex gap-2 mt-3">
-                <button type="button" id="btn-copy-report-again" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-sm transition">نسخ النص</button>
-                <button type="button" id="btn-done-report" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">إغلاق</button>
-            </div>
+        <div style="margin-top:8px;" class="hidden-view-only">
+          <button class="btn btn-primary btn-sm" style="width:100%;" type="button" onclick="openDeliverModal()">
+            + تسليم فلوس لخميس
+          </button>
         </div>
+
+        <div id="khamisDeliveriesList" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- العامل -->
+      <div class="card">
+        <div class="person-header">
+          <strong>العامل</strong>
+          <span class="pill">راتبه 1,000 ج</span>
+        </div>
+        <div class="kv"><span>قيمة اليوم (4 زيارات):</span><strong>250 ج</strong></div>
+        <div class="kv"><span>خصم الغياب:</span><strong id="workerAbsenceCut">0 ج</strong></div>
+        <div class="kv"><span>سُلف مسحوبة:</span><strong id="workerAdvances">0 ج</strong></div>
+
+        <div class="absence-box">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700;">أيام الغياب</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="workerAbsenceLabel">0 من 4 زيارات</div>
+          </div>
+          <div class="stepper hidden-view-only">
+            <button type="button" onclick="changeAbsence('worker', -1)">-</button>
+            <strong id="workerAbsenceNum">0</strong>
+            <button type="button" onclick="changeAbsence('worker', 1)">+</button>
+          </div>
+        </div>
+
+        <div class="net-box" id="workerNetBox">
+          <span>مستحق العامل النهائي:</span>
+          <span id="workerNet">1,000 ج</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabVillasBtn" type="button" onclick="switchTab('villas')">الفيلل</button>
+      <button class="tab-btn" id="tabFinanceBtn" type="button" onclick="switchTab('finance')">السُلف والمصاريف</button>
     </div>
 
-    <!-- إشعار منبثق (Toast Notification) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap">
-        <span class="text-emerald-400 font-black">✓</span>
-        <span id="toast-msg">تم الحفظ</span>
+    <section class="card" id="villasSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <strong>قائمة الفيلل</strong>
+        <button class="btn btn-soft btn-sm hidden-view-only" type="button" onclick="addVillaPrompt()">+ إضافة فيلا</button>
+      </div>
+      <div id="villasList"></div>
+    </section>
+
+    <section class="card" id="financeSection" style="display:none;">
+      <div class="hidden-view-only">
+        <strong>تسجيل سُلفة أو مصروف تشغيل</strong>
+        <div class="form-grid">
+          <select id="txType">
+            <option value="advance_khaled">سُلفة محمد خالد</option>
+            <option value="advance_khamis">سُلفة محمد خميس</option>
+            <option value="advance_worker">سُلفة العامل</option>
+            <option value="expense">مصروف تشغيل</option>
+          </select>
+          <input type="number" id="txAmount" placeholder="المبلغ بالجنيه" min="1" />
+          <input type="text" id="txNote" placeholder="ملاحظة (اختياري)" />
+          <button class="btn btn-primary" type="button" onclick="addTransaction()">إضافة</button>
+        </div>
+      </div>
+      <div id="txList" style="margin-top:12px;"></div>
+    </section>
+
+    <footer class="footer-credit">فكرة وتنفيذ م/ محمد خالد</footer>
+  </div>
+
+  <!-- Modal تسليم فلوس لخميس -->
+  <div class="modal-backdrop" id="deliverModal">
+    <div class="modal">
+      <h3 style="margin:0 0 10px;">تسليم دفعة لـ محمد خميس</h3>
+      <div style="display:grid; gap:8px;">
+        <input type="number" id="deliverAmount" placeholder="المبلغ المُسلّم بالجنيه" min="1" />
+        <input type="date" id="deliverDate" />
+        <input type="text" id="deliverNote" placeholder="ملاحظة (كاش / إنستا باي)" />
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button class="btn btn-primary" style="flex:1;" type="button" onclick="saveDelivery()">تسجيل الدفعة</button>
+          <button class="btn btn-danger" type="button" onclick="closeDeliverModal()">إلغاء</button>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    const FIREBASE_DB_URL = "https://mashroa-landy-default-rtdb.europe-west1.firebasedatabase.app/landy_project.json";
+    const STORAGE_KEY = "landy_manager_firebase_v1";
+    const IS_VIEW_ONLY = new URLSearchParams(window.location.search).get("mode") === "view";
 
-        // 1. تحديد وضع الصلاحيات من الرابط (?mode=view)
-        const urlParams = new URLSearchParams(window.location.search);
-        const isViewOnly = urlParams.get('mode') === 'view';
+    const DEFAULT_VILLAS = [
+      { id: "v1", name: "فيلا نهاد", amount: 1200, paid: false },
+      { id: "v2", name: "فيلا العميد", amount: 1200, paid: false },
+      { id: "v3", name: "فيلا يحيى", amount: 1200, paid: false },
+      { id: "v4", name: "فيلا مصطفى", amount: 1500, paid: false },
+      { id: "v5", name: "فيلا دكتور محمد فؤاد", amount: 1800, paid: false },
+      { id: "v6", name: "فيلا محمد عمر", amount: 1500, paid: false },
+      { id: "v7", name: "فيلا حسين", amount: 2400, paid: false },
+      { id: "v8", name: "فيلا وائل", amount: 1200, paid: false },
+      { id: "v9", name: "فيلا عبد الحميد المطيري", amount: 1000, paid: false }
+    ];
 
-        // 2. ثوابت المشروع والقائمة الافتراضية (إجمالي 13,000 جنيه)
-        const STORAGE_KEY = 'landscape_manager_v5_absence';
-        const WORKER_SALARY = 1000;
-        const MONTHLY_VISITS = 4;
-        const WORKER_DAY_RATE = WORKER_SALARY / MONTHLY_VISITS; // 250 جنيه لليوم
+    function defaultState() {
+      return {
+        villas: JSON.parse(JSON.stringify(DEFAULT_VILLAS)),
+        absences: { khaled: 0, khamis: 0, worker: 0 },
+        transactions: [],
+        khamisDeliveries: [],
+        updatedAt: Date.now()
+      };
+    }
 
-        const DEFAULT_VILLAS = [
-            { id: 'v1', name: 'فيلا نهاد', price: 1200, paid: false },
-            { id: 'v2', name: 'فيلا العميد', price: 1200, paid: false },
-            { id: 'v3', name: 'فيلا يحيى', price: 1200, paid: false },
-            { id: 'v4', name: 'فيلا مصطفى', price: 1500, paid: false },
-            { id: 'v5', name: 'فيلا دكتور محمد فؤاد', price: 1800, paid: false },
-            { id: 'v6', name: 'فيلا محمد عمر', price: 1500, paid: false },
-            { id: 'v7', name: 'فيلا حسين', price: 2400, paid: false },
-            { id: 'v8', name: 'فيلا وائل', price: 1200, paid: false },
-            { id: 'v9', name: 'فيلا عبد الحميد المطيري', price: 1000, paid: false }
-        ];
+    let state = defaultState();
 
-        let appState = {
-            villas: JSON.parse(JSON.stringify(DEFAULT_VILLAS)),
-            khamisPayouts: [],
-            advances: [],
-            expenses: [],
-            absences: { p1: 0, p2: 0, worker: 0 }
-        };
+    function fmt(n) {
+      return Math.round(Number(n) || 0).toLocaleString("en-US");
+    }
 
-        let isPayoutHistoryOpen = true;
-        let toastTimer = null;
-        let db = null;
-        let auth = null;
-        let projectDocRef = null;
-        let isCloudReady = false;
+    function applyViewOnlyUI() {
+      if (!IS_VIEW_ONLY) return;
+      document.getElementById("viewBanner").style.display = "flex";
+      document.querySelectorAll(".hidden-view-only").forEach(el => el.classList.add("hidden-view-only"));
+    }
 
-        function clampAbsence(val) {
-            const num = Math.round(Number(val) || 0);
-            return Math.max(0, Math.min(MONTHLY_VISITS, num));
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...defaultState(), ...parsed, absences: { ...defaultState().absences, ...(parsed.absences || {}) } };
         }
-
-        function normalizeAbsences(raw) {
-            return {
-                p1: clampAbsence(raw?.p1),
-                p2: clampAbsence(raw?.p2),
-                worker: clampAbsence(raw?.worker)
-            };
-        }
-
-        // تطبيق واجهة وضع المشاهدة فقط (لخميس) أو الإدارة (لمحمد خالد)
-        function applyRoleUI() {
-            const viewBanner = document.getElementById('view-only-banner');
-            const mainHeader = document.getElementById('main-header');
-            const p1Title = document.getElementById('p1-card-title');
-            const p2Title = document.getElementById('p2-card-title');
-            const villasSub = document.getElementById('villas-subtitle');
-
-            if (isViewOnly) {
-                viewBanner.classList.remove('hidden');
-                mainHeader.classList.remove('top-0');
-                mainHeader.classList.add('top-[44px]');
-                p1Title.textContent = 'محمد خالد';
-                p2Title.textContent = 'محمد خميس (أنت)';
-                villasSub.textContent = 'حالة تحصيل الفيلل الحالية (عرض فقط)';
-
-                document.querySelectorAll('.admin-only').forEach(el => {
-                    el.classList.add('hidden');
-                });
-            } else {
-                p1Title.textContent = 'محمد خالد (أنا)';
-                p2Title.textContent = 'محمد خميس';
-            }
-        }
-
-        function updateSyncStatus(status, label) {
-            const dot = document.getElementById('sync-dot');
-            const text = document.getElementById('sync-text');
-            if (!dot || !text) return;
-
-            text.textContent = label;
-            if (status === 'online') {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-            } else if (status === 'syncing') {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping';
-            } else {
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
-            }
-        }
-
-        // النسخ الاحتياطي المحلي
-        function loadLocalBackup() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed.villas) && parsed.villas.length > 0) {
-                        appState.villas = parsed.villas;
-                    }
-                    appState.khamisPayouts = Array.isArray(parsed.khamisPayouts) ? parsed.khamisPayouts : [];
-                    appState.advances = Array.isArray(parsed.advances) ? parsed.advances : [];
-                    appState.expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
-                    appState.absences = normalizeAbsences(parsed.absences);
-                }
-            } catch (err) {
-                // تجاهل أخطاء التخزين المحلي
-            }
-        }
-
-        function saveLocalBackup() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (err) {
-                // تجاهل أخطاء التخزين المحلي
-            }
-        }
-
-        // حفظ التغييرات محلياً وسحابياً (يُنفذ في وضع الإدارة فقط)
-        async function persistState() {
-            saveLocalBackup();
-            if (isViewOnly) return;
-
-            if (isCloudReady && projectDocRef && auth?.currentUser) {
-                try {
-                    updateSyncStatus('syncing', 'جاري المزامنة...');
-                    await setDoc(projectDocRef, {
-                        villas: appState.villas,
-                        khamisPayouts: appState.khamisPayouts,
-                        advances: appState.advances,
-                        expenses: appState.expenses,
-                        absences: appState.absences,
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                    updateSyncStatus('online', 'متصل ومُزامن لحظياً');
-                } catch (err) {
-                    console.error('Firestore write error:', err);
-                    updateSyncStatus('offline', 'حفظ محلي (تحقق من الإنترنت)');
-                }
-            }
-        }
-
-        // تهيئة Firebase والمزامنة الفورية عبر onSnapshot
-        async function initCloudSync() {
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    updateSyncStatus('offline', 'وضع محلي');
-                    return;
-                }
-
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                if (!auth.currentUser) {
-                    updateSyncStatus('offline', 'تعذرت المصادقة');
-                    return;
-                }
-
-                projectDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'projects', 'landy_maintenance_main');
-                isCloudReady = true;
-
-                const initialSnap = await getDoc(projectDocRef);
-                if (!initialSnap.exists() && !isViewOnly) {
-                    await setDoc(projectDocRef, {
-                        villas: appState.villas,
-                        khamisPayouts: appState.khamisPayouts,
-                        advances: appState.advances,
-                        expenses: appState.expenses,
-                        absences: appState.absences,
-                        updatedAt: Date.now()
-                    });
-                }
-
-                onSnapshot(projectDocRef, (snapshot) => {
-                    updateSyncStatus('online', 'متصل ومُزامن لحظياً');
-                    if (snapshot.exists()) {
-                        const data = snapshot.data();
-                        appState.villas = Array.isArray(data.villas) && data.villas.length > 0
-                            ? data.villas
-                            : JSON.parse(JSON.stringify(DEFAULT_VILLAS));
-                        appState.khamisPayouts = Array.isArray(data.khamisPayouts) ? data.khamisPayouts : [];
-                        appState.advances = Array.isArray(data.advances) ? data.advances : [];
-                        appState.expenses = Array.isArray(data.expenses) ? data.expenses : [];
-                        appState.absences = normalizeAbsences(data.absences);
-
-                        saveLocalBackup();
-                        renderAll();
-                    }
-                }, (error) => {
-                    console.error('onSnapshot error:', error);
-                    updateSyncStatus('offline', 'انقطع الاتصال السحابي');
-                });
-
-            } catch (err) {
-                console.error('Firebase init error:', err);
-                updateSyncStatus('offline', 'وضع محلي');
-            }
-        }
-
-        function formatMoney(num) {
-            return Math.round(Number(num) || 0).toLocaleString('en-US');
-        }
-
-        function escapeHTML(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-msg');
-            msgEl.textContent = msg;
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 2800);
-        }
-
-        function formatArabicDate(dateStr) {
-            if (!dateStr) return '';
-            const parts = dateStr.split('-');
-            if (parts.length === 3) {
-                const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-                return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
-            }
-            return dateStr;
-        }
-
-        // الحسابات المالية الدقيقة مع احتساب أيام الغياب (نظام 4 زيارات شهرياً)
-        function calculateFinancials() {
-            const totalTarget = appState.villas.reduce((sum, v) => sum + Number(v.price), 0);
-            const paidVillas = appState.villas.filter(v => v.paid);
-            const totalCollected = paidVillas.reduce((sum, v) => sum + Number(v.price), 0);
-
-            const abs = normalizeAbsences(appState.absences);
-
-            // حساب مستحق العامل بعد خصم غياب العامل (اليوم = 1000 / 4 = 250 ج)
-            const workerAbsenceDeduction = abs.worker * WORKER_DAY_RATE;
-            const workerEffectiveSalary = Math.max(0, WORKER_SALARY - workerAbsenceDeduction);
-
-            const totalExtraExpenses = appState.expenses.reduce((sum, e) => sum + Number(e.amount), 0);
-            const totalDeductions = workerEffectiveSalary + totalExtraExpenses;
-
-            const remainingToCover = Math.max(0, totalDeductions - totalCollected);
-            const netProfit = Math.max(0, totalCollected - totalDeductions);
-
-            // المتوقع لو كل الفيلل دفعت
-            const expectedNetProfit = Math.max(0, totalTarget - totalDeductions);
-            const expectedP1Gross = expectedNetProfit * 0.60;
-            const expectedP2Gross = expectedNetProfit * 0.40;
-            const expectedP1 = expectedP1Gross - (expectedP1Gross * (abs.p1 / MONTHLY_VISITS));
-            const expectedP2 = expectedP2Gross - (expectedP2Gross * (abs.p2 / MONTHLY_VISITS));
-
-            // أنصبة الشريكين قبل خصم الغياب
-            const p1Gross = netProfit * 0.60;
-            const p2Gross = netProfit * 0.40;
-
-            // خصم غياب الشريكين: النصيب × (أيام الغياب / 4)
-            const p1AbsenceDeduction = p1Gross * (abs.p1 / MONTHLY_VISITS);
-            const p2AbsenceDeduction = p2Gross * (abs.p2 / MONTHLY_VISITS);
-
-            const p2PaidOut = appState.khamisPayouts.reduce((sum, p) => sum + Number(p.amount), 0);
-
-            const p1Adv = appState.advances
-                .filter(a => a.person === 'p1')
-                .reduce((sum, a) => sum + Number(a.amount), 0);
-
-            const p2Adv = appState.advances
-                .filter(a => a.person === 'p2')
-                .reduce((sum, a) => sum + Number(a.amount), 0);
-
-            const workerAdv = appState.advances
-                .filter(a => a.person === 'worker')
-                .reduce((sum, a) => sum + Number(a.amount), 0);
-
-            const p1Net = p1Gross - p1AbsenceDeduction - p1Adv;
-            const p2Net = p2Gross - p2AbsenceDeduction - p2PaidOut - p2Adv;
-            const workerNet = workerEffectiveSalary - workerAdv;
-
-            return {
-                totalTarget,
-                paidCount: paidVillas.length,
-                totalCount: appState.villas.length,
-                totalCollected,
-                totalExtraExpenses,
-                totalDeductions,
-                remainingToCover,
-                netProfit,
-                expectedNetProfit,
-                expectedP1,
-                expectedP2,
-                abs,
-                workerAbsenceDeduction,
-                workerEffectiveSalary,
-                p1Gross,
-                p1AbsenceDeduction,
-                p2Gross,
-                p2AbsenceDeduction,
-                p2PaidOut,
-                p1Adv,
-                p2Adv,
-                workerAdv,
-                p1Net,
-                p2Net,
-                workerNet
-            };
-        }
-
-        // تحديث الواجهة بالكامل
-        function renderAll() {
-            const stats = calculateFinancials();
-
-            document.getElementById('dash-collected').textContent = formatMoney(stats.totalCollected);
-            document.getElementById('dash-target').textContent = formatMoney(stats.totalTarget);
-            document.getElementById('dash-villas-count').textContent = `${stats.paidCount} من ${stats.totalCount} فيلل دفعت`;
-
-            const pct = stats.totalTarget > 0 ? Math.min(100, (stats.totalCollected / stats.totalTarget) * 100) : 0;
-            document.getElementById('dash-progress-bar').style.width = `${pct}%`;
-
-            const coverageAlert = document.getElementById('coverage-alert');
-            const coverageText = document.getElementById('coverage-text');
-            if (stats.remainingToCover > 0) {
-                coverageAlert.className = 'mt-3 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-2 flex items-center gap-2 text-xs';
-                coverageText.innerHTML = `<span class="text-amber-800">متبقي <strong>${formatMoney(stats.remainingToCover)} ج</strong> لتغطية مستحق العامل والمصاريف (${formatMoney(stats.totalDeductions)} ج) قبل بدء توزيع الأرباح</span>`;
-            } else {
-                coverageAlert.className = 'mt-3 bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-2 flex items-center gap-2 text-xs';
-                coverageText.innerHTML = `<span class="text-emerald-800">تم تغطية مستحق العامل والمصاريف (${formatMoney(stats.totalDeductions)} ج) ✓ والباقي أرباح صافية</span>`;
-            }
-
-            document.getElementById('dash-net-profit').textContent = `${formatMoney(stats.netProfit)} ج`;
-            document.getElementById('dash-expected-profit').textContent = `${formatMoney(stats.expectedNetProfit)} ج`;
-            document.getElementById('dash-expected-split').textContent = `(${formatMoney(stats.expectedP1)} / ${formatMoney(stats.expectedP2)})`;
-
-            // بطاقة محمد خالد (60%)
-            document.getElementById('p1-gross').textContent = `${formatMoney(stats.p1Gross)} ج`;
-            document.getElementById('p1-absence-days').textContent = stats.abs.p1;
-            document.getElementById('p1-absence-badge').textContent = stats.abs.p1;
-            document.getElementById('p1-absence-count-lbl').textContent = stats.abs.p1;
-            document.getElementById('p1-absence-deduction').textContent = `- ${formatMoney(stats.p1AbsenceDeduction)} ج`;
-            document.getElementById('p1-advances').textContent = `- ${formatMoney(stats.p1Adv)} ج`;
-            const p1NetEl = document.getElementById('p1-net');
-            p1NetEl.textContent = `${formatMoney(stats.p1Net)} ج`;
-            p1NetEl.className = `text-2xl font-black ${stats.p1Net < 0 ? 'text-rose-600' : 'text-emerald-600'}`;
-
-            // بطاقة محمد خميس (40%)
-            document.getElementById('p2-gross').textContent = `${formatMoney(stats.p2Gross)} ج`;
-            document.getElementById('p2-absence-days').textContent = stats.abs.p2;
-            document.getElementById('p2-absence-badge').textContent = stats.abs.p2;
-            document.getElementById('p2-absence-count-lbl').textContent = stats.abs.p2;
-            document.getElementById('p2-absence-deduction').textContent = `- ${formatMoney(stats.p2AbsenceDeduction)} ج`;
-            document.getElementById('p2-payouts').textContent = `- ${formatMoney(stats.p2PaidOut)} ج`;
-
-            const p2AdvRow = document.getElementById('p2-adv-row');
-            if (stats.p2Adv > 0) {
-                p2AdvRow.classList.remove('hidden');
-                document.getElementById('p2-advances').textContent = `- ${formatMoney(stats.p2Adv)} ج`;
-            } else {
-                p2AdvRow.classList.add('hidden');
-            }
-
-            const p2NetLabel = document.getElementById('p2-net-label');
-            const p2NetEl = document.getElementById('p2-net');
-            const p2OverpaidNote = document.getElementById('p2-overpaid-note');
-
-            if (stats.p2Net < 0) {
-                p2NetLabel.textContent = 'مقدم / زيادة مع خميس:';
-                p2NetEl.textContent = `${formatMoney(Math.abs(stats.p2Net))} ج`;
-                p2NetEl.className = 'text-2xl font-black text-amber-600';
-                p2OverpaidNote.classList.remove('hidden');
-            } else {
-                p2NetLabel.textContent = isViewOnly ? 'الباقي ليك عند محمد خالد:' : 'الباقي لخميس عندك:';
-                p2NetEl.textContent = `${formatMoney(stats.p2Net)} ج`;
-                p2NetEl.className = 'text-2xl font-black text-blue-600';
-                p2OverpaidNote.classList.add('hidden');
-            }
-
-            // بطاقة العامل
-            document.getElementById('worker-salary-display').textContent = `${formatMoney(WORKER_SALARY)} ج`;
-            document.getElementById('worker-absence-days').textContent = stats.abs.worker;
-            document.getElementById('worker-absence-badge').textContent = stats.abs.worker;
-            document.getElementById('worker-absence-count-lbl').textContent = stats.abs.worker;
-            document.getElementById('worker-absence-deduction').textContent = `- ${formatMoney(stats.workerAbsenceDeduction)} ج`;
-            document.getElementById('worker-effective-salary').textContent = `${formatMoney(stats.workerEffectiveSalary)} ج`;
-            document.getElementById('worker-advances').textContent = `- ${formatMoney(stats.workerAdv)} ج`;
-            const workerNetEl = document.getElementById('worker-net');
-            workerNetEl.textContent = `${formatMoney(stats.workerNet)} ج`;
-            workerNetEl.className = `text-2xl font-black ${stats.workerNet < 0 ? 'text-rose-600' : 'text-amber-600'}`;
-
-            // شارات التبويبات
-            document.getElementById('tab-villas-badge').textContent = `${stats.paidCount}/${stats.totalCount}`;
-            document.getElementById('tab-finance-badge').textContent = appState.advances.length + appState.expenses.length;
-
-            renderKhamisPayouts();
-            renderVillas();
-            renderAdvances();
-            renderExpenses();
-        }
-
-        function renderKhamisPayouts() {
-            document.getElementById('p2-payout-count').textContent = appState.khamisPayouts.length;
-            const container = document.getElementById('p2-payout-history');
-
-            if (!isPayoutHistoryOpen) {
-                container.classList.add('hidden');
-                return;
-            }
-            container.classList.remove('hidden');
-
-            if (appState.khamisPayouts.length === 0) {
-                container.innerHTML = `<div class="text-center py-2.5 bg-slate-50 rounded-xl text-[11px] text-slate-400">لم يستلم خميس أي دفعات بعد</div>`;
-                return;
-            }
-
-            container.innerHTML = appState.khamisPayouts.slice().reverse().map(p => `
-                <div class="flex items-center justify-between bg-blue-50/70 border border-blue-100 rounded-xl px-2.5 py-2 text-xs gap-2">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="font-black text-blue-800">${formatMoney(p.amount)} ج</span>
-                            <span class="text-[10px] font-bold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200/70">${escapeHTML(formatArabicDate(p.date))}</span>
-                        </div>
-                        ${p.note ? `<p class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHTML(p.note)}</p>` : ''}
-                    </div>
-                    ${!isViewOnly ? `<button type="button" data-action="delete-payout" data-id="${escapeHTML(p.id)}" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition shrink-0 font-bold" title="حذف الدفعة">✕</button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function renderVillas() {
-            const container = document.getElementById('villas-list');
-            if (appState.villas.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-8 text-slate-400">لا توجد فيلل مضافة حالياً</div>`;
-                return;
-            }
-
-            container.innerHTML = appState.villas.map(villa => {
-                const isPaid = Boolean(villa.paid);
-                return `
-                <div class="rounded-2xl p-4 border-2 transition-all duration-150 flex flex-col justify-between gap-3 ${
-                    isPaid 
-                    ? 'bg-emerald-50/80 border-emerald-500 shadow-sm' 
-                    : 'bg-white border-slate-200'
-                }">
-                    <div class="flex justify-between items-start gap-2">
-                        <div class="${!isViewOnly ? 'cursor-pointer' : ''} flex-1" ${!isViewOnly ? `data-action="toggle-villa" data-id="${escapeHTML(villa.id)}"` : ''}>
-                            <h4 class="font-extrabold text-slate-800 text-base">${escapeHTML(villa.name)}</h4>
-                            <span class="text-lg font-black ${isPaid ? 'text-emerald-700' : 'text-slate-600'}">${formatMoney(villa.price)} <small class="text-xs font-bold">جنيه</small></span>
-                        </div>
-                        ${!isViewOnly ? `
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" data-action="edit-villa" data-id="${escapeHTML(villa.id)}" class="px-2 py-1 text-xs font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition">تعديل</button>
-                            <button type="button" data-action="delete-villa" data-id="${escapeHTML(villa.id)}" class="px-2 py-1 text-xs font-bold text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition">حذف</button>
-                        </div>` : ''}
-                    </div>
-
-                    ${!isViewOnly ? `
-                    <button type="button" data-action="toggle-villa" data-id="${escapeHTML(villa.id)}" class="w-full py-2.5 px-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-95 ${
-                        isPaid
-                        ? 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }">
-                        <span>${isPaid ? '✓ تم الدفع' : '○ لم يدفع بعد'}</span>
-                    </button>
-                    ` : `
-                    <div class="w-full py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 ${
-                        isPaid
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 text-slate-500 border border-slate-200/80'
-                    }">
-                        <span>${isPaid ? '✓ تم الدفع' : '⏳ لم يدفع بعد'}</span>
-                    </div>
-                    `}
-                </div>
-                `;
-            }).join('');
-        }
-
-        function renderAdvances() {
-            const container = document.getElementById('advances-list');
-            if (appState.advances.length === 0) {
-                container.innerHTML = `<div class="text-center py-4 bg-white rounded-xl border border-dashed border-slate-200 text-slate-400 text-xs">لا توجد سُلف مسجلة هذا الشهر</div>`;
-                return;
-            }
-
-            const personLabels = {
-                p1: { name: 'محمد خالد (60%)', badge: 'bg-emerald-100 text-emerald-800' },
-                p2: { name: 'محمد خميس (40%)', badge: 'bg-blue-100 text-blue-800' },
-                worker: { name: 'العامل', badge: 'bg-amber-100 text-amber-800' }
-            };
-
-            container.innerHTML = appState.advances.slice().reverse().map(adv => {
-                const info = personLabels[adv.person] || personLabels.p1;
-                return `
-                <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 shadow-sm gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${info.badge}">${info.name}</span>
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-800 text-sm truncate">${escapeHTML(adv.note || 'سُلفة نقدية')}</p>
-                            <span class="text-[11px] text-slate-400">${escapeHTML(adv.date)}</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="font-black text-rose-600 text-sm">- ${formatMoney(adv.amount)} ج</span>
-                        ${!isViewOnly ? `<button type="button" data-action="delete-advance" data-id="${escapeHTML(adv.id)}" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition font-bold" title="حذف السُلفة">✕</button>` : ''}
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function renderExpenses() {
-            const container = document.getElementById('expenses-list');
-            if (appState.expenses.length === 0) {
-                container.innerHTML = `<div class="text-center py-4 bg-white rounded-xl border border-dashed border-slate-200 text-slate-400 text-xs">لا توجد مصاريف تشغيل إضافية</div>`;
-                return;
-            }
-
-            container.innerHTML = appState.expenses.slice().reverse().map(exp => `
-                <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 shadow-sm gap-2">
-                    <div class="min-w-0">
-                        <p class="font-bold text-slate-800 text-sm truncate">${escapeHTML(exp.title)}</p>
-                        <span class="text-[11px] text-slate-400">${escapeHTML(exp.date)}</span>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <span class="font-black text-rose-600 text-sm">- ${formatMoney(exp.amount)} ج</span>
-                        ${!isViewOnly ? `<button type="button" data-action="delete-expense" data-id="${escapeHTML(exp.id)}" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition font-bold" title="حذف المصروف">✕</button>` : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function switchTab(tabName) {
-            const vSec = document.getElementById('section-villas');
-            const fSec = document.getElementById('section-finance');
-            const vBtn = document.getElementById('tab-btn-villas');
-            const fBtn = document.getElementById('tab-btn-finance');
-
-            if (tabName === 'villas') {
-                vSec.classList.remove('hidden');
-                fSec.classList.add('hidden');
-                vBtn.classList.add('tab-active');
-                vBtn.classList.remove('text-slate-500');
-                fBtn.classList.remove('tab-active');
-                fBtn.classList.add('text-slate-500');
-            } else {
-                fSec.classList.remove('hidden');
-                vSec.classList.add('hidden');
-                fBtn.classList.add('tab-active');
-                fBtn.classList.remove('text-slate-500');
-                vBtn.classList.remove('tab-active');
-                vBtn.classList.add('text-slate-500');
-            }
-        }
-
-        function buildKhamisViewOnlyUrl() {
-            const url = new URL(window.location.href);
-            url.searchParams.set('mode', 'view');
-            return url.toString();
-        }
-
-        // بناء نص تقرير الواتساب متضمناً الغياب والخصومات
-        function generateWhatsAppText() {
-            const stats = calculateFinancials();
-            const paidNames = appState.villas.filter(v => v.paid).map(v => `✅ ${v.name} (${formatMoney(v.price)} ج)`).join('\n');
-            const unpaidNames = appState.villas.filter(v => !v.paid).map(v => `⏳ ${v.name} (${formatMoney(v.price)} ج)`).join('\n');
-            const khamisPaymentsList = appState.khamisPayouts.map(p => `  • ${formatMoney(p.amount)} ج (${formatArabicDate(p.date)})${p.note ? ' - ' + p.note : ''}`).join('\n');
-
-            const khamisBalanceLine = stats.p2Net < 0
-                ? `• *مقدم/زيادة مستلمة:* *${formatMoney(Math.abs(stats.p2Net))} ج* (تُخصم من باقي الفيلل)`
-                : `• *الباقي لخميس:* *${formatMoney(stats.p2Net)} ج*`;
-
-            return `🌿 *تقرير حسابات صيانة اللاندسكيب (4 زيارات شهرياً)* 🌿
-━━━━━━━━━━━━━━━━━━
-💰 *إجمالي المحصّل:* ${formatMoney(stats.totalCollected)} ج (من ${formatMoney(stats.totalTarget)} ج)
-🛠️ *مصاريف إضافية:* ${formatMoney(stats.totalExtraExpenses)} ج
-📈 *صافي الربح للتوزيع:* ${formatMoney(stats.netProfit)} ج
-━━━━━━━━━━━━━━━━━━
-👷‍♂️ *حساب العامل:*
-• الراتب الأساسي: ${formatMoney(WORKER_SALARY)} ج
-• الغياب: ${stats.abs.worker} من 4 (خصم: -${formatMoney(stats.workerAbsenceDeduction)} ج)
-• المستحق بعد الغياب: ${formatMoney(stats.workerEffectiveSalary)} ج
-• السُلف: -${formatMoney(stats.workerAdv)} ج
-• *الباقي للعامل:* *${formatMoney(stats.workerNet)} ج*
-
-👤 *حساب محمد خالد (60%):*
-• النصيب قبل الغياب: ${formatMoney(stats.p1Gross)} ج
-• الغياب: ${stats.abs.p1} من 4 (خصم: -${formatMoney(stats.p1AbsenceDeduction)} ج)
-• السُلف: -${formatMoney(stats.p1Adv)} ج
-• *الصافي المستحق:* *${formatMoney(stats.p1Net)} ج*
-
-🤝 *حساب محمد خميس (40%):*
-• النصيب قبل الغياب: ${formatMoney(stats.p2Gross)} ج
-• الغياب: ${stats.abs.p2} من 4 (خصم: -${formatMoney(stats.p2AbsenceDeduction)} ج)
-• إجمالي ما استلمه: -${formatMoney(stats.p2PaidOut)} ج${stats.p2Adv > 0 ? `\n• السُلف: -${formatMoney(stats.p2Adv)} ج` : ''}
-${khamisBalanceLine}${khamisPaymentsList ? `\n📋 *تفاصيل دفعات خميس:*\n${khamisPaymentsList}` : ''}
-━━━━━━━━━━━━━━━━━━
-*الفيلل اللي دفعت (${stats.paidCount}):*
-${paidNames || 'لا يوجد بعد'}
-
-*الفيلل المتبقية (${stats.totalCount - stats.paidCount}):*
-${unpaidNames || 'تم تحصيل الكل 🎉'}
-━━━━━━━━━━━━━━━━━━
-فكرة وتنفيذ م/ محمد خالد`;
-        }
-
-        function copyTextToClipboard(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.top = '-1000px';
-            document.body.appendChild(ta);
-            ta.focus();
-            ta.select();
-            let success = false;
-            try {
-                success = document.execCommand('copy');
-            } catch (err) {
-                success = false;
-            }
-            document.body.removeChild(ta);
-            return success;
-        }
-
-        function openVillaModal(id = null) {
-            if (isViewOnly) return;
-            const modal = document.getElementById('villa-modal');
-            const titleEl = document.getElementById('villa-modal-title');
-            const idInput = document.getElementById('villa-edit-id');
-            const nameInput = document.getElementById('villa-name-input');
-            const priceInput = document.getElementById('villa-price-input');
-
-            if (id) {
-                const villa = appState.villas.find(v => v.id === id);
-                if (!villa) return;
-                titleEl.textContent = 'تعديل بيانات الفيلا';
-                idInput.value = villa.id;
-                nameInput.value = villa.name;
-                priceInput.value = villa.price;
-            } else {
-                titleEl.textContent = 'إضافة فيلا جديدة';
-                idInput.value = '';
-                nameInput.value = '';
-                priceInput.value = '';
-            }
-            modal.classList.remove('hidden');
-        }
-
-        // نقطة الانطلاق الرئيسية
-        document.addEventListener('DOMContentLoaded', () => {
-            applyRoleUI();
-            loadLocalBackup();
-            renderAll();
-            initCloudSync();
-
-            document.getElementById('tab-btn-villas').addEventListener('click', () => switchTab('villas'));
-            document.getElementById('tab-btn-finance').addEventListener('click', () => switchTab('finance'));
-
-            document.getElementById('btn-toggle-history').addEventListener('click', () => {
-                isPayoutHistoryOpen = !isPayoutHistoryOpen;
-                document.getElementById('p2-history-chevron').style.transform = isPayoutHistoryOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-                renderKhamisPayouts();
-            });
-
-            const manualRefreshBtn = document.getElementById('btn-manual-refresh');
-            if (manualRefreshBtn) {
-                manualRefreshBtn.addEventListener('click', async () => {
-                    if (isCloudReady && projectDocRef) {
-                        try {
-                            updateSyncStatus('syncing', 'جاري التحديث...');
-                            const snap = await getDoc(projectDocRef);
-                            if (snap.exists()) {
-                                const data = snap.data();
-                                appState.villas = Array.isArray(data.villas) ? data.villas : appState.villas;
-                                appState.khamisPayouts = Array.isArray(data.khamisPayouts) ? data.khamisPayouts : [];
-                                appState.advances = Array.isArray(data.advances) ? data.advances : [];
-                                appState.expenses = Array.isArray(data.expenses) ? data.expenses : [];
-                                appState.absences = normalizeAbsences(data.absences);
-                                saveLocalBackup();
-                                renderAll();
-                            }
-                            updateSyncStatus('online', 'متصل ومُزامن لحظياً');
-                            showToast('تم تحديث البيانات بنجاح');
-                        } catch (err) {
-                            showToast('تعذر الاتصال، تأكد من الإنترنت');
-                        }
-                    } else {
-                        renderAll();
-                        showToast('تم تحديث العرض');
-                    }
-                });
-            }
-
-            const shareKhamisBtn = document.getElementById('btn-share-khamis-link');
-            if (shareKhamisBtn) {
-                shareKhamisBtn.addEventListener('click', () => {
-                    const khamisUrl = buildKhamisViewOnlyUrl();
-                    document.getElementById('khamis-link-input').value = khamisUrl;
-                    const copied = copyTextToClipboard(khamisUrl);
-                    if (copied) {
-                        showToast('تم نسخ لينك خميس (مشاهدة فقط)! ابعته على واتساب');
-                    }
-                    document.getElementById('share-link-modal').classList.remove('hidden');
-                });
-            }
-
-            document.getElementById('btn-copy-khamis-link').addEventListener('click', () => {
-                const linkVal = document.getElementById('khamis-link-input').value;
-                if (copyTextToClipboard(linkVal)) {
-                    showToast('تم نسخ الرابط بنجاح ✓');
-                }
-            });
-            document.getElementById('btn-close-share-link').addEventListener('click', () => {
-                document.getElementById('share-link-modal').classList.add('hidden');
-            });
-            document.getElementById('btn-done-share-link').addEventListener('click', () => {
-                document.getElementById('share-link-modal').classList.add('hidden');
-            });
-
-            document.getElementById('btn-whatsapp-report').addEventListener('click', () => {
-                const text = generateWhatsAppText();
-                const copied = copyTextToClipboard(text);
-                if (copied) {
-                    showToast('تم نسخ التقرير! جاهز للصق في واتساب');
-                } else {
-                    document.getElementById('report-textarea').value = text;
-                    document.getElementById('report-modal').classList.remove('hidden');
-                }
-            });
-
-            document.getElementById('btn-copy-report-again').addEventListener('click', () => {
-                const text = document.getElementById('report-textarea').value;
-                if (copyTextToClipboard(text)) {
-                    showToast('تم نسخ التقرير بنجاح');
-                }
-            });
-            document.getElementById('btn-close-report').addEventListener('click', () => {
-                document.getElementById('report-modal').classList.add('hidden');
-            });
-            document.getElementById('btn-done-report').addEventListener('click', () => {
-                document.getElementById('report-modal').classList.add('hidden');
-            });
-
-            if (isViewOnly) return;
-
-            // تصفير الشهر (بما في ذلك الغياب)
-            document.getElementById('btn-open-reset').addEventListener('click', () => {
-                document.getElementById('reset-modal').classList.remove('hidden');
-            });
-            document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-                document.getElementById('reset-modal').classList.add('hidden');
-            });
-            document.getElementById('btn-confirm-reset').addEventListener('click', async () => {
-                appState.villas.forEach(v => v.paid = false);
-                appState.khamisPayouts = [];
-                appState.advances = [];
-                appState.expenses = [];
-                appState.absences = { p1: 0, p2: 0, worker: 0 };
-                renderAll();
-                document.getElementById('reset-modal').classList.add('hidden');
-                showToast('تم تصفير الشهر وأيام الغياب بنجاح');
-                await persistState();
-            });
-
-            // تسليم فلوس لخميس
-            document.getElementById('btn-open-payout').addEventListener('click', () => {
-                document.getElementById('payout-amount-input').value = '';
-                document.getElementById('payout-note-input').value = '';
-                document.getElementById('payout-date-input').value = new Date().toISOString().split('T')[0];
-                document.getElementById('payout-modal').classList.remove('hidden');
-            });
-            document.getElementById('btn-close-payout').addEventListener('click', () => {
-                document.getElementById('payout-modal').classList.add('hidden');
-            });
-            document.getElementById('btn-cancel-payout').addEventListener('click', () => {
-                document.getElementById('payout-modal').classList.add('hidden');
-            });
-            document.getElementById('form-khamis-payout').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const amount = Number(document.getElementById('payout-amount-input').value);
-                const date = document.getElementById('payout-date-input').value;
-                const note = document.getElementById('payout-note-input').value.trim();
-                if (amount <= 0) return;
-
-                appState.khamisPayouts.push({
-                    id: 'pay_' + Date.now(),
-                    amount,
-                    date,
-                    note
-                });
-                isPayoutHistoryOpen = true;
-                renderAll();
-                document.getElementById('payout-modal').classList.add('hidden');
-                showToast(`تم تسجيل تسليم ${formatMoney(amount)} ج لخميس`);
-                await persistState();
-            });
-
-            // إضافة / تعديل فيلا
-            document.getElementById('btn-open-add-villa').addEventListener('click', () => openVillaModal());
-            document.getElementById('btn-close-villa').addEventListener('click', () => {
-                document.getElementById('villa-modal').classList.add('hidden');
-            });
-            document.getElementById('btn-cancel-villa').addEventListener('click', () => {
-                document.getElementById('villa-modal').classList.add('hidden');
-            });
-            document.getElementById('form-save-villa').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const id = document.getElementById('villa-edit-id').value;
-                const name = document.getElementById('villa-name-input').value.trim();
-                const price = Number(document.getElementById('villa-price-input').value);
-                if (!name || price <= 0) return;
-
-                if (id) {
-                    const villa = appState.villas.find(v => v.id === id);
-                    if (villa) {
-                        villa.name = name;
-                        villa.price = price;
-                        showToast('تم تعديل بيانات الفيلا');
-                    }
-                } else {
-                    appState.villas.push({
-                        id: 'v_' + Date.now(),
-                        name,
-                        price,
-                        paid: false
-                    });
-                    showToast('تمت إضافة الفيلا بنجاح');
-                }
-                renderAll();
-                document.getElementById('villa-modal').classList.add('hidden');
-                await persistState();
-            });
-
-            // إضافة سُلفة
-            document.getElementById('form-add-advance').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const person = document.getElementById('adv-person').value;
-                const amount = Number(document.getElementById('adv-amount').value);
-                const note = document.getElementById('adv-note').value.trim();
-                if (amount <= 0) return;
-
-                const today = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
-                appState.advances.push({
-                    id: 'adv_' + Date.now(),
-                    person,
-                    amount,
-                    note,
-                    date: today
-                });
-                document.getElementById('adv-amount').value = '';
-                document.getElementById('adv-note').value = '';
-                renderAll();
-                showToast('تم تسجيل السُلفة وخصمها تلقائياً');
-                await persistState();
-            });
-
-            // إضافة مصروف تشغيل
-            document.getElementById('form-add-expense').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const title = document.getElementById('exp-title').value.trim();
-                const amount = Number(document.getElementById('exp-amount').value);
-                if (!title || amount <= 0) return;
-
-                const today = new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
-                appState.expenses.push({
-                    id: 'exp_' + Date.now(),
-                    title,
-                    amount,
-                    date: today
-                });
-                document.getElementById('exp-title').value = '';
-                document.getElementById('exp-amount').value = '';
-                renderAll();
-                showToast('تم خصم المصروف من إجمالي الأرباح');
-                await persistState();
-            });
-
-            // Event Delegation لجميع عناصر الإدارة الديناميكية (بما فيها عدادات الغياب)
-            document.body.addEventListener('click', async (e) => {
-                const actionEl = e.target.closest('[data-action]');
-                if (!actionEl) return;
-
-                const action = actionEl.getAttribute('data-action');
-                const id = actionEl.getAttribute('data-id');
-
-                if (action === 'change-absence') {
-                    const person = actionEl.getAttribute('data-person');
-                    const delta = Number(actionEl.getAttribute('data-delta')) || 0;
-                    if (!['p1', 'p2', 'worker'].includes(person)) return;
-
-                    appState.absences = normalizeAbsences(appState.absences);
-                    const nextVal = clampAbsence(appState.absences[person] + delta);
-                    if (nextVal !== appState.absences[person]) {
-                        appState.absences[person] = nextVal;
-                        const names = { p1: 'محمد خالد', p2: 'محمد خميس', worker: 'العامل' };
-                        renderAll();
-                        showToast(`تم تحديث غياب ${names[person]}: ${nextVal} من 4 زيارات`);
-                        await persistState();
-                    }
-                } else if (action === 'toggle-villa') {
-                    const villa = appState.villas.find(v => v.id === id);
-                    if (villa) {
-                        villa.paid = !villa.paid;
-                        renderAll();
-                        showToast(villa.paid ? `تم تحصيل ${villa.name} (${formatMoney(villa.price)} ج)` : `تم إلغاء تحصيل ${villa.name}`);
-                        await persistState();
-                    }
-                } else if (action === 'edit-villa') {
-                    openVillaModal(id);
-                } else if (action === 'delete-villa') {
-                    appState.villas = appState.villas.filter(v => v.id !== id);
-                    renderAll();
-                    showToast('تم حذف الفيلا');
-                    await persistState();
-                } else if (action === 'delete-payout') {
-                    appState.khamisPayouts = appState.khamisPayouts.filter(p => p.id !== id);
-                    renderAll();
-                    showToast('تم حذف الدفعة وإعادة الحساب');
-                    await persistState();
-                } else if (action === 'delete-advance') {
-                    appState.advances = appState.advances.filter(a => a.id !== id);
-                    renderAll();
-                    showToast('تم حذف السُلفة وإعادة الحساب');
-                    await persistState();
-                } else if (action === 'delete-expense') {
-                    appState.expenses = appState.expenses.filter(ex => ex.id !== id);
-                    renderAll();
-                    showToast('تم حذف المصروف');
-                    await persistState();
-                }
-            });
+      } catch (e) {}
+    }
+
+    async function pushCloud() {
+      if (IS_VIEW_ONLY) return;
+      state.updatedAt = Date.now();
+      saveLocal();
+      try {
+        const res = await fetch(FIREBASE_DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
         });
-    </script>
+        document.getElementById("syncText").textContent = res.ok ? "تمت المزامنة" : "خطأ مزامنة";
+        document.getElementById("syncDot").style.background = res.ok ? "#4ade80" : "#f87171";
+      } catch (e) {
+        document.getElementById("syncText").textContent = "محلي فقط";
+        document.getElementById("syncDot").style.background = "#fbbf24";
+      }
+    }
+
+    async function pullCloud() {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + "?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.villas)) {
+          state = {
+            ...defaultState(),
+            ...data,
+            absences: { ...defaultState().absences, ...(data.absences || {}) },
+            transactions: Array.isArray(data.transactions) ? data.transactions : [],
+            khamisDeliveries: Array.isArray(data.khamisDeliveries) ? data.khamisDeliveries : []
+          };
+          saveLocal();
+          render();
+        }
+      } catch (e) {}
+    }
+
+    function compute() {
+      const expectedTotal = state.villas.reduce((s, v) => s + Number(v.amount || 0), 0);
+      const collectedTotal = state.villas.filter(v => v.paid).reduce((s, v) => s + Number(v.amount || 0), 0);
+      const paidCount = state.villas.filter(v => v.paid).length;
+
+      const workerBase = 1000;
+      const workerAbs = Math.min(4, Math.max(0, Number(state.absences.worker || 0)));
+      const workerAbsCut = (workerBase / 4) * workerAbs;
+      const workerAdvances = state.transactions.filter(t => t.type === "advance_worker").reduce((s, t) => s + Number(t.amount || 0), 0);
+      const workerNet = Math.max(0, workerBase - workerAbsCut - workerAdvances);
+
+      const expenses = state.transactions.filter(t => t.type === "expense").reduce((s, t) => s + Number(t.amount || 0), 0);
+      const requiredCoverage = workerNet + expenses;
+      const distributableProfit = Math.max(0, collectedTotal - requiredCoverage);
+
+      const khaledShare = distributableProfit * 0.6;
+      const khamisShare = distributableProfit * 0.4;
+
+      const khaledAbs = Math.min(4, Math.max(0, Number(state.absences.khaled || 0)));
+      const khamisAbs = Math.min(4, Math.max(0, Number(state.absences.khamis || 0)));
+
+      const khaledAbsCut = khaledShare * (khaledAbs / 4);
+      const khamisAbsCut = khamisShare * (khamisAbs / 4);
+
+      const khaledAdvances = state.transactions.filter(t => t.type === "advance_khaled").reduce((s, t) => s + Number(t.amount || 0), 0);
+      const khamisAdvances = state.transactions.filter(t => t.type === "advance_khamis").reduce((s, t) => s + Number(t.amount || 0), 0);
+      const khamisDelivered = state.khamisDeliveries.reduce((s, d) => s + Number(d.amount || 0), 0);
+
+      const khaledNet = khaledShare - khaledAbsCut - khaledAdvances;
+      const khamisNet = khamisShare - khamisAbsCut - khamisAdvances - khamisDelivered;
+
+      return {
+        expectedTotal, collectedTotal, paidCount,
+        workerAbs, workerAbsCut, workerAdvances, workerNet,
+        expenses, requiredCoverage, distributableProfit,
+        khaledShare, khamisShare,
+        khaledAbs, khamisAbs, khaledAbsCut, khamisAbsCut,
+        khaledAdvances, khamisAdvances, khamisDelivered,
+        khaledNet, khamisNet
+      };
+    }
+
+    function render() {
+      const c = compute();
+
+      document.getElementById("collectedTotal").textContent = fmt(c.collectedTotal);
+      document.getElementById("expectedTotal").textContent = fmt(c.expectedTotal);
+      document.getElementById("paidCountPill").textContent = `${c.paidCount} من ${state.villas.length} فيلل دفعت`; document.getElementById("progressBar").style.width = `${c.expectedTotal ? Math.min(100, (c.collectedTotal / c.expectedTotal) * 100) : 0}%`;
+
+      const remainingCoverage = Math.max(0, c.requiredCoverage - c.collectedTotal);
+      document.getElementById("coverageAlert").textContent =
+        remainingCoverage > 0
+          ? `متبقي ${fmt(remainingCoverage)} ج لتغطية مستحق العامل والمصاريف (${fmt(c.requiredCoverage)} ج) قبل بدء توزيع الأرباح`
+          : `تمت تغطية مستحق العامل والمصاريف (${fmt(c.requiredCoverage)} ج) بالكامل`;  document.getElementById("distributableProfit").textContent = `${fmt(c.distributableProfit)} ج`;
+      document.getElementById("expensesSummary").textContent = `مصاريف: ${fmt(c.expenses)} ج`;  document.getElementById("khaledShare").textContent = `${fmt(c.khaledShare)} ج`;
+      document.getElementById("khaledAbsenceCut").textContent = `${fmt(c.khaledAbsCut)} ج`; document.getElementById("khaledAdvances").textContent = `${fmt(c.khaledAdvances)} ج`;
+      document.getElementById("khaledAbsenceNum").textContent = c.khaledAbs;
+      document.getElementById("khaledAbsenceLabel").textContent = `${c.khaledAbs} من 4 زيارات`; document.getElementById("khaledNet").textContent = `${fmt(c.khaledNet)} ج`;
+      document.getElementById("khaledNetBox").classList.toggle("negative", c.khaledNet < 0);
+
+      document.getElementById("khamisShare").textContent = `${fmt(c.khamisShare)} ج`; document.getElementById("khamisAbsenceCut").textContent = `${fmt(c.khamisAbsCut)} ج`;
+      document.getElementById("khamisAdvances").textContent = `${fmt(c.khamisAdvances)} ج`; document.getElementById("khamisDelivered").textContent = `${fmt(c.khamisDelivered)} ج`;
+      document.getElementById("khamisAbsenceNum").textContent = c.khamisAbs;
+      document.getElementById("khamisAbsenceLabel").textContent = `${c.khamisAbs} من 4 زيارات`; document.getElementById("khamisNetLabel").textContent = c.khamisNet < 0 ? "زيادة/مقدم مع خميس:" : "الباقي لخميس:"; document.getElementById("khamisNet").textContent = `${fmt(Math.abs(c.khamisNet))} ج`;
+      document.getElementById("khamisNetBox").classList.toggle("negative", c.khamisNet < 0);
+
+      document.getElementById("workerAbsenceCut").textContent = `${fmt(c.workerAbsCut)} ج`; document.getElementById("workerAdvances").textContent = `${fmt(c.workerAdvances)} ج`;
+      document.getElementById("workerAbsenceNum").textContent = c.workerAbs;
+      document.getElementById("workerAbsenceLabel").textContent = `${c.workerAbs} من 4 زيارات`; document.getElementById("workerNet").textContent = `${fmt(c.workerNet)} ج`;
+
+      const delList = document.getElementById("khamisDeliveriesList");
+      if (!state.khamisDeliveries.length) {
+        delList.innerHTML = `<div style="font-size:0.76rem; color:var(--muted);">لا توجد دفعات مُسلّمة لخميس بعد.</div>`;
+      } else {
+        delList.innerHTML = state.khamisDeliveries.map((d, i) => `
+          <div class="log-item">
+            <div>
+              <strong>${fmt(d.amount)} ج</strong>
+              <span style="color:var(--muted);">• ${d.date \vert{}\vert{} ""} ${d.note ? "- " + d.note : ""}</span>
+            </div>
+            ${IS_VIEW_ONLY ? "" : `<button class="btn btn-danger btn-sm" onclick="deleteDelivery(${i})">حذف</button>`}
+          </div>
+        `).join("");
+      }
+
+      const vList = document.getElementById("villasList");
+      vList.innerHTML = state.villas.map(v => `
+        <div class="villa-item">
+          <div>
+            <div class="villa-name">${v.name}</div>
+            <div class="villa-price">${fmt(v.amount)} جنيه</div>
+          </div>
+          <div class="row-actions">
+            <span class="${v.paid ? "status-paid" : "status-unpaid"}">${v.paid ? "مدفوعة" : "لم تدفع"}</span>
+            ${IS_VIEW_ONLY ? "" : `
+              <button class="btn ${v.paid ? "btn-soft" : "btn-primary"} btn-sm" onclick="toggleVilla('${v.id}')">
+                ${v.paid ? "إلغاء الدفع" : "تم الدفع"}
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="deleteVilla('${v.id}')">حذف</button>
+            `}
+          </div>
+        </div>
+      `).join("");
+
+      const txLabels = {
+        advance_khaled: "سُلفة محمد خالد",
+        advance_khamis: "سُلفة محمد خميس",
+        advance_worker: "سُلفة العامل",
+        expense: "مصروف تشغيل"
+      };
+      const txList = document.getElementById("txList");
+      if (!state.transactions.length) {
+        txList.innerHTML = `<div style="font-size:0.82rem; color:var(--muted);">لا توجد سُلف أو مصاريف مسجلة.</div>`;
+      } else {
+        txList.innerHTML = state.transactions.map((t, i) => `
+          <div class="log-item">
+            <div>
+              <strong>${txLabels[t.type] \vert{}\vert{} t.type}</strong>:${fmt(t.amount)} ج
+              ${t.note ? `<span style="color:var(--muted);">(${t.note})</span>` : ""}
+            </div>
+            ${IS_VIEW_ONLY ? "" : `<button class="btn btn-danger btn-sm" onclick="deleteTx(${i})">حذف</button>`}
+          </div>
+        `).join("");
+      }
+
+      applyViewOnlyUI();
+    }
+
+    function toggleVilla(id) {
+      if (IS_VIEW_ONLY) return;
+      const v = state.villas.find(item => item.id === id);
+      if (!v) return;
+      v.paid = !v.paid;
+      render();
+      pushCloud();
+    }
+
+    function deleteVilla(id) {
+      if (IS_VIEW_ONLY) return;
+      state.villas = state.villas.filter(item => item.id !== id);
+      render();
+      pushCloud();
+    }
+
+    function addVillaPrompt() {
+      if (IS_VIEW_ONLY) return;
+      const name = prompt("اسم الفيلا:");
+      if (!name) return;
+      const amount = Number(prompt("قيمة الاشتراك الشهري بالجنيه:", "1200"));
+      if (!amount || amount <= 0) return;
+      state.villas.push({ id: "v_" + Date.now(), name: name.trim(), amount, paid: false });
+      render();
+      pushCloud();
+    }
+
+    function changeAbsence(who, delta) {
+      if (IS_VIEW_ONLY) return;
+      const next = Math.min(4, Math.max(0, Number(state.absences[who] || 0) + delta));
+      state.absences[who] = next;
+      render();
+      pushCloud();
+    }
+
+    function addTransaction() {
+      if (IS_VIEW_ONLY) return;
+      const type = document.getElementById("txType").value;
+      const amount = Number(document.getElementById("txAmount").value);
+      const note = document.getElementById("txNote").value.trim();
+      if (!amount || amount <= 0) return;
+      state.transactions.unshift({ type, amount, note, date: new Date().toISOString().slice(0, 10) });
+      document.getElementById("txAmount").value = "";
+      document.getElementById("txNote").value = "";
+      render();
+      pushCloud();
+    }
+
+    function deleteTx(idx) {
+      if (IS_VIEW_ONLY) return;
+      state.transactions.splice(idx, 1);
+      render();
+      pushCloud();
+    }
+
+    function openDeliverModal() {
+      if (IS_VIEW_ONLY) return;
+      document.getElementById("deliverDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("deliverModal").classList.add("open");
+    }
+
+    function closeDeliverModal() {
+      document.getElementById("deliverModal").classList.remove("open");
+    }
+
+    function saveDelivery() {
+      if (IS_VIEW_ONLY) return;
+      const amount = Number(document.getElementById("deliverAmount").value);
+      const date = document.getElementById("deliverDate").value;
+      const note = document.getElementById("deliverNote").value.trim();
+      if (!amount || amount <= 0) return;
+      state.khamisDeliveries.unshift({ amount, date, note });
+      document.getElementById("deliverAmount").value = "";
+      document.getElementById("deliverNote").value = "";
+      closeDeliverModal();
+      render();
+      pushCloud();
+    }
+
+    function deleteDelivery(idx) {
+      if (IS_VIEW_ONLY) return;
+      state.khamisDeliveries.splice(idx, 1);
+      render();
+      pushCloud();
+    }
+
+    function switchTab(tab) {
+      const isVillas = tab === "villas";
+      document.getElementById("villasSection").style.display = isVillas ? "block" : "none";
+      document.getElementById("financeSection").style.display = isVillas ? "none" : "block";
+      document.getElementById("tabVillasBtn").classList.toggle("active", isVillas);
+      document.getElementById("tabFinanceBtn").classList.toggle("active", !isVillas);
+    }
+
+    document.getElementById("btnCopyKhamisLink").addEventListener("click", async () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("mode", "view");
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        alert("تم نسخ لينك المشاهدة لخميس:\n" + url.toString());
+      } catch (e) {
+        prompt("انسخ لينك خميس من هنا:", url.toString());
+      }
+    });
+
+    document.getElementById("btnWhatsapp").addEventListener("click", async () => {
+      const c = compute();
+      const text = [
+        "*تقرير حسابات اللاندسكيب*",
+        `التحصيل: ${fmt(c.collectedTotal)} /${fmt(c.expectedTotal)} ج (${c.paidCount}/${state.villas.length})`,
+        `العامل: ${fmt(c.workerNet)} ج (غياب ${c.workerAbs}/4)`,
+        `محمد خالد (60%): صافي ${fmt(c.khaledNet)} ج (غياب ${c.khaledAbs}/4)`,
+        `محمد خميس (40%): ${c.khamisNet < 0 ? "زيادة" : "الباقي"} ${fmt(Math.abs(c.khamisNet))} ج (مُسلّم ${fmt(c.khamisDelivered)} ج • غياب ${c.khamisAbs}/4)`
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("تم نسخ تقرير واتساب ✅");
+      } catch (e) {
+        prompt("انسخ التقرير:", text);
+      }
+    });
+
+    document.getElementById("btnResetMonth").addEventListener("click", () => {
+      if (IS_VIEW_ONLY) return;
+      if (!confirm("تصفير الشهر الحالي والاحتفاظ بأسماء وأسعار الفيلل؟")) return;
+      state.villas = state.villas.map(v => ({ ...v, paid: false }));
+      state.absences = { khaled: 0, khamis: 0, worker: 0 };
+      state.transactions = [];
+      state.khamisDeliveries = [];
+      render();
+      pushCloud();
+    });
+
+    loadLocal();
+    render();
+    pullCloud();
+    setInterval(pullCloud, 6000);
+  </script>
 </body>
 </html>
