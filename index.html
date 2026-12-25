@@ -1,4 +1,513 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة اللاندسكيب - Landy</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: #f3f6f4; color: #1c2420; font-family: Arial, Tahoma, sans-serif;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 12px; }
+    .hero {
+      background: linear-gradient(135deg, #146c43, #0d4d30); color: #fff;
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0; font-size: 1.15rem; }
+    .hero p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.9; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 12px; font-weight: bold;
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-white { background: #fff; color: #0d4d30; }
+    .btn-blue { background: #0d6efd; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-green { background: #146c43; color: #fff; }
+    .btn-soft { background: #e6f3ec; color: #0d4d30; }
+    .btn-red { background: #f8d7da; color: #b02a37; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+    .card {
+      background: #fff; border: 1px solid #dce5e0; border-radius: 14px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .stat { background: #f3f6f4; border-radius: 10px; padding: 10px; }
+    .stat small { color: #607068; display: block; font-size: 0.75rem; }
+    .stat b { font-size: 1.05rem; }
+    .bar { height: 10px; background: #e2e8e5; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .bar > div { height: 100%; background: #146c43; width: 0%; transition: 0.2s; }
+    .warn { background: #fff3cd; color: #856404; padding: 8px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; }
+    .kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #edf2ef; font-size: 0.84rem; }
+    .net {
+      margin-top: 8px; padding: 10px; border-radius: 10px; background: #e6f3ec;
+      color: #0d4d30; font-weight: bold; display: flex; justify-content: space-between;
+    }
+    .net.neg { background: #f8d7da; color: #b02a37; }
+    .abs {
+      margin-top: 8px; background: #f8faf9; border: 1px solid #dce5e0; border-radius: 10px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .step button { width: 32px; height: 32px; border: 1px solid #ccc; background: #fff; border-radius: 8px; font-weight: bold; font-size: 1rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #dce5e0; background: #fff; font-weight: bold; }
+    .tab.active { background: #146c43; color: #fff; border-color: #146c43; }
+    .villa {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid #eef2f0; flex-wrap: wrap;
+    }
+    .badge-paid { background: #e6f3ec; color: #0d4d30; padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: bold; }
+    .badge-unpaid { background: #eef2f0; color: #555; padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; }
+    .form { display: grid; gap: 8px; margin-top: 8px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #dce5e0; border-radius: 10px; font-size: 0.9rem; }
+    .log { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #e5ece8; font-size: 0.82rem; }
+    .footer { text-align: center; color: #607068; font-size: 0.8rem; font-weight: bold; padding: 14px 0 24px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; padding: 16px; }
+    .banner { background: #1d2939; color: #fff; padding: 10px; border-radius: 12px; margin-bottom: 10px; font-size: 0.82rem; font-weight: bold; display: none; }
+    .edit-only {}
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div id="viewBanner" class="banner">وضع المشاهدة فقط (محمد خميس) — التحديث لحظي من عند محمد خالد</div>
+
+  <div class="hero">
+    <h1>حاسبة أرباح مشروع اللاندسكيب</h1>
+    <p>محمد خالد (60%) • محمد خميس (40%) • العامل (1,000 ج / 4 زيارات)</p>
+    <p id="syncStatus" style="margin-top:6px; font-weight:bold;">الحالة: جاهز</p>
+    <div class="actions">
+      <button type="button" class="btn btn-blue edit-only" onclick="copyKhamisLink()">لينك خميس</button>
+      <button type="button" class="btn btn-white" onclick="copyWhatsapp()">تقرير واتساب</button>
+      <button type="button" class="btn btn-ghost edit-only" onclick="resetMonth()">تصفير الشهر</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+      <div>
+        <small style="color:#607068;">إجمالي التحصيل الحالي</small><br>
+        <b style="font-size:1.2rem;"><span id="collectedTotal">0</span> ج من <span id="expectedTotal">13,000</span> ج</b>
+      </div>
+      <span class="badge-paid" id="paidCount">0 من 9 فيلل</span>
+    </div>
+    <div class="bar"><div id="progressBar"></div></div>
+    <div id="coverageMsg" class="warn"></div>
+    <div class="grid-2">
+      <div class="stat"><small>صافي الربح للتوزيع</small><b id="distProfit">0 ج</b></div>
+      <div class="stat"><small>المتوقع لو الكل دفع</small><b>12,000 ج</b></div>
+    </div>
+  </div>
+
+  <!-- محمد خالد -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>محمد خالد (أنا)</b><span class="badge-paid">60%</span></div>
+    <div class="kv"><span>نصيبه قبل الغياب</span><b id="khaledShare">0 ج</b></div>
+    <div class="kv"><span>خصم الغياب</span><b id="khaledCut">0 ج</b></div>
+    <div class="kv"><span>سُلف مسحوبة</span><b id="khaledAdv">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="khaledAbsLbl">(0/4)</small></div>
+      <div class="step edit-only">
+        <button type="button" onclick="chgAbs('khaled',-1)">-</button>
+        <b id="khaledAbsNum" style="padding:0 6px;">0</b>
+        <button type="button" onclick="chgAbs('khaled',1)">+</button>
+      </div>
+    </div>
+    <div class="net" id="khaledNetBox"><span>الصافي ليا:</span><span id="khaledNet">0 ج</span></div>
+  </div>
+
+  <!-- محمد خميس -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>محمد خميس</b><span class="badge-paid">40%</span></div>
+    <div class="kv"><span>نصيبه قبل الغياب</span><b id="khamisShare">0 ج</b></div>
+    <div class="kv"><span>خصم الغياب</span><b id="khamisCut">0 ج</b></div>
+    <div class="kv"><span>سُلف مسحوبة</span><b id="khamisAdv">0 ج</b></div>
+    <div class="kv"><span>تم تسليمه نقداً</span><b id="khamisDel">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="khamisAbsLbl">(0/4)</small></div>
+      <div class="step edit-only">
+        <button type="button" onclick="chgAbs('khamis',-1)">-</button>
+        <b id="khamisAbsNum" style="padding:0 6px;">0</b>
+        <button type="button" onclick="chgAbs('khamis',1)">+</button>
+      </div>
+    </div>
+    <div class="net" id="khamisNetBox"><span id="khamisNetLbl">الباقي لخميس:</span><span id="khamisNet">0 ج</span></div>
+    <div class="edit-only" style="margin-top:8px;">
+      <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openDeliver()">+ تسليم فلوس لخميس</button>
+    </div>
+    <div id="delList" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- العامل -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>العامل</b><span class="badge-paid">1,000 ج</span></div>
+    <div class="kv"><span>خصم الغياب (250/يوم)</span><b id="workerCut">0 ج</b></div>
+    <div class="kv"><span>سُلف مسحوبة</span><b id="workerAdv">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="workerAbsLbl">(0/4)</small></div>
+      <div class="step edit-only">
+        <button type="button" onclick="chgAbs('worker',-1)">-</button>
+        <b id="workerAbsNum" style="padding:0 6px;">0</b>
+        <button type="button" onclick="chgAbs('worker',1)">+</button>
+      </div>
+    </div>
+    <div class="net"><span>مستحق العامل:</span><span id="workerNet">1,000 ج</span></div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tVillas" onclick="showTab('villas')">الفيلل</button>
+    <button type="button" class="tab" id="tFin" onclick="showTab('fin')">السُلف والمصاريف</button>
+  </div>
+
+  <div class="card" id="secVillas">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <b>قائمة الفيلل</b>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="addVilla()">+ إضافة فيلا</button>
+    </div>
+    <div id="villasList"></div>
+  </div>
+
+  <div class="card" id="secFin" style="display:none;">
+    <div class="edit-only">
+      <b>تسجيل سُلفة أو مصروف</b>
+      <div class="form">
+        <select id="txType">
+          <option value="advance_khaled">سُلفة محمد خالد</option>
+          <option value="advance_khamis">سُلفة محمد خميس</option>
+          <option value="advance_worker">سُلفة العامل</option>
+          <option value="expense">مصروف تشغيل</option>
+        </select>
+        <input type="number" id="txAmount" placeholder="المبلغ بالجنيه">
+        <input type="text" id="txNote" placeholder="ملاحظة (اختياري)">
+        <button type="button" class="btn btn-green" onclick="addTx()">إضافة</button>
+      </div>
+    </div>
+    <div id="txList" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="footer">فكرة وتنفيذ م/ محمد خالد</div>
+</div>
+
+<div class="modal-bg" id="delModal">
+  <div class="modal">
+    <h3 style="margin:0 0 10px;">تسليم دفعة لخميس</h3>
+    <div class="form">
+      <input type="number" id="delAmount" placeholder="المبلغ">
+      <input type="date" id="delDate">
+      <input type="text" id="delNote" placeholder="ملاحظة (كاش / إنستا باي)">
+      <button type="button" class="btn btn-green" onclick="saveDeliver()">حفظ الدفعة</button>
+      <button type="button" class="btn btn-red" onclick="closeDeliver()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var DB_URL = "https://mashroa-landy-default-rtdb.europe-west1.firebasedatabase.app/landy_project.json";
+  var STORE_KEY = "landy_v6_simple";
+  var VIEW_ONLY = window.location.search.indexOf("mode=view") !== -1;
+
+  var DEFAULT_VILLAS = [
+    { id: "v1", name: "فيلا نهاد", amount: 1200, paid: false },
+    { id: "v2", name: "فيلا العميد", amount: 1200, paid: false },
+    { id: "v3", name: "فيلا يحيى", amount: 1200, paid: false },
+    { id: "v4", name: "فيلا مصطفى", amount: 1500, paid: false },
+    { id: "v5", name: "فيلا دكتور محمد فؤاد", amount: 1800, paid: false },
+    { id: "v6", name: "فيلا محمد عمر", amount: 1500, paid: false },
+    { id: "v7", name: "فيلا حسين", amount: 2400, paid: false },
+    { id: "v8", name: "فيلا وائل", amount: 1200, paid: false },
+    { id: "v9", name: "فيلا عبد الحميد المطيري", amount: 1000, paid: false }
+  ];
+
+  var state = {
+    villas: JSON.parse(JSON.stringify(DEFAULT_VILLAS)),
+    absences: { khaled: 0, khamis: 0, worker: 0 },
+    transactions: [],
+    khamisDeliveries: [],
+    updatedAt: 0
+  };
+
+  function fmt(n) {
+    return Math.round(Number(n) || 0).toLocaleString("en-US");
+  }
+
+  function setStatus(msg) {
+    var el = document.getElementById("syncStatus");
+    if (el) el.innerText = "الحالة: " + msg;
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && p.villas) state = p;
+      }
+    } catch (e) {}
+  }
+
+  function pushCloud() {
+    if (VIEW_ONLY) return;
+    state.updatedAt = Date.now();
+    saveLocal();
+    setStatus("تم الحفظ محلياً ✓");
+    fetch(DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).then(function(r) {
+      setStatus(r.ok ? "متزامن مع Firebase ✓" : "محفوظ محلي (راجع Rules)");
+    }).catch(function() {
+      setStatus("محفوظ محلي فقط");
+    });
+  }
+
+  function pullCloud() {
+    fetch(DB_URL + "?t=" + Date.now())
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data || !data.villas) return;
+        if (!VIEW_ONLY && (data.updatedAt || 0) <= (state.updatedAt || 0)) return;
+        state = data;
+        if (!state.absences) state.absences = { khaled: 0, khamis: 0, worker: 0 };
+        if (!state.transactions) state.transactions = [];
+        if (!state.khamisDeliveries) state.khamisDeliveries = [];
+        saveLocal();
+        render();
+        setStatus("متصل بـ Firebase ✓");
+      }).catch(function() {});
+  }
+
+  function calc() {
+    var exp = 0, col = 0, cnt = 0;
+    for (var i = 0; i < state.villas.length; i++) {
+      exp += Number(state.villas[i].amount || 0);
+      if (state.villas[i].paid) { col += Number(state.villas[i].amount || 0); cnt++; }
+    }
+    var wAbs = state.absences.worker || 0;
+    var wCut = wAbs * 250;
+    var wAdv = 0, kAdv = 0, mAdv = 0, expenses = 0;
+    for (var j = 0; j < state.transactions.length; j++) {
+      var t = state.transactions[j];
+      var a = Number(t.amount || 0);
+      if (t.type === "advance_worker") wAdv += a;
+      if (t.type === "advance_khaled") kAdv += a;
+      if (t.type === "advance_khamis") mAdv += a;
+      if (t.type === "expense") expenses += a;
+    }
+    var wNet = Math.max(0, 1000 - wCut - wAdv);
+    var cov = wNet + expenses;
+    var dist = Math.max(0, col - cov);
+    var kShare = dist * 0.6;
+    var mShare = dist * 0.4;
+    var kAbs = state.absences.khaled || 0;
+    var mAbs = state.absences.khamis || 0;
+    var kCut = kShare * (kAbs / 4);
+    var mCut = mShare * (mAbs / 4);
+    var mDel = 0;
+    for (var d = 0; d < state.khamisDeliveries.length; d++) {
+      mDel += Number(state.khamisDeliveries[d].amount || 0);
+    }
+    return {
+      exp: exp, col: col, cnt: cnt,
+      wAbs: wAbs, wCut: wCut, wAdv: wAdv, wNet: wNet,
+      cov: cov, dist: dist, expenses: expenses,
+      kShare: kShare, kAbs: kAbs, kCut: kCut, kAdv: kAdv, kNet: kShare - kCut - kAdv,
+      mShare: mShare, mAbs: mAbs, mCut: mCut, mAdv: mAdv, mDel: mDel, mNet: mShare - mCut - mAdv - mDel
+    };
+  }
+
+  function render() {
+    var c = calc();
+    document.getElementById("collectedTotal").innerText = fmt(c.col);
+    document.getElementById("expectedTotal").innerText = fmt(c.exp);
+    document.getElementById("paidCount").innerText = c.cnt + " من " + state.villas.length + " فيلل";
+    document.getElementById("progressBar").style.width = (c.exp ? Math.min(100, (c.col / c.exp) * 100) : 0) + "%";
+    var rem = Math.max(0, c.cov - c.col);
+    document.getElementById("coverageMsg").innerText = rem > 0
+      ? "متبقي " + fmt(rem) + " ج لتغطية العامل والمصاريف (" + fmt(c.cov) + " ج)"
+      : "تمت تغطية العامل والمصاريف (" + fmt(c.cov) + " ج) بالكامل ✓";
+    document.getElementById("distProfit").innerText = fmt(c.dist) + " ج";
+
+    document.getElementById("khaledShare").innerText = fmt(c.kShare) + " ج";
+    document.getElementById("khaledCut").innerText = fmt(c.kCut) + " ج";
+    document.getElementById("khaledAdv").innerText = fmt(c.kAdv) + " ج";
+    document.getElementById("khaledAbsNum").innerText = c.kAbs;
+    document.getElementById("khaledAbsLbl").innerText = "(" + c.kAbs + "/4)";
+    document.getElementById("khaledNet").innerText = fmt(c.kNet) + " ج";
+    document.getElementById("khaledNetBox").className = "net" + (c.kNet < 0 ? " neg" : "");
+
+    document.getElementById("khamisShare").innerText = fmt(c.mShare) + " ج";
+    document.getElementById("khamisCut").innerText = fmt(c.mCut) + " ج";
+    document.getElementById("khamisAdv").innerText = fmt(c.mAdv) + " ج";
+    document.getElementById("khamisDel").innerText = fmt(c.mDel) + " ج";
+    document.getElementById("khamisAbsNum").innerText = c.mAbs;
+    document.getElementById("khamisAbsLbl").innerText = "(" + c.mAbs + "/4)";
+    document.getElementById("khamisNetLbl").innerText = c.mNet < 0 ? "زيادة/مقدم:" : "الباقي لخميس:";
+    document.getElementById("khamisNet").innerText = fmt(Math.abs(c.mNet)) + " ج";
+    document.getElementById("khamisNetBox").className = "net" + (c.mNet < 0 ? " neg" : "");
+
+    document.getElementById("workerCut").innerText = fmt(c.wCut) + " ج";
+    document.getElementById("workerAdv").innerText = fmt(c.wAdv) + " ج";
+    document.getElementById("workerAbsNum").innerText = c.wAbs;
+    document.getElementById("workerAbsLbl").innerText = "(" + c.wAbs + "/4)";
+    document.getElementById("workerNet").innerText = fmt(c.wNet) + " ج";
+
+    var dl = "";
+    for (var i = 0; i < state.khamisDeliveries.length; i++) {
+      var d = state.khamisDeliveries[i];
+      dl += '<div class="log"><span><b>' + fmt(d.amount) + ' ج</b> ' + (d.date || '') + ' ' + (d.note || '') + '</span>'
+         + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delDeliver(' + i + ')">حذف</button>')
+         + '</div>';
+    }
+    document.getElementById("delList").innerHTML = dl || '<small style="color:#607068;">لا توجد دفعات مُسلّمة بعد.</small>';
+
+    var vl = "";
+    for (var j = 0; j < state.villas.length; j++) {
+      var v = state.villas[j];
+      vl += '<div class="villa">'
+         + '<div><b>' + v.name + '</b><br><small style="color:#607068;">' + fmt(v.amount) + ' جنيه</small></div>'
+         + '<div style="display:flex; gap:6px; align-items:center;">'
+         + '<span class="' + (v.paid ? 'badge-paid' : 'badge-unpaid') + '">' + (v.paid ? 'مدفوعة' : 'لم تدفع') + '</span>'
+         + (VIEW_ONLY ? '' :
+            '<button type="button" class="btn ' + (v.paid ? 'btn-soft' : 'btn-green') + ' btn-sm" onclick="toggleVilla(' + j + ')">' + (v.paid ? 'إلغاء' : 'تم الدفع') + '</button>'
+            + '<button type="button" class="btn btn-red btn-sm" onclick="delVilla(' + j + ')">حذف</button>')
+         + '</div></div>';
+    }
+    document.getElementById("villasList").innerHTML = vl;
+
+    var labels = { advance_khaled: "سُلفة خالد", advance_khamis: "سُلفة خميس", advance_worker: "سُلفة عامل", expense: "مصروف" };
+    var tl = "";
+    for (var k = 0; k < state.transactions.length; k++) {
+      var tx = state.transactions[k];
+      tl += '<div class="log"><span><b>' + (labels[tx.type] || tx.type) + '</b>: ' + fmt(tx.amount) + ' ج ' + (tx.note || '') + '</span>'
+         + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delTx(' + k + ')">حذف</button>')
+         + '</div>';
+    }
+    document.getElementById("txList").innerHTML = tl || '<small style="color:#607068;">لا توجد سُلف أو مصاريف.</small>';
+
+    if (VIEW_ONLY) {
+      document.getElementById("viewBanner").style.display = "block";
+      var els = document.querySelectorAll(".edit-only");
+      for (var x = 0; x < els.length; x++) els[x].classList.add("hide");
+    }
+  }
+
+  function toggleVilla(idx) {
+    if (VIEW_ONLY) return;
+    state.villas[idx].paid = !state.villas[idx].paid;
+    render(); pushCloud();
+  }
+  function delVilla(idx) {
+    if (VIEW_ONLY) return;
+    state.villas.splice(idx, 1);
+    render(); pushCloud();
+  }
+  function addVilla() {
+    if (VIEW_ONLY) return;
+    var name = prompt("اسم الفيلا:");
+    if (!name) return;
+    var amt = Number(prompt("المبلغ بالجنيه:", "1200"));
+    if (!amt || amt <= 0) return;
+    state.villas.push({ id: "v" + Date.now(), name: name, amount: amt, paid: false });
+    render(); pushCloud();
+  }
+  function chgAbs(who, delta) {
+    if (VIEW_ONLY) return;
+    var cur = Number(state.absences[who] || 0) + delta;
+    if (cur < 0) cur = 0;
+    if (cur > 4) cur = 4;
+    state.absences[who] = cur;
+    render(); pushCloud();
+  }
+  function addTx() {
+    if (VIEW_ONLY) return;
+    var type = document.getElementById("txType").value;
+    var amt = Number(document.getElementById("txAmount").value);
+    var note = document.getElementById("txNote").value;
+    if (!amt || amt <= 0) { alert("اكتب مبلغ صحيح"); return; }
+    state.transactions.unshift({ type: type, amount: amt, note: note });
+    document.getElementById("txAmount").value = "";
+    document.getElementById("txNote").value = "";
+    render(); pushCloud();
+  }
+  function delTx(idx) {
+    if (VIEW_ONLY) return;
+    state.transactions.splice(idx, 1);
+    render(); pushCloud();
+  }
+  function openDeliver() {
+    if (VIEW_ONLY) return;
+    document.getElementById("delDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("delModal").classList.add("open");
+  }
+  function closeDeliver() {
+    document.getElementById("delModal").classList.remove("open");
+  }
+  function saveDeliver() {
+    if (VIEW_ONLY) return;
+    var amt = Number(document.getElementById("delAmount").value);
+    if (!amt || amt <= 0) { alert("اكتب مبلغ صحيح"); return; }
+    state.khamisDeliveries.unshift({
+      amount: amt,
+      date: document.getElementById("delDate").value,
+      note: document.getElementById("delNote").value
+    });
+    document.getElementById("delAmount").value = "";
+    document.getElementById("delNote").value = "";
+    closeDeliver(); render(); pushCloud();
+  }
+  function delDeliver(idx) {
+    if (VIEW_ONLY) return;
+    state.khamisDeliveries.splice(idx, 1);
+    render(); pushCloud();
+  }
+  function showTab(t) {
+    document.getElementById("secVillas").style.display = t === "villas" ? "block" : "none";
+    document.getElementById("secFin").style.display = t === "fin" ? "block" : "none";
+    document.getElementById("tVillas").className = "tab" + (t === "villas" ? " active" : "");
+    document.getElementById("tFin").className = "tab" + (t === "fin" ? " active" : "");
+  }
+  function copyKhamisLink() {
+    var base = window.location.href.split("?")[0];
+    prompt("انسخ لينك المشاهدة لخميس:", base + "?mode=view");
+  }
+  function copyWhatsapp() {
+    var c = calc();
+    var msg = "*تقرير حسابات اللاندسكيب*\n"
+      + "التحصيل: " + fmt(c.col) + " / " + fmt(c.exp) + " ج\n"
+      + "العامل: " + fmt(c.wNet) + " ج (غياب " + c.wAbs + "/4)\n"
+      + "محمد خالد (60%): " + fmt(c.kNet) + " ج (غياب " + c.kAbs + "/4)\n"
+      + "محمد خميس (40%): " + (c.mNet < 0 ? "زيادة " : "الباقي ") + fmt(Math.abs(c.mNet)) + " ج (مُسلّم " + fmt(c.mDel) + " ج)";
+    prompt("انسخ التقرير لواتساب:", msg);
+  }
+  function resetMonth() {
+    if (VIEW_ONLY) return;
+    if (!confirm("تصفير الشهر الحالي والاحتفاظ بالفيلل؟")) return;
+    for (var i = 0; i < state.villas.length; i++) state.villas[i].paid = false;
+    state.absences = { khaled: 0, khamis: 0, worker: 0 };
+    state.transactions = [];
+    state.khamisDeliveries = [];
+    render(); pushCloud();
+  }
+
+  loadLocal();
+  render();
+  pullCloud();
+</script>
+</body>
+</html>
+ html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
