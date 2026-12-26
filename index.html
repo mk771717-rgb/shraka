@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حاسبة اللاندسكيب - Landy (Firebase)</title>
+  <title>حاسبة أرباح مشروع اللاندسكيب - Landy</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -76,6 +76,10 @@
     .modal-bg.open { display: flex; }
     .modal { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; padding: 16px; }
     .banner { background: #1d2939; color: #fff; padding: 10px; border-radius: 12px; margin-bottom: 10px; font-size: 0.82rem; font-weight: bold; display: none; }
+    .share-box {
+      background: #f3f6f4; border: 1px solid #dce5e0; border-radius: 10px; padding: 8px;
+      font-size: 0.78rem; word-break: break-all; margin: 8px 0; direction: ltr; text-align: left;
+    }
     .hide { display: none !important; }
   </style>
 </head>
@@ -88,7 +92,7 @@
     <p>محمد خالد (60%) • محمد خميس (40%) • العامل منفصل للتقفيل (1,000 ج / 4 زيارات)</p>
     <p id="syncStatus" style="margin-top:6px; font-weight:bold;">الحالة: جاهز</p>
     <div class="actions">
-      <button type="button" class="btn btn-blue edit-only" onclick="copyKhamisLink()">لينك خميس</button>
+      <button type="button" class="btn btn-blue edit-only" onclick="openShareModal()">لينك خميس</button>
       <button type="button" class="btn btn-white" onclick="copyWhatsapp()">تقرير واتساب</button>
       <button type="button" class="btn btn-ghost edit-only" onclick="manualSync()">مزامنة الآن</button>
       <button type="button" class="btn btn-ghost edit-only" onclick="resetMonth()">تصفير الشهر</button>
@@ -217,6 +221,7 @@
   <div class="footer">فكرة وتنفيذ م/ محمد خالد</div>
 </div>
 
+<!-- Modal تسليم لخميس -->
 <div class="modal-bg" id="delModal">
   <div class="modal">
     <h3 style="margin:0 0 10px;">تسليم دفعة لخميس</h3>
@@ -230,10 +235,24 @@
   </div>
 </div>
 
+<!-- Modal لينك خميس -->
+<div class="modal-bg" id="shareModal">
+  <div class="modal">
+    <h3 style="margin:0 0 6px;">لينك المشاهدة لخميس</h3>
+    <small style="color:#607068;">يفتح في وضع قراءة فقط بدون أي تعديل</small>
+    <div class="share-box" id="khamisLinkBox"></div>
+    <div class="form">
+      <button type="button" class="btn btn-blue" onclick="copyShareLink()">نسخ اللينك</button>
+      <button type="button" class="btn btn-green" onclick="openShareWhatsApp()">إرسال على واتساب</button>
+      <button type="button" class="btn btn-red" onclick="closeShareModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <script>
   var DB_URL = "https://mashroa-landy-default-rtdb.europe-west1.firebasedatabase.app/landy_project.json";
-  var STORE_KEY = "landy_v7_firebase_worker_split";
-  var VIEW_ONLY = window.location.search.indexOf("mode=view") !== -1;
+  var STORE_KEY = "landy_v8_github_pages";
+  var VIEW_ONLY = new URLSearchParams(window.location.search).get("mode") === "view";
 
   var DEFAULT_VILLAS = [
     { id: "v1", name: "فيلا نهاد", amount: 1200, paid: false },
@@ -256,6 +275,16 @@
     workerSettled: false,
     updatedAt: 0
   };
+
+  function getKhamisUrl() {
+    var base = window.location.origin + window.location.pathname;
+    if (!base.endsWith("/")) {
+      var parts = base.split("/");
+      var last = parts[parts.length - 1];
+      if (last && last.indexOf(".") === -1) base += "/";
+    }
+    return base + "?mode=view";
+  }
 
   function fmt(n) {
     return Math.round(Number(n) || 0).toLocaleString("en-US");
@@ -294,7 +323,7 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state)
     }).then(function(r) {
-      setStatus(r.ok ? "متزامن مع Firebase ✓" : "محلي (افتح Rules في Firebase)");
+      setStatus(r.ok ? "متزامن مع Firebase ✓" : "محلي (راجع Rules في Firebase)");
     }).catch(function() {
       setStatus("محفوظ محلي فقط");
     });
@@ -546,9 +575,29 @@
     document.getElementById("tVillas").className = "tab" + (t === "villas" ? " active" : "");
     document.getElementById("tFin").className = "tab" + (t === "fin" ? " active" : "");
   }
-  function copyKhamisLink() {
-    var base = window.location.href.split("?")[0];
-    prompt("انسخ لينك المشاهدة لخميس:", base + "?mode=view");
+  function openShareModal() {
+    document.getElementById("khamisLinkBox").innerText = getKhamisUrl();
+    document.getElementById("shareModal").classList.add("open");
+  }
+  function closeShareModal() {
+    document.getElementById("shareModal").classList.remove("open");
+  }
+  function copyShareLink() {
+    var link = getKhamisUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function() {
+        alert("تم نسخ لينك خميس ✓");
+      }).catch(function() {
+        prompt("انسخ اللينك:", link);
+      });
+    } else {
+      prompt("انسخ اللينك:", link);
+    }
+  }
+  function openShareWhatsApp() {
+    var link = getKhamisUrl();
+    var txt = encodeURIComponent("لينك متابعة حسابات اللاندسكيب (مشاهدة فقط):\n" + link);
+    window.open("https://wa.me/?text=" + txt, "_blank");
   }
   function copyWhatsapp() {
     var c = calc();
@@ -557,7 +606,15 @@
       + "العامل (منفصل): " + fmt(c.wNet) + " ج (غياب " + c.wAbs + "/4)" + (state.workerSettled ? " - تم التصفية" : "") + "\n"
       + "محمد خالد (60%): " + fmt(c.kNet) + " ج (غياب " + c.kAbs + "/4)\n"
       + "محمد خميس (40%): " + (c.mNet < 0 ? "زيادة " : "الباقي ") + fmt(Math.abs(c.mNet)) + " ج (مُسلّم " + fmt(c.mDel) + " ج)";
-    prompt("انسخ التقرير لواتساب:", msg);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function() {
+        alert("تم نسخ تقرير واتساب ✓");
+      }).catch(function() {
+        prompt("انسخ التقرير لواتساب:", msg);
+      });
+    } else {
+      prompt("انسخ التقرير لواتساب:", msg);
+    }
   }
   function resetMonth() {
     if (VIEW_ONLY) return;
