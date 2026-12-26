@@ -1,908 +1,662 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اتحاد ابراج ميدو — لوحة رئيس الاتحاد</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كشف حسابات وأرباح اللاندسكيب — Landy</title>
   <style>
-    :root {
-      --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8; --ink: #0d231d; --muted: #5d736c;
-      --emerald: #0b6e56; --emerald-2: #129b76; --mint: #e3f5ee; --gold: #d99b16; --gold-off: #d6dfd9;
-      --warn-bg: #fff4db; --warn-ink: #9c6200; --danger: #cf3b3b; --danger-bg: #fdecec;
-      --arch-bg: #e7eef4; --arch-ink: #2c4a63;
-      --line: rgba(13, 35, 29, 0.08); --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
-      --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; max-width: 100%; overflow-x: clip; font-family: "Cairo", system-ui, sans-serif;
-      background: radial-gradient(circle at 90% 0%, rgba(18, 155, 118, 0.13), transparent 42%),
-        radial-gradient(circle at 10% 18%, rgba(11, 110, 86, 0.09), transparent 36%), var(--bg);
-      color: var(--ink); padding-bottom: 100px;
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: #f3f6f4; color: #1c2420; font-family: Arial, Tahoma, sans-serif;
     }
-    .ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .ico-lg { width: 18px; height: 18px; flex-shrink: 0; }
-    .topbar, .wrap, main, section, .hero, .hero-grid, .hero-top-row, .section-head, .search-bar { max-width: 100%; min-width: 0; }
-    .topbar {
-      position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .logo {
-      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
-      background: linear-gradient(145deg, #084c3c, #14b88a); color: #fff; display: grid; place-items: center;
-      box-shadow: 0 8px 16px rgba(11, 110, 86, 0.22);
-    }
-    .brand > div { min-width: 0; }
-    .brand h1 { margin: 0; font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; background: var(--mint); color: var(--emerald);
-      border: 1px solid rgba(11, 110, 86, 0.18); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-    }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 3px rgba(20,184,138,0.22); }
-    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 12px; }
     .hero {
-      position: relative; overflow: hidden; background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
-      color: #fff; border-radius: 18px; padding: 12px; box-shadow: var(--shadow-md); margin-bottom: 4px;
+      background: linear-gradient(135deg, #146c43, #0d4d30); color: #fff;
+      border-radius: 18px; padding: 16px; margin-bottom: 12px;
     }
-    .hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none; }
-    .hero-grid { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; }
-    .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
-    .hero-tag { font-size: 11px; opacity: 0.9; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .month-select {
-      width: auto; min-width: 112px; max-width: 48%; flex-shrink: 0; background-color: rgba(255, 255, 255, 0.18); color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 10px; padding: 4px 8px 4px 28px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: left 8px center; background-size: 14px;
+    .hero h1 { margin: 0; font-size: 1.15rem; }
+    .hero p { margin: 4px 0 0; font-size: 0.8rem; opacity: 0.92; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 12px; font-weight: bold;
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .month-select option { color: var(--ink); background: #fff; }
-    .hero h2 { margin: 0; font-size: 16px; font-weight: 900; }
-    .hero p { display: none; }
-    .hero-star { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 13px; padding: 7px 10px; min-width: 0; }
-    .hero-star-trophy { width: 28px; height: 28px; border-radius: 9px; background: rgba(255, 214, 92, 0.26); color: #ffd966; display: grid; place-items: center; flex-shrink: 0; }
-    .hero-star-body { min-width: 0; flex: 1; }
-    .hero-star-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
-    .hero-star-lbl { font-size: 10.5px; opacity: 0.92; font-weight: 800; flex-shrink: 0; }
-    .hero-star-val { font-size: 12px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hero-star-meta { font-size: 10.5px; opacity: 0.85; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hero-star-score { background: #fff3c4; color: #7a4b00; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
-    .hero-actions { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; scrollbar-width: none; padding-bottom: 2px; }
-    .hero-actions::-webkit-scrollbar { display: none; }
-    .btn-ghost-white { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; padding: 6px 9px; font-family: inherit; font-weight: 800; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
-    .btn-danger-white { background: rgba(207, 59, 59, 0.32); color: #ffe8e8; border: 1px solid rgba(255, 200, 200, 0.35); border-radius: 10px; padding: 6px 9px; font-family: inherit; font-weight: 800; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
-    .archive-banner { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid rgba(156, 98, 0, 0.25); border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
-    .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
-    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 9px 10px; text-align: center; box-shadow: var(--shadow-sm); min-width: 0; }
-    .kpi .val { font-size: 18px; font-weight: 900; line-height: 1.1; }
-    .kpi .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
-    .kpi-btn { border: 0; font-family: inherit; cursor: pointer; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px; min-height: 50px; transition: transform 0.12s ease; }
-    .kpi-btn:active { transform: scale(0.98); }
-    .kpi-add { background: linear-gradient(135deg, var(--emerald), var(--emerald-2)); color: #fff; box-shadow: 0 8px 16px rgba(11, 110, 86, 0.18); }
-    .kpi-backup { background: var(--mint); color: var(--emerald); border: 1px solid rgba(11, 110, 86, 0.22); }
-    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .section-head h3 { margin: 0; font-size: 14.5px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
-    .filters { display: flex; gap: 5px; flex-wrap: wrap; max-width: 100%; }
-    .chip-btn { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 4px 9px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-    .chip-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-    .search-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: var(--shadow-sm); }
-    .search-bar input { grid-column: 1 / -1; min-width: 0; width: 100%; }
-    .search-bar select { min-width: 0; width: 100%; }
-    .guards-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    @media (min-width: 640px) { .guards-grid { grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); } }
-    .g-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
-    .g-card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
-    .g-card.is-warn { border-color: rgba(217, 155, 22, 0.35); }
-    .g-card.is-arch { border-color: rgba(44, 74, 99, 0.28); background: #f8fbfe; }
-    .g-card.is-open .g-details { display: grid; gap: 9px; }
-    .g-card.is-open .g-chev { transform: rotate(180deg); }
-    .g-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; user-select: none; min-width: 0; max-width: 100%; }
-    .g-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .g-head-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .g-avatar { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; background: var(--mint); border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.08); flex-shrink: 0; }
-    .g-name { font-weight: 900; font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
-    .g-nick { color: var(--emerald); font-weight: 800; font-size: 11.5px; }
-    .g-meta { font-size: 11px; color: var(--muted); font-weight: 600; overflow-wrap: anywhere; }
-    .g-mini-score { background: #fffaf0; border: 1px solid rgba(217,155,22,0.28); color: #8a5a00; border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
-    .g-chev { width: 28px; height: 28px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--emerald); transition: transform 0.2s ease; }
-    .g-details { display: none; padding-top: 9px; border-top: 1px dashed var(--line); }
-    .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-    .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 3px 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-    .meta-pill.ok { background: var(--mint); border-color: rgba(11,110,86,0.2); color: var(--emerald); }
-    .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
-    .meta-pill.danger { background: var(--danger-bg); border-color: rgba(207,59,59,0.25); color: var(--danger); }
-    .meta-pill.booked { background: #e8eefc; border-color: rgba(37,99,235,0.25); color: #1d4ed8; }
-    .meta-pill.arch { background: var(--arch-bg); border-color: rgba(44,74,99,0.22); color: var(--arch-ink); }
-    .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
-    .star-ico { width: 14px; height: 14px; color: var(--gold-off); }
-    .star-ico.on { color: var(--gold); }
-    .stars-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
-    .admin-crit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
-    .admin-crit-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 800; }
-    .admin-crit-score { color: #8a5a00; font-weight: 900; white-space: nowrap; }
-    .history-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 5px; }
-    .history-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
-    .history-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .status-banner { border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
-    .st-black { background: var(--danger-bg); color: var(--danger); }
-    .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .st-arch { background: var(--arch-bg); color: var(--arch-ink); }
-    .secret-strip { background: var(--surface-2); border: 1px dashed rgba(11,110,86,0.22); border-radius: 12px; padding: 8px 10px; font-size: 11.5px; color: #2b453d; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .g-actions { display: flex; gap: 7px; flex-wrap: wrap; }
-    .btn { border: 0; border-radius: 11px; padding: 8px 11px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; flex: 1; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn-primary { background: var(--emerald); color: #fff; }
-    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-    .btn-wa { background: #e7f8ef; color: #0b6e56; border: 1px solid rgba(11,110,86,0.22); }
-    .btn-warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); }
-    .rev-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
-    .pill-pending { background: var(--warn-bg); color: var(--warn-ink); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .pill-ok { background: var(--mint); color: var(--emerald); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .quote { background: var(--surface-2); border-right: 3px solid var(--emerald-2); border-radius: 11px; padding: 9px 12px; margin: 8px 0; font-size: 12.5px; color: #223832; }
-    .drawer-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(9, 24, 19, 0.55); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
-    .drawer { width: 100%; max-width: 680px; max-height: 92vh; overflow: auto; background: var(--surface); border-top-left-radius: 26px; border-top-right-radius: 26px; padding: 18px; box-shadow: 0 -18px 40px rgba(0,0,0,0.2); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
-    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select { width: 100%; padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 12.5px; color: var(--ink); }
-    select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-left: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 9px center; background-size: 14px; }
-    input[type="date"] { direction: ltr; text-align: right; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-    .thumbs img { width: 92px; height: 60px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-    .id-vault { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
-    .id-vault-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .id-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
-    .id-item { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 9px; display: grid; gap: 7px; }
-    .id-item img { width: 100%; height: 130px; object-fit: cover; border-radius: 9px; cursor: zoom-in; border: 1px solid var(--line); }
-    .id-item-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; }
-    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 9px; flex: 0; }
-    .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(5, 14, 11, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; gap: 12px; }
-    .lightbox img { max-width: min(92vw, 900px); max-height: 76vh; object-fit: contain; border-radius: 16px; background: #fff; }
-    .lightbox-bar { display: flex; gap: 10px; flex-wrap: wrap; }
-    .dock { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 40; width: min(620px, calc(100% - 16px)); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 4px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; box-shadow: 0 12px 28px rgba(13, 35, 29, 0.16); }
-    .dock button { border: 0; background: transparent; border-radius: 14px; padding: 7px 2px; font-family: inherit; font-weight: 800; font-size: 10px; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
-    .dock button.active { background: var(--mint); color: var(--emerald); }
-    .badge-num { background: var(--gold); color: #fff; font-size: 9px; padding: 0 5px; border-radius: 999px; }
-    .app-footer { text-align: center; padding: 14px 12px 10px; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.65; }
-    .app-footer .footer-sub { display: block; font-size: 11px; font-weight: 700; opacity: 0.85; }
-    .hidden { display: none !important; }
-    .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 70; background: #073f32; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
-    .empty { background: var(--surface); border: 1px dashed rgba(11,110,86,0.25); border-radius: 20px; padding: 28px 16px; text-align: center; }
+    .btn-white { background: #fff; color: #0d4d30; }
+    .btn-blue { background: #0d6efd; color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-green { background: #146c43; color: #fff; }
+    .btn-soft { background: #e6f3ec; color: #0d4d30; }
+    .btn-red { background: #f8d7da; color: #b02a37; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+    .card {
+      background: #fff; border: 1px solid #dce5e0; border-radius: 14px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .stat { background: #f3f6f4; border-radius: 10px; padding: 10px; }
+    .stat small { color: #607068; display: block; font-size: 0.75rem; }
+    .stat b { font-size: 1.05rem; }
+    .bar { height: 10px; background: #e2e8e5; border-radius: 99px; overflow: hidden; margin: 10px 0; }
+    .bar > div { height: 100%; background: #146c43; width: 0%; transition: 0.2s; }
+    .info { background: #e6f3ec; color: #0d4d30; padding: 8px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; }
+    .warn { background: #fff3cd; color: #856404; padding: 8px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; }
+    .switch-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: #f8faf9; border: 1px solid #dce5e0; border-radius: 12px; padding: 10px 12px; margin-top: 10px;
+    }
+    .kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #edf2ef; font-size: 0.84rem; }
+    .net {
+      margin-top: 8px; padding: 10px; border-radius: 10px; background: #e6f3ec;
+      color: #0d4d30; font-weight: bold; display: flex; justify-content: space-between;
+    }
+    .net.neg { background: #f8d7da; color: #b02a37; }
+    .abs {
+      margin-top: 8px; background: #f8faf9; border: 1px solid #dce5e0; border-radius: 10px;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .abs-list { margin-top: 6px; }
+    .abs-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; background: #f8faf9; border-radius: 8px; margin-top: 4px; font-size: 0.78rem;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #dce5e0; background: #fff; font-weight: bold; cursor: pointer; }
+    .tab.active { background: #146c43; color: #fff; border-color: #146c43; }
+    .villa {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 0; border-bottom: 1px solid #eef2f0; flex-wrap: wrap;
+    }
+    .badge-paid { background: #e6f3ec; color: #0d4d30; padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: bold; }
+    .badge-unpaid { background: #eef2f0; color: #555; padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; }
+    .form { display: grid; gap: 8px; margin-top: 8px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #dce5e0; border-radius: 10px; font-size: 0.9rem; }
+    .log { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #e5ece8; font-size: 0.82rem; }
+    .footer { text-align: center; color: #607068; font-size: 0.8rem; font-weight: bold; padding: 14px 0 24px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; padding: 16px; }
+    .share-box {
+      background: #f3f6f4; border: 1px solid #dce5e0; border-radius: 10px; padding: 8px;
+      font-size: 0.78rem; word-break: break-all; margin: 8px 0; direction: ltr; text-align: left;
+    }
+    .hide { display: none !important; }
   </style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></symbol>
-    <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
-    <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
-    <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo"><svg class="ico-lg"><use href="#i-shield"/></svg></div>
-      <div><h1>اتحاد أبراج ميدو</h1><p>لوحة رئيس الاتحاد</p></div>
+<div class="wrap">
+  <div class="hero">
+    <h1>كشف حسابات وأرباح مشروع اللاندسكيب</h1>
+    <p>م/ محمد خالد (60%) • محمد خميس (40%) • بند العامل مستقل (1,000 ج / 4 زيارات)</p>
+    <p id="syncStatus" style="margin-top:6px; font-weight:bold;">الحالة: جاهز</p>
+    <div class="actions">
+      <button type="button" class="btn btn-blue edit-only" onclick="openShareModal()">رابط العرض للشريك</button>
+      <button type="button" class="btn btn-white" onclick="copyWhatsapp()">تقرير واتساب</button>
+      <button type="button" class="btn btn-ghost edit-only" onclick="manualSync()">مزامنة الآن</button>
+      <button type="button" class="btn btn-ghost edit-only" onclick="resetMonth()">إقفال / تصفير الشهر</button>
     </div>
-    <div class="live-badge"><span class="dot-live"></span><span id="connLabel">مزامنة</span></div>
-  </header>
+  </div>
 
-  <div class="toast hidden" id="toast"></div>
-
-  <main class="wrap">
-    <section id="view-guards">
-      <div class="hero">
-        <div class="hero-grid">
-          <div class="hero-top-row">
-            <div class="hero-tag"><svg class="ico"><use href="#i-lock"/></svg> محمية بكلمة مرور للإدارة</div>
-            <select class="month-select" id="monthPicker" onchange="setMonthView(this.value)" title="اختر شهر التقييم">
-              <option value="current">الشهر الحالي</option>
-            </select>
-          </div>
-          <h2>ملفات الحراس والاعتماد</h2>
-          <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية.</p>
-          <div class="hero-star" id="heroStarBox">
-            <div class="hero-star-trophy"><svg class="ico-lg"><use href="#i-trophy"/></svg></div>
-            <div class="hero-star-body">
-              <div class="hero-star-line"><span class="hero-star-lbl">نجم الشهر:</span><span class="hero-star-val" id="admSomName">بانتظار التقييمات</span></div>
-              <div class="hero-star-meta" id="admSomMeta">—</div>
-            </div>
-            <span class="hero-star-score" id="admSomScore">0.0 / 5</span>
-          </div>
-          <div class="hero-actions">
-            <button class="btn-ghost-white" type="button" onclick="triggerImportExcel()"><svg class="ico"><use href="#i-upload"/></svg> استيراد Excel</button>
-            <button class="btn-ghost-white" type="button" onclick="downloadImportTemplate()"><svg class="ico"><use href="#i-download"/></svg> قالب Excel</button>
-            <button class="btn-ghost-white" type="button" onclick="exportSelectedMonthExcel()"><svg class="ico"><use href="#i-download"/></svg> Excel الشهر</button>
-            <button class="btn-danger-white" type="button" onclick="resetMonthlyReviews()"><svg class="ico"><use href="#i-trash"/></svg> أرشفة وتصفير</button>
-            <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv" class="hidden" />
-          </div>
-        </div>
-      </div>
-
-      <div class="archive-banner hidden" id="archiveBanner">
-        <span id="archiveBannerText">عرض أرشيف شهر سابق</span>
-        <button class="btn btn-soft btn-sm" type="button" onclick="setMonthView('current')">العودة للشهر الحالي</button>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi"><div class="val" id="kGuards">0</div><div class="lbl"><svg class="ico"><use href="#i-users"/></svg> الحراس</div></div>
-        <div class="kpi"><div class="val" style="color:var(--emerald)" id="kAvg">0.0</div><div class="lbl"><svg class="ico"><use href="#i-star"/></svg> المتوسط</div></div>
-        <button class="kpi kpi-btn kpi-add" type="button" onclick="openDrawer()"><svg class="ico-lg"><use href="#i-plus"/></svg><span style="font-size:12.5px;font-weight:900;">إضافة حارس</span></button>
-        <button class="kpi kpi-btn kpi-backup" type="button" onclick="exportExcelBackup()"><svg class="ico-lg"><use href="#i-download"/></svg><span style="font-size:12.5px;font-weight:900;">باك أب Excel</span></button>
-      </div>
-
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
       <div>
-        <div class="section-head">
-          <h3><svg class="ico"><use href="#i-users"/></svg> فريق الحراسة</h3>
-          <div class="filters">
-            <button class="chip-btn active" data-f="all" onclick="setFilter('all')">الكل</button>
-            <button class="chip-btn" data-f="warning" onclick="setFilter('warning')"><svg class="ico"><use href="#i-warn"/></svg> تحذيرات (≤3)</button>
-            <button class="chip-btn" data-f="blacklist" onclick="setFilter('blacklist')"><svg class="ico"><use href="#i-ban"/></svg> بلاك ليست</button>
-            <button class="chip-btn" data-f="archive" onclick="setFilter('archive')"><svg class="ico"><use href="#i-archive"/></svg> أرشيف</button>
-          </div>
-        </div>
-        <div class="search-bar">
-          <input id="guardSearch" type="search" placeholder="ابحث بالاسم، الشهرة، البرج، القومي، أو التليفون..." oninput="render()" />
-          <select id="buildingFilter" onchange="render()"><option value="">كل الأبراج</option></select>
-          <select id="guardSort" onchange="render()">
-            <option value="default">الترتيب الافتراضي</option>
-            <option value="rating_desc">الأعلى تقييماً</option>
-            <option value="rating_asc">الأقل تقييماً</option>
-            <option value="name">الاسم (أ - ي)</option>
-          </select>
-        </div>
-        <div class="guards-grid" id="guardsGrid"></div>
+        <small style="color:#607068;">إجمالي التحصيل الفعلي</small><br>
+        <b style="font-size:1.2rem;"><span id="collectedTotal">0</span> ج من <span id="expectedTotal">13,000</span> ج</b>
       </div>
-    </section>
+      <span class="badge-paid" id="paidCount">0 من 9 فيلل</span>
+    </div>
+    <div class="bar"><div id="progressBar"></div></div>
+    <div id="workerModeMsg" class="info"></div>
 
-    <section id="view-candidates" class="hidden">
-      <div class="section-head">
-        <h3><svg class="ico"><use href="#i-userplus"/></svg> مرشحو الحراسة (باحثون عن عمل)</h3>
-        <button class="btn btn-primary" style="flex:0;" type="button" onclick="openCandDrawer()"><svg class="ico"><use href="#i-plus"/></svg> إضافة مرشح</button>
+    <div class="switch-row edit-only">
+      <div>
+        <b style="font-size:0.86rem;">فصل بند العامل للتصفية الختامية</b><br>
+        <small style="color:#607068;">عند التفعيل: تُحتسب النسب على المحصّل بعد المصاريف ويُصفّى العامل عند التقفيل أو اكتمال التحصيل</small>
       </div>
-      <div class="search-bar"><input id="candSearch" type="search" placeholder="ابحث في المرشحين بالاسم، الشهرة، الرقم القومي، أو التليفون..." oninput="render()" /></div>
-      <div class="guards-grid" id="candidatesGrid"></div>
-    </section>
+      <button type="button" class="btn btn-green btn-sm" id="btnToggleWorkerMode" onclick="toggleWorkerMode()">مفعّل</button>
+    </div>
 
-    <section id="view-requests" class="hidden">
-      <div class="section-head"><h3><svg class="ico"><use href="#i-inbox"/></svg> طلبات السكان لاختيار حارس</h3></div>
-      <div id="requestsBox"></div>
-    </section>
-
-    <section id="view-reviews" class="hidden">
-      <div class="section-head"><h3><svg class="ico"><use href="#i-check"/></svg> مراجعة تقييمات السكان</h3></div>
-      <div id="reviewsBox"></div>
-    </section>
-
-    <section id="view-share" class="hidden">
-      <div class="rev-card">
-        <h3 style="margin:0 0 6px;display:inline-flex;align-items:center;gap:6px;"><svg class="ico"><use href="#i-link"/></svg> رابط بوابة السكان</h3>
-        <input readonly value="https://mk771717-rgb.github.io/horasmido/residents.html" onclick="this.select()" />
-        <div style="margin-top:12px;"><button class="btn btn-primary" style="width:100%;" type="button" onclick="copyShare()"><svg class="ico"><use href="#i-link"/></svg> نسخ الرابط</button></div>
-      </div>
-    </section>
-
-    <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد<span class="footer-sub">تحت إشراف اتحاد أبراج ميدو</span></footer>
-  </main>
-
-  <div class="drawer-backdrop hidden" id="drawerBackdrop">
-    <div class="drawer">
-      <div class="section-head"><h3 id="drawerTitle">إضافة حارس جديد</h3><button class="btn btn-soft" style="flex:0;" type="button" onclick="closeDrawer()">إغلاق</button></div>
-      <form id="guardForm" class="form-grid">
-        <input type="hidden" id="gId" />
-        <div><label>الاسم الكامل</label><input id="gName" required /></div>
-        <div><label>اسم الشهرة (اختياري)</label><input id="gNickname" /></div>
-        <div><label>العمارة / البرج</label><input id="gBuilding" required /></div>
-        <div><label>حالة الحارس</label><select id="gStatus"><option value="active">نشط (طبيعي)</option><option value="blacklisted">قائمة سوداء (بلاك ليست)</option></select></div>
-        <div><label>تاريخ التعيين</label><input type="date" id="gStart" /></div>
-        <div><label>الإجازة الأسبوعية</label><input id="gOff" /></div>
-        <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" value="0" /></div>
-        <div><label>الاستعلام الأمني</label><select id="gSecurityCheck"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select></div>
-        <div><label>تحليل المخدرات</label><select id="gDrugTest"><option value="قيد الاستكمال">قيد الاستكمال</option><option value="سلبي">سلبي</option></select></div>
-        <div class="hidden" id="drugDateBox"><label>تاريخ آخر تحليل مخدرات</label><input type="date" id="gDrugTestDate" /></div>
-        <div><label>الرقم القومي (سري)</label><input id="gNationalId" /></div>
-        <div><label>الهاتف / الطوارئ (يظهر للسكان)</label><input id="gPhone" /></div>
-        <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" /></div>
-        <div style="grid-column:1/-1;"><label>سبب الإدراج في البلاك ليست</label><input id="gBlackReason" placeholder="تنبيه إداري: تم استبعاد شخص من العمل بالمنظومة لعدم استيفاء الاشتراطات يُرجى عدم التعامل معه" /></div>
-        <div>
-          <label>الصورة الشخصية</label>
-          <input type="file" id="gAvatar" accept="image/*" />
-          <div class="thumbs">
-            <img id="gAvatarPrev" class="hidden" alt="" />
-            <button type="button" class="btn btn-danger btn-sm hidden" id="removeAvatarBtn" onclick="clearGuardAvatar()">حذف الصورة</button>
-          </div>
-        </div>
-        <div><label>صورة البطاقة — الوجه (سري)</label><input type="file" id="gIdFront" accept="image/*" /></div>
-        <div><label>صورة البطاقة — الظهر (سري)</label><input type="file" id="gIdBack" accept="image/*" /></div>
-        <div class="id-vault" id="idVaultBox">
-          <div class="id-vault-head"><strong style="font-size:13px;"><svg class="ico"><use href="#i-lock"/></svg> صور البطاقة المحفوظة (وش وضهر)</strong><span class="g-meta" id="idVaultCount">لا توجد صور محفوظة</span></div>
-          <div class="id-cards" id="idVaultCards"></div>
-        </div>
-        <div style="grid-column:1/-1; display:flex; gap:10px; margin-top:6px;">
-          <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-check"/></svg> حفظ ومزامنة</button>
-          <button class="btn btn-soft" type="button" onclick="closeDrawer()">إلغاء</button>
-        </div>
-      </form>
+    <div class="grid-2">
+      <div class="stat"><small>الوعاء القابل للتوزيع</small><b id="distProfit">0 ج</b></div>
+      <div class="stat"><small>مستحق العامل (بند مستقل)</small><b id="workerPendingStat">1,000 ج</b></div>
     </div>
   </div>
 
-  <div class="drawer-backdrop hidden" id="candBackdrop">
-    <div class="drawer">
-      <div class="section-head"><h3 id="candTitle">إضافة مرشح للعمل في الحراسة</h3><button class="btn btn-soft" style="flex:0;" type="button" onclick="closeCandDrawer()">إغلاق</button></div>
-      <form id="candForm" class="form-grid">
-        <input type="hidden" id="cId" />
-        <div><label>الاسم الكامل</label><input id="cName" required /></div>
-        <div><label>الشهرة</label><input id="cNick" /></div>
-        <div><label>السن</label><input id="cAge" /></div>
-        <div><label>الخبرة</label><input id="cExp" /></div>
-        <div><label>الحالة</label><select id="cStatus"><option value="available">متاح للترشيح</option><option value="hired">تم التعيين</option></select></div>
-        <div><label>الاستعلام الأمني</label><select id="cSecurity"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select></div>
-        <div><label>تحليل المخدرات</label><select id="cDrug"><option value="قيد الاستكمال">قيد الاستكمال</option><option value="سلبي">سلبي</option></select></div>
-        <div class="hidden" id="cDrugDateBox"><label>تاريخ آخر تحليل مخدرات</label><input type="date" id="cDrugDate" /></div>
-        <div><label>الرقم القومي (سري)</label><input id="cNationalId" /></div>
-        <div><label>الهاتف (سري)</label><input id="cPhone" /></div>
-        <div><label>صورة بطاقة المرشح — الوجه (سري)</label><input type="file" id="cIdFront" accept="image/*" /></div>
-        <div><label>صورة بطاقة المرشح — الظهر (سري)</label><input type="file" id="cIdBack" accept="image/*" /></div>
-        <div style="grid-column:1/-1;"><label>ملاحظات / مميزات</label><input id="cNotes" /></div>
-        <div class="id-vault"><div class="id-vault-head"><strong style="font-size:13px;"><svg class="ico"><use href="#i-lock"/></svg> صور بطاقة المرشح المحفوظة</strong><span class="g-meta" id="cIdVaultCount">لا توجد صور محفوظة</span></div><div class="id-cards" id="cIdVaultCards"></div></div>
-        <div style="grid-column:1/-1; display:flex; gap:10px; margin-top:6px;"><button class="btn btn-primary" type="submit">حفظ المرشح</button><button class="btn btn-soft" type="button" onclick="closeCandDrawer()">إلغاء</button></div>
-      </form>
+  <!-- م/ محمد خالد -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>م/ محمد خالد</b><span class="badge-paid">60%</span></div>
+    <div class="kv"><span>النصيب قبل الخصم</span><b id="khaledShare">0 ج</b></div>
+    <div class="kv"><span>استقطاع الغياب</span><b id="khaledCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="khaledAdv">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="khaledAbsLbl">(0/4)</small></div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('khaled')">+ تسجيل يوم غياب</button>
+    </div>
+    <div class="abs-list" id="khaledAbsList"></div>
+    <div class="net" id="khaledNetBox"><span>صافي المستحق:</span><span id="khaledNet">0 ج</span></div>
+  </div>
+
+  <!-- محمد خميس -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>محمد خميس</b><span class="badge-paid">40%</span></div>
+    <div class="kv"><span>النصيب قبل الخصم</span><b id="khamisShare">0 ج</b></div>
+    <div class="kv"><span>استقطاع الغياب</span><b id="khamisCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="khamisAdv">0 ج</b></div>
+    <div class="kv"><span>الدفعات المُسلّمة نقداً</span><b id="khamisDel">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="khamisAbsLbl">(0/4)</small></div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('khamis')">+ تسجيل يوم غياب</button>
+    </div>
+    <div class="abs-list" id="khamisAbsList"></div>
+    <div class="net" id="khamisNetBox"><span id="khamisNetLbl">الرصيد المتبقي:</span><span id="khamisNet">0 ج</span></div>
+    <div class="edit-only" style="margin-top:8px;">
+      <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openDeliver()">+ تسجيل دفعة مُسلّمة</button>
+    </div>
+    <div id="delList" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- العامل -->
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+      <b>بند العامل (مستقل)</b>
+      <span class="badge-paid">1,000 ج</span>
+    </div>
+    <div class="kv"><span>استقطاع الغياب (250/يوم)</span><b id="workerCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="workerAdv">0 ج</b></div>
+    <div class="abs">
+      <div><b>أيام الغياب</b> <small id="workerAbsLbl">(0/4)</small></div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('worker')">+ تسجيل يوم غياب</button>
+    </div>
+    <div class="abs-list" id="workerAbsList"></div>
+    <div class="net"><span>مستحق العامل النهائي:</span><span id="workerNet">1,000 ج</span></div>
+    <div class="edit-only" style="margin-top:8px;">
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%;" id="btnWorkerSettled" onclick="toggleWorkerSettled()">
+        تأكيد تصفية بند العامل
+      </button>
     </div>
   </div>
 
-  <div class="lightbox hidden" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-    <img id="lbImg" src="" alt="معاينة البطاقة" />
-    <div class="lightbox-bar"><button class="btn btn-primary" type="button" id="lbDownloadBtn">تحميل الصورة</button><button class="btn btn-soft" type="button" onclick="closeLightbox()">إغلاق</button></div>
+  <div class="tabs">
+    <button type="button" class="tab active" id="tVillas" onclick="showTab('villas')">الفيلل</button>
+    <button type="button" class="tab" id="tFin" onclick="showTab('fin')">السُلف والمصاريف</button>
   </div>
 
-  <nav class="dock">
-    <button class="active" data-v="guards"><svg class="ico"><use href="#i-users"/></svg> الحراس</button>
-    <button data-v="candidates"><svg class="ico"><use href="#i-userplus"/></svg> المرشحين</button>
-    <button data-v="requests"><svg class="ico"><use href="#i-inbox"/></svg> الطلبات <span class="badge-num hidden" id="navReq">0</span></button>
-    <button data-v="reviews"><svg class="ico"><use href="#i-clock"/></svg> المراجعة <span class="badge-num hidden" id="navPending">0</span></button>
-    <button data-v="share"><svg class="ico"><use href="#i-link"/></svg> الرابط</button>
-  </nav>
+  <div class="card" id="secVillas">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <b>بيان الفيلل</b>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="addVilla()">+ إضافة فيلا</button>
+    </div>
+    <div id="villasList"></div>
+  </div>
 
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script>
-    const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
-    const ADMIN_PASS = "1234";
-    const DEFAULT_BLACKLIST_MSG = "تنبيه إداري: تم استبعاد شخص من العمل بالمنظومة لعدم استيفاء الاشتراطات يُرجى عدم التعامل معه";
-    if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
-    const db = firebase.database();
+  <div class="card" id="secFin" style="display:none;">
+    <div class="edit-only">
+      <b>تسجيل سُلفة أو مصروف تشغيل</b>
+      <div class="form">
+        <select id="txType">
+          <option value="advance_khaled">سُلفة م/ محمد خالد</option>
+          <option value="advance_khamis">سُلفة محمد خميس</option>
+          <option value="advance_worker">سُلفة العامل</option>
+          <option value="expense">مصروف تشغيل</option>
+        </select>
+        <input type="number" id="txAmount" placeholder="المبلغ بالجنيه">
+        <input type="text" id="txNote" placeholder="بيان / ملاحظة (اختياري)">
+        <button type="button" class="btn btn-green" onclick="addTx()">إضافة</button>
+      </div>
+    </div>
+    <div id="txList" style="margin-top:12px;"></div>
+  </div>
 
-    let pubGuards = {}, archivedGuards = {}, privGuards = {}, privArchivedGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {}, reviewsArchive = {};
-    let selectedMonth = "current", avatarB64 = "", removeAvatarFlag = false, gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all", cIdFrontB64 = "", cIdBackB64 = "";
-    let currentLightbox = { src: "", filename: "id-card.jpg" };
-    const openGuardIds = new Set();
-    const $ = (id) => document.getElementById(id);
+  <div class="footer">فكرة وتنفيذ م/ محمد خالد</div>
+</div>
 
-    const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add("hidden"), 2800); };
-    const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const safeFilePart = (s) => (String(s || "guard").trim().replace(/[\\/:*?"<>|]+/g, "_") || "guard");
-    const normText = (v) => String(v ?? "").toLowerCase().trim();
-    const normDigits = (v) => String(v ?? "").replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
-    const telHref = (phone) => { const d = normDigits(phone); return d ? `tel:${d}` : ""; };
+<!-- Modal تسجيل يوم غياب -->
+<div class="modal-bg" id="absModal">
+  <div class="modal">
+    <h3 style="margin:0 0 6px;" id="absModalTitle">تسجيل يوم غياب</h3>
+    <small style="color:#607068;">الحد الأقصى 4 أيام غياب شهرياً</small>
+    <div class="form">
+      <input type="date" id="absDate">
+      <input type="text" id="absNote" placeholder="ملاحظة / سبب الغياب (اختياري)">
+      <button type="button" class="btn btn-green" onclick="saveAbsenceLog()">حفظ يوم الغياب</button>
+      <button type="button" class="btn btn-red" onclick="closeAbsenceModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
 
-    const isDrugNegative = (val) => {
-      const s = String(val ?? "").trim().toLowerCase();
-      return s === "سلبي" || s === "تم" || s === "نعم" || s === "true" || s === "1";
-    };
-    const normalizeDrugStatus = (val) => (isDrugNegative(val) ? "سلبي" : "قيد الاستكمال");
-    function getDrugBadge(g, agoFn) {
-      const neg = isDrugNegative(g.drugTest);
-      const ago = neg && g.drugTestDate && typeof agoFn === "function" ? agoFn(g.drugTestDate) : "";
-      return { cls: neg ? "ok" : "danger", label: neg ? (ago ? `سلبي (${ago})` : "سلبي") : "قيد الاستكمال" };
-    }
-    const getBlacklistReason = (r) => String(r || "").trim() || DEFAULT_BLACKLIST_MSG;
+<!-- Modal تسليم دفعة -->
+<div class="modal-bg" id="delModal">
+  <div class="modal">
+    <h3 style="margin:0 0 10px;">تسجيل دفعة لـ محمد خميس</h3>
+    <div class="form">
+      <input type="number" id="delAmount" placeholder="المبلغ">
+      <input type="date" id="delDate">
+      <input type="text" id="delNote" placeholder="طريقة السداد (نقدي / إنستا باي)">
+      <button type="button" class="btn btn-green" onclick="saveDeliver()">حفظ الدفعة</button>
+      <button type="button" class="btn btn-red" onclick="closeDeliver()">إلغاء</button>
+    </div>
+  </div>
+</div>
 
-    function toEgyptWaPhone(phone) {
-      let d = normDigits(phone);
-      if (!d) return "";
-      if (d.startsWith("00")) d = d.slice(2);
-      if (d.startsWith("01") && d.length === 11) d = "20" + d;
-      return d;
-    }
+<!-- Modal رابط العرض -->
+<div class="modal-bg" id="shareModal">
+  <div class="modal">
+    <h3 style="margin:0 0 6px;">رابط العرض للشريك</h3>
+    <small style="color:#607068;">وضع قراءة فقط بدون صلاحية تعديل</small>
+    <div class="share-box" id="khamisLinkBox"></div>
+    <div class="form">
+      <button type="button" class="btn btn-blue" onclick="copyShareLink()">نسخ الرابط</button>
+      <button type="button" class="btn btn-green" onclick="openShareWhatsApp()">إرسال عبر واتساب</button>
+      <button type="button" class="btn btn-red" onclick="closeShareModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
 
-    function buildResidentContactActions(r) {
-      const rawPhone = String(r.residentPhone || "").trim();
-      const callHref = telHref(rawPhone);
-      const waDigits = toEgyptWaPhone(rawPhone);
-      const waText = encodeURIComponent(
-        `أهلاً ${r.residentName || "بسيادتك"}، معك رئيس اتحاد أبراج ميدو بخصوص طلب ترشيح الحارس (${r.candidateName || "طلب عام"}) لـ ${r.tower || "البرج"}${r.apartment ? " - " + r.apartment : ""}.`
-      );
-      const waHref = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : "";
-      if (!callHref && !waHref) {
-        return `<div class="g-meta" style="margin-top:6px;">لا يوجد رقم هاتف مسجل للتواصل.</div>`;
+<script>
+  var DB_URL = "https://mashroa-landy-default-rtdb.europe-west1.firebasedatabase.app/landy_project.json";
+  var STORE_KEY = "landy_v11_abs_dates";
+  var VIEW_ONLY = new URLSearchParams(window.location.search).get("mode") === "view";
+  var activeAbsPerson = "khaled";
+
+  var DEFAULT_VILLAS = [
+    { id: "v1", name: "فيلا نهاد", amount: 1200, paid: false },
+    { id: "v2", name: "فيلا العميد", amount: 1200, paid: false },
+    { id: "v3", name: "فيلا يحيى", amount: 1200, paid: false },
+    { id: "v4", name: "فيلا مصطفى", amount: 1500, paid: false },
+    { id: "v5", name: "فيلا دكتور محمد فؤاد", amount: 1800, paid: false },
+    { id: "v6", name: "فيلا محمد عمر", amount: 1500, paid: false },
+    { id: "v7", name: "فيلا حسين", amount: 2400, paid: false },
+    { id: "v8", name: "فيلا وائل", amount: 1200, paid: false },
+    { id: "v9", name: "فيلا عبد الحميد المطيري", amount: 1000, paid: false }
+  ];
+
+  var state = {
+    villas: JSON.parse(JSON.stringify(DEFAULT_VILLAS)),
+    absenceLogs: { khaled: [], khamis: [], worker: [] },
+    transactions: [],
+    khamisDeliveries: [],
+    workerSeparateAtEnd: true,
+    workerSettled: false,
+    updatedAt: 0
+  };
+
+  function normalizeLogs(rawLogs, legacyCounts) {
+    var out = { khaled: [], khamis: [], worker: [] };
+    var keys = ["khaled", "khamis", "worker"];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (rawLogs && Array.isArray(rawLogs[k])) {
+        out[k] = rawLogs[k].slice(0, 4);
+      } else if (legacyCounts && Number(legacyCounts[k]) > 0) {
+        var n = Math.min(4, Number(legacyCounts[k]));
+        for (var j = 0; j < n; j++) out[k].push({ date: "", note: "مسجل مسبقاً" });
       }
-      return `
-        <div class="g-actions" style="margin-top:8px;">
-          ${callHref ? `<a class="btn btn-soft" href="${esc(callHref)}"><svg class="ico"><use href="#i-phone"/></svg> اتصال مباشر</a>` : ""}
-          ${waHref ? `<a class="btn btn-wa" href="${esc(waHref)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg> واتساب</a>` : ""}
-        </div>
-      `;
     }
+    return out;
+  }
 
-    window.clearGuardAvatar = () => { avatarB64 = ""; removeAvatarFlag = true; $("gAvatar").value = ""; $("gAvatarPrev").src = ""; $("gAvatarPrev").classList.add("hidden"); $("removeAvatarBtn").classList.add("hidden"); toast("سيتم حذف الصورة عند الحفظ"); };
-    window.toggleGuardCard = (id) => { if (openGuardIds.has(id)) openGuardIds.delete(id); else openGuardIds.add(id); render(); };
-
-    function buildGuardMonthlyHistory(guardId) {
-      const byMonth = {};
-      const addItem = (r, fallbackMonth) => {
-        if (!r || r.guardId !== guardId || r.status !== "approved") return;
-        const ym = r.month || fallbackMonth || (r.createdAt ? new Date(r.createdAt).toISOString().slice(0, 7) : "غير محدد");
-        if (!byMonth[ym]) byMonth[ym] = { sum: 0, count: 0 };
-        byMonth[ym].sum += Number(r.overall || 0);
-        byMonth[ym].count += 1;
-      };
-      Object.values(reviews || {}).forEach((r) => addItem(r));
-      Object.entries(reviewsArchive || {}).forEach(([ym, arc]) => {
-        const list = arc && arc.reviews ? Object.values(arc.reviews) : [];
-        list.forEach((r) => addItem(r, ym));
-      });
-      return Object.entries(byMonth)
-        .sort((a, b) => b[0].localeCompare(a[0]))
-        .map(([ym, d]) => ({ month: ym, avg: Number((d.sum / d.count).toFixed(2)), count: d.count }));
+  function getKhamisUrl() {
+    var base = window.location.origin + window.location.pathname;
+    if (!base.endsWith("/")) {
+      var parts = base.split("/");
+      var last = parts[parts.length - 1];
+      if (last && last.indexOf(".") === -1) base += "/";
     }
+    return base + "?mode=view";
+  }
 
-    window.leaveTower = async (guardId) => {
-      if (!checkAdminPass()) return;
-      const g = pubGuards[guardId]; if (!g) return;
-      const reason = prompt(`تأكيد مغادرة "${g.name}" للبرج؟ اكتب سبب المغادرة (اختياري):`, "انتهاء التعاقد / مغادرة البرج");
-      if (reason === null) return;
-      const pr = privGuards[guardId] || {};
-      const history = buildGuardMonthlyHistory(guardId);
-      const totalCount = history.reduce((s, x) => s + x.count, 0);
-      const overallAvg = totalCount ? Number((history.reduce((s, x) => s + x.avg * x.count, 0) / totalCount).toFixed(2)) : Number(g.avgRating || 0);
-      const leftAt = new Date().toISOString().slice(0, 10);
+  function fmt(n) {
+    return Math.round(Number(n) || 0).toLocaleString("en-US");
+  }
 
-      const archPayload = {
-        ...g,
-        status: "archived",
-        leftAt,
-        leaveReason: reason.trim(),
-        ratingHistory: history,
-        overallAvgRating: overallAvg,
-        totalApprovedReviews: totalCount,
-        archivedAt: Date.now()
-      };
-      const privArchPayload = {
-        nationalId: pr.nationalId || "",
-        phone: pr.phone || g.phone || "",
-        idImages: Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean) : [],
-        archivedAt: Date.now()
-      };
-      await Promise.all([
-        db.ref(`archived_guards/${guardId}`).set(archPayload),
-        db.ref(`private_guards_archive/${guardId}`).set(privArchPayload),
-        db.ref(`public_guards/${guardId}`).remove(),
-        db.ref(`private_guards/${guardId}`).remove()
-      ]);
-      toast("تم نقل الحارس للأرشيف بكل تقييماته");
-    };
+  function setStatus(msg) {
+    var el = document.getElementById("syncStatus");
+    if (el) el.innerText = "الحالة: " + msg;
+  }
 
-    window.restoreGuard = async (guardId) => {
-      if (!checkAdminPass()) return;
-      const g = archivedGuards[guardId]; if (!g) return;
-      const tower = prompt("حدد البرج / العمارة لإعادة تعيين الحارس:", g.building || "برج 1");
-      if (tower === null) return;
-      const pr = privArchivedGuards[guardId] || {};
-      const restored = { ...g, status: "active", building: tower.trim() || g.building || "—", restoredAt: Date.now() };
-      delete restored.leftAt; delete restored.leaveReason; delete restored.archivedAt;
-      await Promise.all([
-        db.ref(`public_guards/${guardId}`).set(restored),
-        db.ref(`private_guards/${guardId}`).set({ nationalId: pr.nationalId || "", phone: pr.phone || g.phone || "", idImages: Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean) : [], updatedAt: Date.now() }),
-        db.ref(`archived_guards/${guardId}`).remove(),
-        db.ref(`private_guards_archive/${guardId}`).remove()
-      ]);
-      toast("تمت إعادة الحارس للخدمة");
-    };
+  function saveLocal() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
 
-    function matchesGuardSearch(g, q) {
-      const query = normText(q); if (!query) return true;
-      const pr = privGuards[g.id] || privArchivedGuards[g.id] || {}, qDigits = normDigits(q);
-      return [g.name, g.nickname, g.building, g.phone, g.perks, g.blackReason, g.leaveReason, pr.nationalId, pr.phone].some((f) => normText(f).includes(query))
-        || (qDigits && (normDigits(pr.nationalId).includes(qDigits) || normDigits(pr.phone).includes(qDigits) || normDigits(g.phone).includes(qDigits)));
-    }
-    function matchesCandSearch(id, c, q) {
-      const query = normText(q); if (!query) return true;
-      const pr = privCandidates[id] || {}, qDigits = normDigits(q);
-      return [c.name, c.nickname, c.experience, c.notes, c.building, pr.nationalId, pr.phone].some((f) => normText(f).includes(query))
-        || (qDigits && (normDigits(pr.nationalId).includes(qDigits) || normDigits(pr.phone).includes(qDigits)));
-    }
-    function normalizeSecurityStatus(val) { const s = String(val ?? "").trim().toLowerCase(); return (s === "تم الاستعلام" || s === "نعم" || s === "yes" || s === "true" || s === "1" || s === "تم") ? "تم الاستعلام" : "جاري"; }
-    function securityPillClass(val) { return normalizeSecurityStatus(val) === "تم الاستعلام" ? "ok" : "warn"; }
-    function monthLabel(ym) { const p = String(ym || "").split("-"); if (p.length !== 2) return ym; const n = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]; return `${n[parseInt(p[1],10)-1]||p[1]} ${p[0]}`; }
-    window.setMonthView = (val) => { selectedMonth = val || "current"; render(); };
-    function formatDate(d) { if (!d) return "—"; const p = String(d).split("-"); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; }
-    function normalizeDateInput(val) {
-      if (!val) return "";
-      if (typeof val === "number" && window.XLSX && XLSX.SSF) { const dt = XLSX.SSF.parse_date_code(val); if (dt && dt.y && dt.m && dt.d) return `${dt.y}-${String(dt.m).padStart(2,"0")}-${String(dt.d).padStart(2,"0")}`; }
-      const s = String(val).trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : "";
-    }
-    function formatAgo(d) {
-      if (!d) return ""; const dt = new Date(String(d).trim()); if (Number.isNaN(dt.getTime())) return "";
-      const days = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
-      if (days === 0) return "منذ اليوم";
-      const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), rem = (days % 365) % 30, parts = [];
-      if (y) parts.push(y === 1 ? "سنة" : y === 2 ? "سنتان" : `${y} سنوات`);
-      if (m) parts.push(m === 1 ? "شهر" : m === 2 ? "شهران" : `${m} أشهر`);
-      if (!parts.length) parts.push(rem === 1 ? "يوم واحد" : `${rem} أيام`);
-      return `منذ ${parts.join(" و ")}`;
-    }
-    function syncDrugDateField() { const isNeg = isDrugNegative($("gDrugTest").value); $("drugDateBox").classList.toggle("hidden", !isNeg); if (!isNeg) $("gDrugTestDate").value = ""; }
-    $("gDrugTest").addEventListener("change", syncDrugDateField);
-    function syncCandDrugDateField() { const isNeg = isDrugNegative($("cDrug").value); $("cDrugDateBox").classList.toggle("hidden", !isNeg); if (!isNeg) $("cDrugDate").value = ""; }
-    $("cDrug").addEventListener("change", syncCandDrugDateField);
-    function checkAdminPass() { if (sessionStorage.getItem("mido_admin_ok") === "1") return true; const e = prompt("أدخل باسورد رئيس اتحاد الملاك للمتابعة:"); if (e === null) return false; if (e.trim() === ADMIN_PASS) { sessionStorage.setItem("mido_admin_ok", "1"); return true; } toast("الباسورد غير صحيح!"); return false; }
-    function renderStars(score) { const r = Math.round(Number(score || 0)); let h = `<span class="stars-row">`; for (let i = 1; i <= 5; i++) h += `<svg class="star-ico ${i <= r ? "on" : ""}"><use href="#i-star"/></svg>`; return h + `</span>`; }
-    function renderMiniStars(val) { const n = Math.max(0, Math.min(5, Math.round(Number(val || 0)))); let s = `<span class="stars-row">`; for (let i = 1; i <= 5; i++) s += `<svg class="star-ico ${i <= n ? "on" : ""}" style="width:12px;height:12px;"><use href="#i-star"/></svg>`; return s + `</span>`; }
+  function loadLocal() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && p.villas) {
+          state = p;
+          state.absenceLogs = normalizeLogs(p.absenceLogs, p.absences);
+          if (!Array.isArray(state.transactions)) state.transactions = [];
+          if (!Array.isArray(state.khamisDeliveries)) state.khamisDeliveries = [];
+          if (typeof state.workerSeparateAtEnd !== "boolean") state.workerSeparateAtEnd = true;
+          if (typeof state.workerSettled !== "boolean") state.workerSettled = false;
+        }
+      }
+    } catch (e) {}
+  }
 
-    function getGuardCriteriaSummary(guardId) {
-      const app = Object.values(reviews || {}).filter((r) => r.guardId === guardId && r.status === "approved" && r.criteria);
-      if (!app.length) return null;
-      const keys = ["security", "cleanliness", "conduct", "punctuality"], sums = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 }, counts = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
-      app.forEach((r) => keys.forEach((k) => { const v = Number(r.criteria[k]); if (v > 0) { sums[k] += v; counts[k] += 1; } }));
-      const avg = {}; let any = false;
-      keys.forEach((k) => { avg[k] = counts[k] ? (any = true, Number((sums[k] / counts[k]).toFixed(1))) : 0; });
-      return any ? avg : null;
-    }
-
-    function downloadDataUrl(src, filename) { if (!src) return; const a = document.createElement("a"); a.href = src; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); toast("جاري تحميل الصورة"); }
-    function getGuardSides() { return [{ side: "الوجه", src: gIdFrontB64 }, { side: "الظهر", src: gIdBackB64 }].filter((x) => x.src); }
-    function getCandSides() { return [{ side: "الوجه", src: cIdFrontB64 }, { side: "الظهر", src: cIdBackB64 }].filter((x) => x.src); }
-    window.openLightbox = (idx) => { const item = getGuardSides()[idx]; if (!item) return; currentLightbox = { src: item.src, filename: `بطاقة-${safeFilePart($("gName").value || "حارس")}-${item.side}.jpg` }; $("lbImg").src = item.src; $("lightbox").classList.remove("hidden"); };
-    window.openCandLightbox = (idx) => { const item = getCandSides()[idx]; if (!item) return; currentLightbox = { src: item.src, filename: `بطاقة-مرشح-${safeFilePart($("cName").value || "مرشح")}-${item.side}.jpg` }; $("lbImg").src = item.src; $("lightbox").classList.remove("hidden"); };
-    window.closeLightbox = () => $("lightbox").classList.add("hidden");
-    $("lbDownloadBtn").addEventListener("click", () => downloadDataUrl(currentLightbox.src, currentLightbox.filename));
-    window.downloadIdAt = (idx) => { const item = getGuardSides()[idx]; if (item) downloadDataUrl(item.src, `بطاقة-${safeFilePart($("gName").value || "حارس")}-${item.side}.jpg`); };
-    window.downloadCandIdAt = (idx) => { const item = getCandSides()[idx]; if (item) downloadDataUrl(item.src, `بطاقة-مرشح-${safeFilePart($("cName").value || "مرشح")}-${item.side}.jpg`); };
-
-    function renderVault(list, countId, cardsId, openFn, dlFn) {
-      if (!list.length) { $(countId).textContent = "لا توجد صور محفوظة"; $(cardsId).innerHTML = `<div class="g-meta">ارفع صورة الوجه والظهر من الخانتين بالأعلى.</div>`; return; }
-      $(countId).textContent = `${list.length} صورة محفوظة`;
-      $(cardsId).innerHTML = list.map((item, idx) => `<div class="id-item"><img src="${item.src}" alt="${item.side}" onclick="${openFn}(${idx})" /><div class="id-item-bar"><span>${item.side}</span><div style="display:flex;gap:6px;"><button type="button" class="btn btn-soft btn-sm" onclick="${openFn}(${idx})">عرض</button><button type="button" class="btn btn-primary btn-sm" onclick="${dlFn}(${idx})">تحميل</button></div></div></div>`).join("");
-    }
-    function renderIdVault() { renderVault(getGuardSides(), "idVaultCount", "idVaultCards", "openLightbox", "downloadIdAt"); }
-    function renderCandIdVault() { renderVault(getCandSides(), "cIdVaultCount", "cIdVaultCards", "openCandLightbox", "downloadCandIdAt"); }
-
-    function downloadXls(filename, htmlBody) {
-      const xls = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8" /></head><body dir="rtl">${htmlBody}</body></html>`;
-      const blob = new Blob(["\ufeff", xls], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    }
-
-    window.downloadImportTemplate = () => {
-      if (!window.XLSX) return toast("مكتبة Excel لم تتحمل بعد");
-      const ws = XLSX.utils.json_to_sheet([{ "الاسم": "مثال: محمد علي حسن", "الشهرة": "أبو كريم", "البرج": "برج 1", "الحالة": "نشط", "تاريخ التعيين": "2026-01-01", "الإجازة": "الجمعة", "الأبناء": 2, "استعلام أمني": "تم الاستعلام", "تحليل مخدرات": "سلبي", "تاريخ التحليل": "2026-10-01", "المميزات": "انضباط وأمانة", "سبب البلاك ليست": "", "الرقم القومي": "", "الهاتف": "" }]);
-      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "الحراس"); XLSX.writeFile(wb, "قالب-استيراد-الحراس.xlsx");
-    };
-    window.triggerImportExcel = () => { if (!checkAdminPass()) return; $("excelImportInput").value = ""; $("excelImportInput").click(); };
-    function pickCol(row, keys) {
-      for (const k of keys) if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") return row[k];
-      const lowerMap = {}; Object.keys(row).forEach((rk) => { lowerMap[String(rk).trim().toLowerCase()] = row[rk]; });
-      for (const k of keys) { const v = lowerMap[String(k).trim().toLowerCase()]; if (v !== undefined && v !== null && String(v).trim() !== "") return v; }
-      return "";
-    }
-    $("excelImportInput").addEventListener("change", async (e) => {
-      const file = e.target.files[0]; if (!file || !window.XLSX) return;
-      try {
-        const buf = await file.arrayBuffer(); const wb = XLSX.read(buf, { type: "array" }); const firstSheet = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-        const existingById = pubGuards || {}, existingByNameBuilding = {};
-        Object.values(existingById).forEach((g) => { existingByNameBuilding[`${String(g.name || "").trim().toLowerCase()}__${String(g.building || "").trim().toLowerCase()}`] = g.id; });
-        const updates = {}; let added = 0, updated = 0;
-        rows.forEach((row, idx) => {
-          const name = String(pickCol(row, ["الاسم", "الاسم الكامل", "name"])).trim();
-          const building = String(pickCol(row, ["البرج", "العمارة", "building"])).trim();
-          if (!name && !building) return;
-          const rawId = String(pickCol(row, ["المعرف", "id"])).trim();
-          const id = (rawId && existingById[rawId]) ? rawId : (existingByNameBuilding[`${name.toLowerCase()}__${building.toLowerCase()}`] || rawId || `g_${Date.now()}_${idx}`);
-          const prevPub = existingById[id] || {}, prevPriv = privGuards[id] || {};
-          const isUpdate = Boolean(existingById[id]);
-          const status = /بلاك|black/i.test(String(pickCol(row, ["الحالة", "status"]))) ? "blacklisted" : "active";
-          const securityCheck = normalizeSecurityStatus(pickCol(row, ["الاستعلام الأمني", "استعلام أمني", "securityCheck"]));
-          const drugTest = normalizeDrugStatus(pickCol(row, ["تحليل مخدرات", "drugTest"]));
-          const phone = String(pickCol(row, ["الهاتف", "التليفون", "الموبايل", "phone"])).trim() || prevPriv.phone || prevPub.phone || "";
-          const nationalId = String(pickCol(row, ["الرقم القومي", "القومي", "nationalId"])).trim() || prevPriv.nationalId || "";
-          updates[`public_guards/${id}`] = { id, name: name || prevPub.name || "حارس", nickname: String(pickCol(row, ["الشهرة", "nickname"])).trim() || prevPub.nickname || "", building: building || prevPub.building || "—", phone, status, blackReason: status === "blacklisted" ? getBlacklistReason(pickCol(row, ["سبب البلاك ليست", "blackReason"]) || prevPub.blackReason) : "", startDate: normalizeDateInput(pickCol(row, ["تاريخ التعيين", "startDate"])) || prevPub.startDate || "", dayOff: String(pickCol(row, ["الإجازة", "dayOff"])).trim() || prevPub.dayOff || "", children: Number.isFinite(parseInt(pickCol(row, ["الأبناء", "children"]), 10)) ? Math.max(0, parseInt(pickCol(row, ["الأبناء", "children"]), 10)) : (prevPub.children ?? 0), securityCheck, drugTest, drugTestDate: drugTest === "سلبي" ? (normalizeDateInput(pickCol(row, ["تاريخ التحليل", "drugTestDate"])) || prevPub.drugTestDate || "") : "", perks: String(pickCol(row, ["المميزات", "perks"])).trim() || prevPub.perks || "", avatar: prevPub.avatar || "", avgRating: Number(prevPub.avgRating || 0), approvedCount: Number(prevPub.approvedCount || 0), updatedAt: Date.now() };
-          updates[`private_guards/${id}`] = { nationalId, phone, idImages: Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [], updatedAt: Date.now() };
-          if (isUpdate) updated++; else added++;
-        });
-        await db.ref().update(updates);
-        toast(`تم الاستيراد: ${added} جديد، ${updated} تحديث`);
-      } catch (err) { console.error(err); toast("تعذر قراءة ملف Excel"); }
+  function pushCloud() {
+    if (VIEW_ONLY) return;
+    state.updatedAt = Date.now();
+    saveLocal();
+    setStatus("جاري المزامنة...");
+    fetch(DB_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).then(function(r) {
+      setStatus(r.ok ? "مُزامن مع Firebase" : "حفظ محلي (تحقق من قواعد الأمان)");
+    }).catch(function() {
+      setStatus("حفظ محلي فقط");
     });
+  }
 
-    window.exportExcelBackup = () => {
-      if (!checkAdminPass()) return;
-      const rows = Object.values(pubGuards || {}).map((g) => { const pr = privGuards[g.id] || {}; return `<tr><td>${esc(g.id)}</td><td>${esc(g.name)}</td><td>${esc(g.building || "")}</td><td>${esc(g.phone || pr.phone || "")}</td><td>${esc(pr.nationalId || "")}</td></tr>`; }).join("");
-      downloadXls(`mido-backup-${new Date().toISOString().slice(0,10)}.xls`, `<table border="1"><thead><tr><th>المعرف</th><th>الاسم</th><th>البرج</th><th>الهاتف</th><th>القومي</th></tr></thead><tbody>${rows}</tbody></table>`);
-    };
-    window.exportSelectedMonthExcel = () => {
-      if (!checkAdminPass()) return;
-      const rows = Object.entries(reviews || {}).map(([id, r]) => `<tr><td>${esc(id)}</td><td>${esc((pubGuards[r.guardId]||{}).name||"")}</td><td>${esc(r.overall||0)}</td><td>${esc(r.status||"")}</td><td>${esc(r.note||"")}</td></tr>`).join("");
-      downloadXls(`mido-reviews.xls`, `<table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>المتوسط</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
-    };
-    window.resetMonthlyReviews = async () => {
-      if (!checkAdminPass()) return;
-      const now = new Date(), ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      if (!confirm(`أرشفة وتصفير ${monthLabel(ym)}؟`)) return;
-      const revsSnap = await db.ref("reviews").get();
-      const currentRevs = revsSnap.val() || {};
-      const updates = {};
-      Object.keys(pubGuards || {}).forEach((gid) => { updates[`public_guards/${gid}/avgRating`] = 0; updates[`public_guards/${gid}/approvedCount`] = 0; });
-      if (Object.keys(currentRevs).length) {
-        const vals = Object.values(currentRevs).filter((r) => r.status === "approved");
-        const avg = vals.length ? Number((vals.reduce((s, r) => s + Number(r.overall || 0), 0) / vals.length).toFixed(2)) : 0;
-        updates[`reviews_archive/${ym}`] = { month: ym, avgRating: avg, reviews: currentRevs, archivedAt: Date.now() };
-      }
-      await db.ref().update(updates);
-      await Promise.all([db.ref("reviews").remove(), db.ref("reviews_private").remove(), db.ref(`resident_votes_monthly/${ym}`).remove()]);
-      selectedMonth = "current"; toast("تمت الأرشفة والتصفير");
-    };
-    window.setFilter = (f) => { filterMode = f; document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f)); render(); };
+  function pullCloud() {
+    fetch(DB_URL + "?t=" + Date.now())
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data || !data.villas) return;
+        if (!VIEW_ONLY && (data.updatedAt || 0) <= (state.updatedAt || 0)) return;
+        state = data;
+        state.absenceLogs = normalizeLogs(data.absenceLogs, data.absences);
+        if (!Array.isArray(state.transactions)) state.transactions = [];
+        if (!Array.isArray(state.khamisDeliveries)) state.khamisDeliveries = [];
+        if (typeof state.workerSeparateAtEnd !== "boolean") state.workerSeparateAtEnd = true;
+        if (typeof state.workerSettled !== "boolean") state.workerSettled = false;
+        saveLocal();
+        render();
+        setStatus("مُتصل بـ Firebase");
+      }).catch(function() {});
+  }
 
-    function compress(file, maxW = 900, q = 0.72) {
-      return new Promise((res) => { const r = new FileReader(); r.onload = (e) => { const img = new Image(); img.onload = () => { const s = Math.min(1, maxW / img.width); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; img.src = e.target.result; }; r.readAsDataURL(file); });
+  function manualSync() { pullCloud(); pushCloud(); }
+
+  function calc() {
+    var exp = 0, col = 0, cnt = 0;
+    for (var i = 0; i < state.villas.length; i++) {
+      exp += Number(state.villas[i].amount || 0);
+      if (state.villas[i].paid) { col += Number(state.villas[i].amount || 0); cnt++; }
     }
-    $("gAvatar").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; avatarB64 = await compress(f, 360, 0.7); removeAvatarFlag = false; $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); $("removeAvatarBtn").classList.remove("hidden"); });
-    $("gIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdFrontB64 = await compress(f, 1100, 0.78); renderIdVault(); });
-    $("gIdBack").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdBackB64 = await compress(f, 1100, 0.78); renderIdVault(); });
-    $("cIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; cIdFrontB64 = await compress(f, 1100, 0.78); renderCandIdVault(); });
-    $("cIdBack").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; cIdBackB64 = await compress(f, 1100, 0.78); renderCandIdVault(); });
+    var allPaid = state.villas.length > 0 && cnt === state.villas.length;
 
-    window.openDrawer = (id = "") => {
-      if (!checkAdminPass()) return;
-      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; removeAvatarFlag = false; gIdFrontB64 = ""; gIdBackB64 = "";
-      $("gAvatarPrev").src = ""; $("gAvatarPrev").classList.add("hidden"); $("removeAvatarBtn").classList.add("hidden");
-      $("gChildren").value = 0; $("gSecurityCheck").value = "جاري"; $("gDrugTest").value = "قيد الاستكمال"; $("gDrugTestDate").value = ""; $("drawerTitle").textContent = "إضافة حارس جديد";
-      if (id) {
-        const p = pubGuards[id] || archivedGuards[id] || {}, pr = privGuards[id] || privArchivedGuards[id] || {};
-        $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || ""; $("gStatus").value = p.status === "blacklisted" ? "blacklisted" : "active"; $("gBlackReason").value = p.blackReason || ""; $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || ""; $("gSecurityCheck").value = normalizeSecurityStatus(p.securityCheck); $("gDrugTest").value = normalizeDrugStatus(p.drugTest); $("gDrugTestDate").value = isDrugNegative(p.drugTest) ? (p.drugTestDate || "") : ""; $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || p.phone || ""; avatarB64 = p.avatar || "";
-        const imgs = Array.isArray(pr.idImages) ? pr.idImages : []; gIdFrontB64 = imgs[0] || ""; gIdBackB64 = imgs[1] || "";
-        if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); $("removeAvatarBtn").classList.remove("hidden"); }
-        $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
-      }
-      syncDrugDateField(); renderIdVault(); $("drawerBackdrop").classList.remove("hidden");
-    };
-    window.closeDrawer = () => $("drawerBackdrop").classList.add("hidden");
+    var logs = state.absenceLogs || { khaled: [], khamis: [], worker: [] };
+    var wAbs = Math.min(4, (logs.worker || []).length);
+    var kAbs = Math.min(4, (logs.khaled || []).length);
+    var mAbs = Math.min(4, (logs.khamis || []).length);
 
-    window.openCandDrawer = (id = "") => {
-      if (!checkAdminPass()) return;
-      $("candForm").reset(); $("cId").value = ""; cIdFrontB64 = ""; cIdBackB64 = "";
-      if (id && candidates[id]) {
-        const c = candidates[id], pr = privCandidates[id] || {};
-        $("cId").value = id; $("cName").value = c.name || ""; $("cNick").value = c.nickname || ""; $("cAge").value = c.age ?? ""; $("cExp").value = c.experience || ""; $("cStatus").value = c.status || "available"; $("cSecurity").value = normalizeSecurityStatus(c.securityCheck); $("cDrug").value = normalizeDrugStatus(c.drugTest); $("cDrugDate").value = isDrugNegative(c.drugTest) ? (c.drugTestDate || "") : ""; $("cNationalId").value = pr.nationalId || ""; $("cPhone").value = pr.phone || ""; $("cNotes").value = c.notes || "";
-        const imgs = Array.isArray(pr.idImages) ? pr.idImages : []; cIdFrontB64 = imgs[0] || ""; cIdBackB64 = imgs[1] || "";
-      }
-      syncCandDrugDateField(); renderCandIdVault(); $("candBackdrop").classList.remove("hidden");
-    };
-    window.closeCandDrawer = () => $("candBackdrop").classList.add("hidden");
+    var wCut = wAbs * 250;
+    var wAdv = 0, kAdv = 0, mAdv = 0, expenses = 0;
+    for (var j = 0; j < state.transactions.length; j++) {
+      var t = state.transactions[j];
+      var a = Number(t.amount || 0);
+      if (t.type === "advance_worker") wAdv += a;
+      if (t.type === "advance_khaled") kAdv += a;
+      if (t.type === "advance_khamis") mAdv += a;
+      if (t.type === "expense") expenses += a;
+    }
+    var wNet = Math.max(0, 1000 - wCut - wAdv);
 
-    async function promoteCandidateToGuard(candId, candData, candPriv, towerDefault = "عمارة 1") {
-      const tower = prompt("حدد البرج / العمارة لتعيين الحارس:", towerDefault); if (tower === null) return null;
-      const newGuardId = "g_" + Date.now(), phone = candPriv.phone || "";
-      const drugTest = normalizeDrugStatus(candData.drugTest);
-      await Promise.all([
-        db.ref(`public_guards/${newGuardId}`).set({ id: newGuardId, name: candData.name || "حارس جديد", nickname: candData.nickname || "", building: tower.trim() || "—", phone, status: "active", blackReason: "", startDate: new Date().toISOString().slice(0, 10), dayOff: "الجمعة", children: 0, securityCheck: normalizeSecurityStatus(candData.securityCheck), drugTest, drugTestDate: drugTest === "سلبي" ? (candData.drugTestDate || "") : "", perks: candData.notes || candData.experience || "", avatar: "", avgRating: 0, approvedCount: 0, updatedAt: Date.now() }),
-        db.ref(`private_guards/${newGuardId}`).set({ nationalId: candPriv.nationalId || "", phone, idImages: Array.isArray(candPriv.idImages) ? candPriv.idImages.filter(Boolean) : [], updatedAt: Date.now() }),
-        db.ref(`guard_candidates/${candId}`).update({ status: "hired", assignedGuardId: newGuardId, building: tower.trim() || "—" })
-      ]);
-      return newGuardId;
+    var deductWorkerNow = (!state.workerSeparateAtEnd) || allPaid || state.workerSettled;
+    var workerDeducted = deductWorkerNow ? wNet : 0;
+
+    var dist = Math.max(0, col - expenses - workerDeducted);
+    var kShare = dist * 0.6;
+    var mShare = dist * 0.4;
+
+    var kCut = kShare * (kAbs / 4);
+    var mCut = mShare * (mAbs / 4);
+
+    var mDel = 0;
+    for (var d = 0; d < state.khamisDeliveries.length; d++) {
+      mDel += Number(state.khamisDeliveries[d].amount || 0);
     }
 
-    $("candForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); if (!checkAdminPass()) return;
-      const id = $("cId").value || ("c_" + Date.now()), prevCand = candidates[id] || {}, prevPriv = privCandidates[id] || {};
-      const drugTest = normalizeDrugStatus($("cDrug").value), status = $("cStatus").value || "available";
-      const prevImgs = Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [];
-      const candPayload = { id, name: $("cName").value.trim(), nickname: $("cNick").value.trim(), age: $("cAge").value ? (parseInt($("cAge").value, 10) || "") : "", experience: $("cExp").value.trim(), status, securityCheck: normalizeSecurityStatus($("cSecurity").value), drugTest, drugTestDate: drugTest === "سلبي" ? ($("cDrugDate").value || "") : "", notes: $("cNotes").value.trim(), updatedAt: Date.now() };
-      const privPayload = { nationalId: $("cNationalId").value.trim(), phone: $("cPhone").value.trim(), idImages: [cIdFrontB64 || prevImgs[0] || "", cIdBackB64 || prevImgs[1] || ""].filter(Boolean), updatedAt: Date.now() };
-      await Promise.all([db.ref(`guard_candidates/${id}`).update(candPayload), db.ref(`private_candidates/${id}`).update(privPayload)]);
-      if (status === "hired" && prevCand.status !== "hired" && !prevCand.assignedGuardId) { await promoteCandidateToGuard(id, candPayload, privPayload, prevCand.building || "عمارة 1"); }
-      closeCandDrawer(); toast("تم حفظ المرشح");
+    return {
+      exp: exp, col: col, cnt: cnt, allPaid: allPaid,
+      wAbs: wAbs, wCut: wCut, wAdv: wAdv, wNet: wNet,
+      deductWorkerNow: deductWorkerNow,
+      dist: dist, expenses: expenses,
+      kShare: kShare, kAbs: kAbs, kCut: kCut, kAdv: kAdv, kNet: kShare - kCut - kAdv,
+      mShare: mShare, mAbs: mAbs, mCut: mCut, mAdv: mAdv, mDel: mDel, mNet: mShare - mCut - mAdv - mDel
+    };
+  }
+
+  function renderAbsList(who, targetId) {
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    var el = document.getElementById(targetId);
+    if (!arr.length) {
+      el.innerHTML = '<small style="color:#607068;">لا توجد أيام غياب مسجلة.</small>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < arr.length; i++) {
+      var item = arr[i];
+      html += '<div class="abs-item">'
+           + '<span><b>' + (item.date || "يوم غياب") + '</b>' + (item.note ? ' — ' + item.note : '') + '</span>'
+           + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delAbsenceLog(\'' + who + '\',' + i + ')">حذف</button>')
+           + '</div>';
+    }
+    el.innerHTML = html;
+  }
+
+  function render() {
+    var c = calc();
+    document.getElementById("collectedTotal").innerText = fmt(c.col);
+    document.getElementById("expectedTotal").innerText = fmt(c.exp);
+    document.getElementById("paidCount").innerText = c.cnt + " من " + state.villas.length + " فيلل";
+    document.getElementById("progressBar").style.width = (c.exp ? Math.min(100, (c.col / c.exp) * 100) : 0) + "%";
+
+    var msgEl = document.getElementById("workerModeMsg");
+    if (c.deductWorkerNow) {
+      msgEl.className = "info";
+      msgEl.innerText = "تم إدراج مستحق العامل (" + fmt(c.wNet) + " ج) ضمن التصفية الحالية.";
+    } else {
+      msgEl.className = "warn";
+      msgEl.innerText = "بند العامل مستقل (" + fmt(c.wNet) + " ج) — التوزيع محسوب على المحصّل بعد المصاريف (" + fmt(c.expenses) + " ج).";
+    }
+
+    var modeBtn = document.getElementById("btnToggleWorkerMode");
+    modeBtn.innerText = state.workerSeparateAtEnd ? "مفعّل" : "مقفول";
+    modeBtn.className = "btn btn-sm " + (state.workerSeparateAtEnd ? "btn-green" : "btn-soft");
+
+    var settledBtn = document.getElementById("btnWorkerSettled");
+    settledBtn.innerText = state.workerSettled ? "تمت تصفية بند العامل (إلغاء)" : "تأكيد تصفية بند العامل";
+
+    document.getElementById("distProfit").innerText = fmt(c.dist) + " ج";
+    document.getElementById("workerPendingStat").innerText = fmt(c.wNet) + " ج" + (state.workerSettled ? " (مُصفّى)" : "");
+
+    document.getElementById("khaledShare").innerText = fmt(c.kShare) + " ج";
+    document.getElementById("khaledCut").innerText = fmt(c.kCut) + " ج";
+    document.getElementById("khaledAdv").innerText = fmt(c.kAdv) + " ج";
+    document.getElementById("khaledAbsLbl").innerText = "(" + c.kAbs + "/4)";
+    document.getElementById("khaledNet").innerText = fmt(c.kNet) + " ج";
+    document.getElementById("khaledNetBox").className = "net" + (c.kNet < 0 ? " neg" : "");
+
+    document.getElementById("khamisShare").innerText = fmt(c.mShare) + " ج";
+    document.getElementById("khamisCut").innerText = fmt(c.mCut) + " ج";
+    document.getElementById("khamisAdv").innerText = fmt(c.mAdv) + " ج";
+    document.getElementById("khamisDel").innerText = fmt(c.mDel) + " ج";
+    document.getElementById("khamisAbsLbl").innerText = "(" + c.mAbs + "/4)";
+    document.getElementById("khamisNetLbl").innerText = c.mNet < 0 ? "فائض مسلّم:" : "الرصيد المتبقي:";
+    document.getElementById("khamisNet").innerText = fmt(Math.abs(c.mNet)) + " ج";
+    document.getElementById("khamisNetBox").className = "net" + (c.mNet < 0 ? " neg" : "");
+
+    document.getElementById("workerCut").innerText = fmt(c.wCut) + " ج";
+    document.getElementById("workerAdv").innerText = fmt(c.wAdv) + " ج";
+    document.getElementById("workerAbsLbl").innerText = "(" + c.wAbs + "/4)";
+    document.getElementById("workerNet").innerText = fmt(c.wNet) + " ج";
+
+    renderAbsList("khaled", "khaledAbsList");
+    renderAbsList("khamis", "khamisAbsList");
+    renderAbsList("worker", "workerAbsList");
+
+    var dl = "";
+    for (var i = 0; i < state.khamisDeliveries.length; i++) {
+      var d = state.khamisDeliveries[i];
+      dl += '<div class="log"><span><b>' + fmt(d.amount) + ' ج</b> ' + (d.date || '') + ' ' + (d.note || '') + '</span>'
+         + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delDeliver(' + i + ')">حذف</button>')
+         + '</div>';
+    }
+    document.getElementById("delList").innerHTML = dl || '<small style="color:#607068;">لا توجد دفعات مُسلّمة.</small>';
+
+    var vl = "";
+    for (var j = 0; j < state.villas.length; j++) {
+      var v = state.villas[j];
+      vl += '<div class="villa">'
+         + '<div><b>' + v.name + '</b><br><small style="color:#607068;">' + fmt(v.amount) + ' جنيه</small></div>'
+         + '<div style="display:flex; gap:6px; align-items:center;">'
+         + '<span class="' + (v.paid ? 'badge-paid' : 'badge-unpaid') + '">' + (v.paid ? 'تم التحصيل' : 'لم يُحصّل') + '</span>'
+         + (VIEW_ONLY ? '' :
+            '<button type="button" class="btn ' + (v.paid ? 'btn-soft' : 'btn-green') + ' btn-sm" onclick="toggleVilla(' + j + ')">' + (v.paid ? 'إلغاء' : 'تأكيد التحصيل') + '</button>'
+            + '<button type="button" class="btn btn-red btn-sm" onclick="delVilla(' + j + ')">حذف</button>')
+         + '</div></div>';
+    }
+    document.getElementById("villasList").innerHTML = vl;
+
+    var labels = { advance_khaled: "سُلفة م/ محمد خالد", advance_khamis: "سُلفة محمد خميس", advance_worker: "سُلفة العامل", expense: "مصروف تشغيل" };
+    var tl = "";
+    for (var k = 0; k < state.transactions.length; k++) {
+      var tx = state.transactions[k];
+      tl += '<div class="log"><span><b>' + (labels[tx.type] || tx.type) + '</b>: ' + fmt(tx.amount) + ' ج ' + (tx.note || '') + '</span>'
+         + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delTx(' + k + ')">حذف</button>')
+         + '</div>';
+    }
+    document.getElementById("txList").innerHTML = tl || '<small style="color:#607068;">لا توجد سُلف أو مصاريف مسجلة.</small>';
+
+    if (VIEW_ONLY) {
+      var els = document.querySelectorAll(".edit-only");
+      for (var x = 0; x < els.length; x++) els[x].classList.add("hide");
+    }
+  }
+
+  function openAbsenceModal(who) {
+    if (VIEW_ONLY) return;
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    if (arr.length >= 4) { alert("تم تسجيل الحد الأقصى (4 أيام غياب) لهذا الشهر."); return; }
+    activeAbsPerson = who;
+    var names = { khaled: "م/ محمد خالد", khamis: "محمد خميس", worker: "العامل" };
+    document.getElementById("absModalTitle").innerText = "تسجيل يوم غياب — " + (names[who] || who);
+    document.getElementById("absDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("absNote").value = "";
+    document.getElementById("absModal").classList.add("open");
+  }
+  function closeAbsenceModal() { document.getElementById("absModal").classList.remove("open"); }
+  function saveAbsenceLog() {
+    if (VIEW_ONLY) return;
+    var date = document.getElementById("absDate").value;
+    var note = document.getElementById("absNote").value.trim();
+    if (!date) { alert("يرجى اختيار تاريخ الغياب"); return; }
+    if (!state.absenceLogs[activeAbsPerson]) state.absenceLogs[activeAbsPerson] = [];
+    if (state.absenceLogs[activeAbsPerson].length >= 4) return;
+    state.absenceLogs[activeAbsPerson].push({ date: date, note: note });
+    closeAbsenceModal();
+    render(); pushCloud();
+  }
+  function delAbsenceLog(who, idx) {
+    if (VIEW_ONLY) return;
+    if (!state.absenceLogs[who]) return;
+    state.absenceLogs[who].splice(idx, 1);
+    render(); pushCloud();
+  }
+
+  function toggleWorkerMode() { if (!VIEW_ONLY) { state.workerSeparateAtEnd = !state.workerSeparateAtEnd; render(); pushCloud(); } }
+  function toggleWorkerSettled() { if (!VIEW_ONLY) { state.workerSettled = !state.workerSettled; render(); pushCloud(); } }
+  function toggleVilla(idx) { if (!VIEW_ONLY) { state.villas[idx].paid = !state.villas[idx].paid; render(); pushCloud(); } }
+  function delVilla(idx) { if (!VIEW_ONLY) { state.villas.splice(idx, 1); render(); pushCloud(); } }
+  function addVilla() {
+    if (VIEW_ONLY) return;
+    var name = prompt("اسم الفيلا:");
+    if (!name) return;
+    var amt = Number(prompt("قيمة الاشتراك الشهري بالجنيه:", "1200"));
+    if (!amt || amt <= 0) return;
+    state.villas.push({ id: "v" + Date.now(), name: name, amount: amt, paid: false });
+    render(); pushCloud();
+  }
+  function addTx() {
+    if (VIEW_ONLY) return;
+    var type = document.getElementById("txType").value;
+    var amt = Number(document.getElementById("txAmount").value);
+    var note = document.getElementById("txNote").value;
+    if (!amt || amt <= 0) { alert("يرجى إدخال مبلغ صحيح"); return; }
+    state.transactions.unshift({ type: type, amount: amt, note: note });
+    document.getElementById("txAmount").value = "";
+    document.getElementById("txNote").value = "";
+    render(); pushCloud();
+  }
+  function delTx(idx) { if (!VIEW_ONLY) { state.transactions.splice(idx, 1); render(); pushCloud(); } }
+  function openDeliver() {
+    if (VIEW_ONLY) return;
+    document.getElementById("delDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("delModal").classList.add("open");
+  }
+  function closeDeliver() { document.getElementById("delModal").classList.remove("open"); }
+  function saveDeliver() {
+    if (VIEW_ONLY) return;
+    var amt = Number(document.getElementById("delAmount").value);
+    if (!amt || amt <= 0) { alert("يرجى إدخال مبلغ صحيح"); return; }
+    state.khamisDeliveries.unshift({
+      amount: amt,
+      date: document.getElementById("delDate").value,
+      note: document.getElementById("delNote").value
     });
+    document.getElementById("delAmount").value = "";
+    document.getElementById("delNote").value = "";
+    closeDeliver(); render(); pushCloud();
+  }
+  function delDeliver(idx) { if (!VIEW_ONLY) { state.khamisDeliveries.splice(idx, 1); render(); pushCloud(); } }
+  function showTab(t) {
+    document.getElementById("secVillas").style.display = t === "villas" ? "block" : "none";
+    document.getElementById("secFin").style.display = t === "fin" ? "block" : "none";
+    document.getElementById("tVillas").className = "tab" + (t === "villas" ? " active" : "");
+    document.getElementById("tFin").className = "tab" + (t === "fin" ? " active" : "");
+  }
+  function openShareModal() { document.getElementById("khamisLinkBox").innerText = getKhamisUrl(); document.getElementById("shareModal").classList.add("open"); }
+  function closeShareModal() { document.getElementById("shareModal").classList.remove("open"); }
+  function copyShareLink() {
+    var link = getKhamisUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function() { alert("تم نسخ الرابط"); }).catch(function() { prompt("انسخ الرابط:", link); });
+    } else { prompt("انسخ الرابط:", link); }
+  }
+  function openShareWhatsApp() {
+    var txt = encodeURIComponent("كشف حسابات اللاندسكيب (عرض فقط):\n" + getKhamisUrl());
+    window.open("https://wa.me/?text=" + txt, "_blank");
+  }
+  function formatDatesText(who) {
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    if (!arr.length) return "";
+    var dates = arr.map(function(x) { return x.date || "يوم"; }).join("، ");
+    return " [" + dates + "]";
+  }
+  function copyWhatsapp() {
+    var c = calc();
+    var msg = "*تقرير حسابات اللاندسكيب*\n"
+      + "التحصيل: " + fmt(c.col) + " / " + fmt(c.exp) + " ج\n"
+      + "بند العامل: " + fmt(c.wNet) + " ج (غياب " + c.wAbs + "/4" + formatDatesText("worker") + ")" + (state.workerSettled ? " — مُصفّى" : "") + "\n"
+      + "م/ محمد خالد (60%): " + fmt(c.kNet) + " ج (غياب " + c.kAbs + "/4" + formatDatesText("khaled") + ")\n"
+      + "محمد خميس (40%): " + (c.mNet < 0 ? "فائض " : "متبقي ") + fmt(Math.abs(c.mNet)) + " ج (مُسلّم " + fmt(c.mDel) + " ج • غياب " + c.mAbs + "/4" + formatDatesText("khamis") + ")";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(function() { alert("تم نسخ التقرير"); }).catch(function() { prompt("انسخ التقرير:", msg); });
+    } else { prompt("انسخ التقرير:", msg); }
+  }
+  function resetMonth() {
+    if (VIEW_ONLY) return;
+    if (!confirm("تصفير بيانات الشهر الحالي مع الإبقاء على قائمة الفيلل؟")) return;
+    for (var i = 0; i < state.villas.length; i++) state.villas[i].paid = false;
+    state.absenceLogs = { khaled: [], khamis: [], worker: [] };
+    state.transactions = [];
+    state.khamisDeliveries = [];
+    state.workerSettled = false;
+    render(); pushCloud();
+  }
 
-    window.delCand = async (id) => { if (!checkAdminPass() || !confirm("حذف المرشح؟")) return; await Promise.all([db.ref(`guard_candidates/${id}`).remove(), db.ref(`private_candidates/${id}`).remove()]); toast("تم الحذف"); };
-    window.approveRequest = async (reqId, candId) => { if (!checkAdminPass()) return; const req = guardRequests[reqId]; if (!req) return; const gid = await promoteCandidateToGuard(candId || ("c_" + Date.now()), candidates[candId] || { name: req.candidateName || "حارس جديد" }, privCandidates[candId] || {}, req.tower || "عمارة 1"); if (!gid) return; await db.ref(`guard_requests/${reqId}`).update({ status: "approved", assignedGuardId: gid }); toast("تمت الموافقة"); };
-    window.rejectRequest = async (reqId) => { if (!checkAdminPass()) return; await db.ref(`guard_requests/${reqId}`).update({ status: "rejected" }); toast("تم رفض الطلب"); };
-
-    async function recompute(guardId) {
-      const app = Object.values(reviews || {}).filter((r) => r.guardId === guardId && r.status === "approved");
-      const count = app.length, avg = count ? Number((app.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2)) : 0;
-      if (pubGuards[guardId]) await db.ref(`public_guards/${guardId}`).update({ avgRating: avg, approvedCount: count });
-    }
-
-    $("guardForm").addEventListener("submit", async (e) => {
-      e.preventDefault(); if (!checkAdminPass()) return;
-      const id = $("gId").value || ("g_" + Date.now()), isArchived = Boolean(!pubGuards[id] && archivedGuards[id]);
-      const ep = isArchived ? archivedGuards[id] : (pubGuards[id] || {}), er = isArchived ? (privArchivedGuards[id] || {}) : (privGuards[id] || {});
-      const status = isArchived ? "archived" : $("gStatus").value;
-      const phone = $("gPhone").value.trim(), prevImgs = Array.isArray(er.idImages) ? er.idImages : [], drugTest = normalizeDrugStatus($("gDrugTest").value);
-      const finalAvatar = removeAvatarFlag ? "" : (avatarB64 || ep.avatar || "");
-      const pubRef = isArchived ? `archived_guards/${id}` : `public_guards/${id}`;
-      const privRef = isArchived ? `private_guards_archive/${id}` : `private_guards/${id}`;
-      await Promise.all([
-        db.ref(pubRef).update({ id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(), phone, status, blackReason: $("gStatus").value === "blacklisted" ? getBlacklistReason($("gBlackReason").value) : (ep.blackReason || ""), startDate: $("gStart").value || ep.startDate || "", dayOff: $("gOff").value.trim(), children: Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0), securityCheck: normalizeSecurityStatus($("gSecurityCheck").value), drugTest, drugTestDate: drugTest === "سلبي" ? ($("gDrugTestDate").value || "") : "", perks: $("gPerks").value.trim(), avatar: finalAvatar, avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0, updatedAt: Date.now() }),
-        db.ref(privRef).update({ nationalId: $("gNationalId").value.trim(), phone, idImages: [gIdFrontB64 || prevImgs[0] || "", gIdBackB64 || prevImgs[1] || ""].filter(Boolean), updatedAt: Date.now() })
-      ]);
-      closeDrawer(); toast("تم الحفظ والمزامنة");
-    });
-
-    window.delGuard = async (id) => {
-      if (!checkAdminPass() || !confirm("حذف الحارس نهائياً؟")) return;
-      await Promise.all([db.ref(`public_guards/${id}`).remove(), db.ref(`private_guards/${id}`).remove(), db.ref(`archived_guards/${id}`).remove(), db.ref(`private_guards_archive/${id}`).remove()]);
-      toast("تم الحذف");
-    };
-    window.approveRev = async (rid, gid) => { if (!checkAdminPass()) return; await db.ref(`reviews/${rid}`).update({ status: "approved" }); await recompute(gid); toast("تم الاعتماد"); };
-    window.rejectRev = async (rid, gid) => { if (!checkAdminPass()) return; await Promise.all([db.ref(`reviews/${rid}`).remove(), db.ref(`reviews_private/${rid}`).remove()]); await recompute(gid); toast("تم الحذف"); };
-    window.copyShare = async () => { await navigator.clipboard.writeText("https://mk771717-rgb.github.io/horasmido/residents.html"); toast("تم النسخ"); };
-
-    function classify(g) { const isArch = g.status === "archived"; const isBlack = !isArch && g.status === "blacklisted"; const isWarn = !isArch && !isBlack && Number(g.approvedCount || 0) > 0 && Number(g.avgRating || 0) <= 3; return { isArch, isBlack, isWarn }; }
-    function renderMonthPicker() { const keys = Object.keys(reviewsArchive || {}).sort().reverse(), picker = $("monthPicker"); picker.innerHTML = `<option value="current">الشهر الحالي</option>` + keys.map((k) => `<option value="${esc(k)}">${esc(monthLabel(k))}</option>`).join(""); if (selectedMonth !== "current" && !reviewsArchive[selectedMonth]) selectedMonth = "current"; picker.value = selectedMonth; }
-
-    function render() {
-      renderMonthPicker();
-      const activeList = Object.values(pubGuards || {});
-      const archList = Object.values(archivedGuards || {}).map((g) => ({ ...g, status: "archived" }));
-      const sourceList = filterMode === "archive" ? archList : activeList;
-
-      const revs = Object.entries(reviews || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
-      const pending = revs.filter((r) => r.status === "pending");
-      const reqs = Object.entries(guardRequests || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
-      const openReqs = reqs.filter((r) => r.status === "pending");
-      const isArchive = selectedMonth !== "current" && reviewsArchive[selectedMonth], arc = isArchive ? reviewsArchive[selectedMonth] : null;
-      $("archiveBanner").classList.toggle("hidden", !isArchive);
-      if (isArchive) $("archiveBannerText").textContent = `أرشيف شهر ${monthLabel(selectedMonth)}`;
-      const rated = activeList.filter((g) => Number(g.avgRating || 0) > 0);
-      $("kGuards").textContent = activeList.length;
-      $("kAvg").textContent = isArchive ? Number(arc.avgRating || 0).toFixed(1) : (rated.length ? (rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(1) : "0.0");
-      $("navPending").textContent = pending.length; $("navPending").classList.toggle("hidden", pending.length === 0);
-      $("navReq").textContent = openReqs.length; $("navReq").classList.toggle("hidden", openReqs.length === 0);
-
-      const som = activeList.filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0).sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
-      if (som) { $("admSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`; $("admSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`; $("admSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`; }
-      else { $("admSomName").textContent = "بانتظار التقييمات"; $("admSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر"; $("admSomScore").textContent = "0.0 / 5"; }
-
-      const bSelect = $("buildingFilter"), prevB = bSelect ? bSelect.value : "";
-      const buildings = [...new Set([...activeList, ...archList].map((g) => String(g.building || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
-      if (bSelect) { bSelect.innerHTML = `<option value="">كل الأبراج</option>` + buildings.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join(""); if (buildings.includes(prevB)) bSelect.value = prevB; }
-
-      const q = $("guardSearch")?.value || "", bFilter = bSelect?.value || "", sortMode = $("guardSort")?.value || "default";
-      const visible = sourceList.filter((g) => {
-        const { isArch, isBlack, isWarn } = classify(g);
-        if (filterMode === "archive" && !isArch) return false;
-        if (filterMode === "warning" && !isWarn) return false;
-        if (filterMode === "blacklist" && !isBlack) return false;
-        if (bFilter && String(g.building || "").trim() !== bFilter) return false;
-        return matchesGuardSearch(g, q);
-      }).sort((a, b) => sortMode === "rating_desc" ? ((Number(b.overallAvgRating || b.avgRating || 0) - Number(a.overallAvgRating || a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0))) : sortMode === "rating_asc" ? (Number(a.overallAvgRating || a.avgRating || 0) - Number(b.overallAvgRating || b.avgRating || 0)) : sortMode === "name" ? String(a.name||"").localeCompare(String(b.name||""),"ar") : 0);
-
-      $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
-        const pr = (g.status === "archived" ? privArchivedGuards[g.id] : privGuards[g.id]) || {};
-        const idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
-        const { isArch, isBlack, isWarn } = classify(g), isOpen = openGuardIds.has(g.id);
-        const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
-        const tenureTxt = g.startDate ? (formatAgo(g.startDate) || `تعيين ${formatDate(g.startDate)}`) : "مدة التعيين غير مسجلة";
-        const rawPhone = String(pr.phone || g.phone || "").trim();
-        const phoneTxt = rawPhone ? `هاتف: ${esc(rawPhone)}` : "هاتف: —";
-        const callHref = telHref(rawPhone);
-        const callBtn = callHref ? `<a class="btn btn-primary" href="${esc(callHref)}" onclick="event.stopPropagation()"><svg class="ico"><use href="#i-phone"/></svg> اتصال</a>` : "";
-        const drug = getDrugBadge(g, formatAgo);
-        const statusMini = isArch ? `<span class="meta-pill arch" style="padding:2px 6px;font-size:10px;">أرشيف</span>` : isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
-        const banner = isArch
-          ? `<div class="status-banner st-arch"><svg class="ico"><use href="#i-archive"/></svg><span>غادر البرج${g.leftAt ? " في " + formatDate(g.leftAt) : ""}${g.leaveReason ? " — " + esc(g.leaveReason) : ""}</span></div>`
-          : isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(getBlacklistReason(g.blackReason))}</span></div>`
-          : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
-        const hist = Array.isArray(g.ratingHistory) && g.ratingHistory.length ? g.ratingHistory : (isArch ? buildGuardMonthlyHistory(g.id) : []);
-        const histHtml = hist.length ? `<div class="history-box"><strong style="font-size:11.5px;">سجل التقييمات في الشهور:</strong>${hist.map((h) => `<div class="history-row"><span>${esc(monthLabel(h.month))}</span><span>${Number(h.avg || 0).toFixed(1)} / 5 (${h.count})</span></div>`).join("")}</div>` : "";
-        const critAvg = !isArch ? getGuardCriteriaSummary(g.id) : null;
-        const critSummaryHtml = critAvg ? `<div class="admin-crit-grid" style="margin:0;"><div class="admin-crit-card"><span>الأمن</span><span class="admin-crit-score">${critAvg.security}/5</span></div><div class="admin-crit-card"><span>النظافة</span><span class="admin-crit-score">${critAvg.cleanliness}/5</span></div><div class="admin-crit-card"><span>التعامل</span><span class="admin-crit-score">${critAvg.conduct}/5</span></div><div class="admin-crit-card"><span>الالتزام</span><span class="admin-crit-score">${critAvg.punctuality}/5</span></div></div>` : "";
-        const scoreVal = isArch ? Number(g.overallAvgRating ?? g.avgRating ?? 0) : Number(g.avgRating || 0);
-        const actionBtns = isArch
-          ? `<button class="btn btn-primary" onclick="restoreGuard('${g.id}')">إعادة تعيين</button><button class="btn btn-soft" onclick="openDrawer('${g.id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل</button><button class="btn btn-danger" onclick="delGuard('${g.id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button>`
-          : `${callBtn}<button class="btn btn-warn" onclick="leaveTower('${g.id}')"><svg class="ico"><use href="#i-archive"/></svg> غادر البرج</button><button class="btn btn-soft" onclick="openDrawer('${g.id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل</button><button class="btn btn-danger" onclick="delGuard('${g.id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button>`;
-        return `
-          <div class="g-card ${isArch ? "is-arch" : isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
-            <div class="g-head" onclick="toggleGuardCard('${esc(g.id)}')">
-              <div class="g-head-left">
-                <img class="g-avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
-                <div style="min-width:0;">
-                  <div class="g-name">${esc(g.name)}${nickTxt}</div>
-                  <div class="g-meta">${esc(g.building || "-")} • ${esc(tenureTxt)} • ${phoneTxt}</div>
-                </div>
-              </div>
-              <div class="g-head-right">${statusMini}<span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${scoreVal.toFixed(1)}</span><span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span></div>
-            </div>
-            <div class="g-details">
-              <div class="meta-pills">
-                <span class="meta-pill"><svg class="ico" style="width:12px;height:12px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
-                <span class="meta-pill">إجازة: ${esc(g.dayOff || "—")}</span>
-                <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
-                <span class="meta-pill ${securityPillClass(g.securityCheck)}">استعلام أمني: ${esc(normalizeSecurityStatus(g.securityCheck))}</span>
-                <span class="meta-pill ${drug.cls}">تحليل المخدرات: ${esc(drug.label)}</span>
-                <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
-              </div>
-              <div class="stars-box">${renderStars(scoreVal)}<span class="g-meta">${isArch ? (g.totalApprovedReviews ?? g.approvedCount ?? 0) : (g.approvedCount || 0)} تقييم</span></div>
-              ${critSummaryHtml}
-              ${histHtml}
-              ${banner}
-              <div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(rawPhone || "—")}</strong></span></div>
-              <div class="g-actions">${actionBtns}</div>
-            </div>
-          </div>`;
-      }).join("") : `<div class="empty"><strong>لا يوجد حراس مطابقون للبحث أو التصنيف</strong></div>`;
-
-      const candQ = $("candSearch")?.value || "", candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesCandSearch(id, c, candQ));
-      $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
-        const pr = privCandidates[id] || {}, idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0, hired = c.status === "hired";
-        const drug = getDrugBadge(c, formatAgo);
-        return `<div class="g-card"><div class="g-name">${esc(c.name)}</div><div class="g-meta">${esc(c.experience || "")}</div><div class="meta-pills"><span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح"}</span><span class="meta-pill ${drug.cls}">تحليل المخدرات: ${esc(drug.label)}</span><span class="meta-pill">البطاقة: ${idCount}</span></div><div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(pr.phone || "—")}</strong></span></div><div class="g-actions"><button class="btn btn-soft" onclick="openCandDrawer('${id}')">تعديل</button><button class="btn btn-danger" onclick="delCand('${id}')">حذف</button></div></div>`;
-      }).join("") : `<div class="empty"><div class="g-meta">لا يوجد مرشحون.</div></div>`;
-
-      $("requestsBox").innerHTML = reqs.length ? reqs.map((r) => `
-        <div class="rev-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong>${esc(r.candidateName || "مرشح")}</strong>
-            <span class="pill-pending">${esc(r.status)}</span>
-          </div>
-          <div class="g-meta" style="margin-top:4px;">
-            ${esc(r.residentName || "")} • ${esc(r.tower || "")}${r.apartment ? " • " + esc(r.apartment) : ""} • ${esc(r.residentPhone || "بدون رقم")}
-          </div>
-          ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
-          ${buildResidentContactActions(r)}
-          ${r.status === "pending" ? `
-            <div class="g-actions" style="margin-top:8px;">
-              <button class="btn btn-primary" onclick="approveRequest('${r.id}','${r.candidateId || ""}')">موافقة</button>
-              <button class="btn btn-danger" onclick="rejectRequest('${r.id}')">رفض</button>
-            </div>
-          ` : ""}
-        </div>
-      `).join("") : `<div class="empty"><div class="g-meta">لا توجد طلبات.</div></div>`;
-
-      $("reviewsBox").innerHTML = revs.length ? revs.map((r) => {
-        const gObj = pubGuards[r.guardId] || archivedGuards[r.guardId] || {}, pr = privReviews[r.id] || {}, cr = r.criteria || {};
-        const hasCriteria = ["security", "cleanliness", "conduct", "punctuality"].some((k) => cr[k] !== undefined && cr[k] !== null);
-        const critHtml = hasCriteria ? `<div class="admin-crit-grid"><div class="admin-crit-card"><span>الأمن</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.security)}<span class="admin-crit-score">${Number(cr.security||0)}/5</span></span></div><div class="admin-crit-card"><span>النظافة</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.cleanliness)}<span class="admin-crit-score">${Number(cr.cleanliness||0)}/5</span></span></div><div class="admin-crit-card"><span>التعامل</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.conduct)}<span class="admin-crit-score">${Number(cr.conduct||0)}/5</span></span></div><div class="admin-crit-card"><span>الالتزام</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.punctuality)}<span class="admin-crit-score">${Number(cr.punctuality||0)}/5</span></span></div></div>` : "";
-        return `<div class="rev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${esc(gObj.name || "حارس")}</strong><span class="${r.status === "approved" ? "pill-ok" : "pill-pending"}">${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</span></div><div class="g-meta" style="margin-top:4px;">المتوسط: ${Number(r.overall||0).toFixed(1)}/5 • هاتف: ${esc(pr.phone || "—")}</div>${critHtml}${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}<div class="g-actions" style="margin-top:8px;">${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')">اعتماد</button>` : ""}<button class="btn btn-danger" onclick="rejectRev('${r.id}','${r.guardId}')">حذف</button></div></div>`;
-      }).join("") : `<div class="empty"><div class="g-meta">لا توجد تقييمات.</div></div>`;
-    }
-
-    document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active")); b.classList.add("active"); const v = b.dataset.v; ["guards", "candidates", "requests", "reviews", "share"].forEach((k) => $("view-" + k).classList.toggle("hidden", k !== v)); }));
-    db.ref(".info/connected").on("value", (s) => $("connLabel").textContent = s.val() ? "مباشر" : "أوفلاين");
-    db.ref("public_guards").on("value", (s) => { pubGuards = s.val() || {}; render(); });
-    db.ref("archived_guards").on("value", (s) => { archivedGuards = s.val() || {}; render(); });
-    db.ref("private_guards").on("value", (s) => { privGuards = s.val() || {}; render(); });
-    db.ref("private_guards_archive").on("value", (s) => { privArchivedGuards = s.val() || {}; render(); });
-    db.ref("reviews").on("value", (s) => { reviews = s.val() || {}; render(); });
-    db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
-    db.ref("reviews_archive").on("value", (s) => { reviewsArchive = s.val() || {}; render(); });
-    db.ref("guard_candidates").on("value", (s) => { candidates = s.val() || {}; render(); });
-    db.ref("private_candidates").on("value", (s) => { privCandidates = s.val() || {}; render(); });
-    db.ref("guard_requests").on("value", (s) => { guardRequests = s.val() || {}; render(); });
-  </script>
+  loadLocal();
+  render();
+  pullCloud();
+  setInterval(pullCloud, 8000);
+</script>
 </body>
 </html>
