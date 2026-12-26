@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حاسبة أرباح مشروع اللاندسكيب - Landy</title>
+  <title>كشف حسابات وأرباح اللاندسكيب — Landy</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -53,9 +53,13 @@
     .net.neg { background: #f8d7da; color: #b02a37; }
     .abs {
       margin-top: 8px; background: #f8faf9; border: 1px solid #dce5e0; border-radius: 10px;
-      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .step button { width: 32px; height: 32px; border: 1px solid #ccc; background: #fff; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+    .abs-list { margin-top: 6px; }
+    .abs-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 5px 8px; background: #f8faf9; border-radius: 8px; margin-top: 4px; font-size: 0.78rem;
+    }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
     .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #dce5e0; background: #fff; font-weight: bold; cursor: pointer; }
     .tab.active { background: #146c43; color: #fff; border-color: #146c43; }
@@ -75,7 +79,6 @@
     }
     .modal-bg.open { display: flex; }
     .modal { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; padding: 16px; }
-    .banner { background: #1d2939; color: #fff; padding: 10px; border-radius: 12px; margin-bottom: 10px; font-size: 0.82rem; font-weight: bold; display: none; }
     .share-box {
       background: #f3f6f4; border: 1px solid #dce5e0; border-radius: 10px; padding: 8px;
       font-size: 0.78rem; word-break: break-all; margin: 8px 0; direction: ltr; text-align: left;
@@ -85,24 +88,22 @@
 </head>
 <body>
 <div class="wrap">
-  <div id="viewBanner" class="banner">وضع المشاهدة فقط (محمد خميس) — التحديث لحظي من عند محمد خالد</div>
-
   <div class="hero">
-    <h1>حاسبة أرباح مشروع اللاندسكيب</h1>
-    <p>محمد خالد (60%) • محمد خميس (40%) • العامل منفصل للتقفيل (1,000 ج / 4 زيارات)</p>
+    <h1>كشف حسابات وأرباح مشروع اللاندسكيب</h1>
+    <p>م/ محمد خالد (60%) • محمد خميس (40%) • بند العامل مستقل (1,000 ج / 4 زيارات)</p>
     <p id="syncStatus" style="margin-top:6px; font-weight:bold;">الحالة: جاهز</p>
     <div class="actions">
-      <button type="button" class="btn btn-blue edit-only" onclick="openShareModal()">لينك خميس</button>
+      <button type="button" class="btn btn-blue edit-only" onclick="openShareModal()">رابط العرض للشريك</button>
       <button type="button" class="btn btn-white" onclick="copyWhatsapp()">تقرير واتساب</button>
       <button type="button" class="btn btn-ghost edit-only" onclick="manualSync()">مزامنة الآن</button>
-      <button type="button" class="btn btn-ghost edit-only" onclick="resetMonth()">تصفير الشهر</button>
+      <button type="button" class="btn btn-ghost edit-only" onclick="resetMonth()">إقفال / تصفير الشهر</button>
     </div>
   </div>
 
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
       <div>
-        <small style="color:#607068;">إجمالي التحصيل الحالي</small><br>
+        <small style="color:#607068;">إجمالي التحصيل الفعلي</small><br>
         <b style="font-size:1.2rem;"><span id="collectedTotal">0</span> ج من <span id="expectedTotal">13,000</span> ج</b>
       </div>
       <span class="badge-paid" id="paidCount">0 من 9 فيلل</span>
@@ -112,53 +113,47 @@
 
     <div class="switch-row edit-only">
       <div>
-        <b style="font-size:0.86rem;">فصل حساب العامل للتقفيل النهائي</b><br>
-        <small style="color:#607068;">لو مفعّل: النسب تتقسم على المحصّل والعامل يتصفّى في الآخر (أو عند اكتمال التحصيل)</small>
+        <b style="font-size:0.86rem;">فصل بند العامل للتصفية الختامية</b><br>
+        <small style="color:#607068;">عند التفعيل: تُحتسب النسب على المحصّل بعد المصاريف ويُصفّى العامل عند التقفيل أو اكتمال التحصيل</small>
       </div>
       <button type="button" class="btn btn-green btn-sm" id="btnToggleWorkerMode" onclick="toggleWorkerMode()">مفعّل</button>
     </div>
 
     <div class="grid-2">
-      <div class="stat"><small>صافي الربح للتوزيع الآن</small><b id="distProfit">0 ج</b></div>
-      <div class="stat"><small>مستحق العامل (معلّق/منفصل)</small><b id="workerPendingStat">1,000 ج</b></div>
+      <div class="stat"><small>الوعاء القابل للتوزيع</small><b id="distProfit">0 ج</b></div>
+      <div class="stat"><small>مستحق العامل (بند مستقل)</small><b id="workerPendingStat">1,000 ج</b></div>
     </div>
   </div>
 
-  <!-- محمد خالد -->
+  <!-- م/ محمد خالد -->
   <div class="card">
-    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>محمد خالد (أنا)</b><span class="badge-paid">60%</span></div>
-    <div class="kv"><span>نصيبه قبل الغياب</span><b id="khaledShare">0 ج</b></div>
-    <div class="kv"><span>خصم الغياب</span><b id="khaledCut">0 ج</b></div>
-    <div class="kv"><span>سُلف مسحوبة</span><b id="khaledAdv">0 ج</b></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>م/ محمد خالد</b><span class="badge-paid">60%</span></div>
+    <div class="kv"><span>النصيب قبل الخصم</span><b id="khaledShare">0 ج</b></div>
+    <div class="kv"><span>استقطاع الغياب</span><b id="khaledCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="khaledAdv">0 ج</b></div>
     <div class="abs">
       <div><b>أيام الغياب</b> <small id="khaledAbsLbl">(0/4)</small></div>
-      <div class="step edit-only">
-        <button type="button" onclick="chgAbs('khaled',-1)">-</button>
-        <b id="khaledAbsNum" style="padding:0 6px;">0</b>
-        <button type="button" onclick="chgAbs('khaled',1)">+</button>
-      </div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('khaled')">+ تسجيل يوم غياب</button>
     </div>
-    <div class="net" id="khaledNetBox"><span>الصافي ليا:</span><span id="khaledNet">0 ج</span></div>
+    <div class="abs-list" id="khaledAbsList"></div>
+    <div class="net" id="khaledNetBox"><span>صافي المستحق:</span><span id="khaledNet">0 ج</span></div>
   </div>
 
   <!-- محمد خميس -->
   <div class="card">
     <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>محمد خميس</b><span class="badge-paid">40%</span></div>
-    <div class="kv"><span>نصيبه قبل الغياب</span><b id="khamisShare">0 ج</b></div>
-    <div class="kv"><span>خصم الغياب</span><b id="khamisCut">0 ج</b></div>
-    <div class="kv"><span>سُلف مسحوبة</span><b id="khamisAdv">0 ج</b></div>
-    <div class="kv"><span>تم تسليمه نقداً</span><b id="khamisDel">0 ج</b></div>
+    <div class="kv"><span>النصيب قبل الخصم</span><b id="khamisShare">0 ج</b></div>
+    <div class="kv"><span>استقطاع الغياب</span><b id="khamisCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="khamisAdv">0 ج</b></div>
+    <div class="kv"><span>الدفعات المُسلّمة نقداً</span><b id="khamisDel">0 ج</b></div>
     <div class="abs">
       <div><b>أيام الغياب</b> <small id="khamisAbsLbl">(0/4)</small></div>
-      <div class="step edit-only">
-        <button type="button" onclick="chgAbs('khamis',-1)">-</button>
-        <b id="khamisAbsNum" style="padding:0 6px;">0</b>
-        <button type="button" onclick="chgAbs('khamis',1)">+</button>
-      </div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('khamis')">+ تسجيل يوم غياب</button>
     </div>
-    <div class="net" id="khamisNetBox"><span id="khamisNetLbl">الباقي لخميس:</span><span id="khamisNet">0 ج</span></div>
+    <div class="abs-list" id="khamisAbsList"></div>
+    <div class="net" id="khamisNetBox"><span id="khamisNetLbl">الرصيد المتبقي:</span><span id="khamisNet">0 ج</span></div>
     <div class="edit-only" style="margin-top:8px;">
-      <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openDeliver()">+ تسليم فلوس لخميس</button>
+      <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="openDeliver()">+ تسجيل دفعة مُسلّمة</button>
     </div>
     <div id="delList" style="margin-top:8px;"></div>
   </div>
@@ -166,23 +161,20 @@
   <!-- العامل -->
   <div class="card">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-      <b>العامل (حساب مستقل)</b>
+      <b>بند العامل (مستقل)</b>
       <span class="badge-paid">1,000 ج</span>
     </div>
-    <div class="kv"><span>خصم الغياب (250/يوم)</span><b id="workerCut">0 ج</b></div>
-    <div class="kv"><span>سُلف مسحوبة</span><b id="workerAdv">0 ج</b></div>
+    <div class="kv"><span>استقطاع الغياب (250/يوم)</span><b id="workerCut">0 ج</b></div>
+    <div class="kv"><span>السُلف المسحوبة</span><b id="workerAdv">0 ج</b></div>
     <div class="abs">
       <div><b>أيام الغياب</b> <small id="workerAbsLbl">(0/4)</small></div>
-      <div class="step edit-only">
-        <button type="button" onclick="chgAbs('worker',-1)">-</button>
-        <b id="workerAbsNum" style="padding:0 6px;">0</b>
-        <button type="button" onclick="chgAbs('worker',1)">+</button>
-      </div>
+      <button type="button" class="btn btn-soft btn-sm edit-only" onclick="openAbsenceModal('worker')">+ تسجيل يوم غياب</button>
     </div>
-    <div class="net"><span>مستحق العامل عند التقفيل:</span><span id="workerNet">1,000 ج</span></div>
+    <div class="abs-list" id="workerAbsList"></div>
+    <div class="net"><span>مستحق العامل النهائي:</span><span id="workerNet">1,000 ج</span></div>
     <div class="edit-only" style="margin-top:8px;">
       <button type="button" class="btn btn-soft btn-sm" style="width:100%;" id="btnWorkerSettled" onclick="toggleWorkerSettled()">
-        تأكيد تصفية العامل في التقفيل
+        تأكيد تصفية بند العامل
       </button>
     </div>
   </div>
@@ -194,7 +186,7 @@
 
   <div class="card" id="secVillas">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <b>قائمة الفيلل</b>
+      <b>بيان الفيلل</b>
       <button type="button" class="btn btn-soft btn-sm edit-only" onclick="addVilla()">+ إضافة فيلا</button>
     </div>
     <div id="villasList"></div>
@@ -202,16 +194,16 @@
 
   <div class="card" id="secFin" style="display:none;">
     <div class="edit-only">
-      <b>تسجيل سُلفة أو مصروف</b>
+      <b>تسجيل سُلفة أو مصروف تشغيل</b>
       <div class="form">
         <select id="txType">
-          <option value="advance_khaled">سُلفة محمد خالد</option>
+          <option value="advance_khaled">سُلفة م/ محمد خالد</option>
           <option value="advance_khamis">سُلفة محمد خميس</option>
           <option value="advance_worker">سُلفة العامل</option>
           <option value="expense">مصروف تشغيل</option>
         </select>
         <input type="number" id="txAmount" placeholder="المبلغ بالجنيه">
-        <input type="text" id="txNote" placeholder="ملاحظة (اختياري)">
+        <input type="text" id="txNote" placeholder="بيان / ملاحظة (اختياري)">
         <button type="button" class="btn btn-green" onclick="addTx()">إضافة</button>
       </div>
     </div>
@@ -221,29 +213,43 @@
   <div class="footer">فكرة وتنفيذ م/ محمد خالد</div>
 </div>
 
-<!-- Modal تسليم لخميس -->
+<!-- Modal تسجيل يوم غياب -->
+<div class="modal-bg" id="absModal">
+  <div class="modal">
+    <h3 style="margin:0 0 6px;" id="absModalTitle">تسجيل يوم غياب</h3>
+    <small style="color:#607068;">الحد الأقصى 4 أيام غياب شهرياً</small>
+    <div class="form">
+      <input type="date" id="absDate">
+      <input type="text" id="absNote" placeholder="ملاحظة / سبب الغياب (اختياري)">
+      <button type="button" class="btn btn-green" onclick="saveAbsenceLog()">حفظ يوم الغياب</button>
+      <button type="button" class="btn btn-red" onclick="closeAbsenceModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal تسليم دفعة -->
 <div class="modal-bg" id="delModal">
   <div class="modal">
-    <h3 style="margin:0 0 10px;">تسليم دفعة لخميس</h3>
+    <h3 style="margin:0 0 10px;">تسجيل دفعة لـ محمد خميس</h3>
     <div class="form">
       <input type="number" id="delAmount" placeholder="المبلغ">
       <input type="date" id="delDate">
-      <input type="text" id="delNote" placeholder="ملاحظة (كاش / إنستا باي)">
+      <input type="text" id="delNote" placeholder="طريقة السداد (نقدي / إنستا باي)">
       <button type="button" class="btn btn-green" onclick="saveDeliver()">حفظ الدفعة</button>
       <button type="button" class="btn btn-red" onclick="closeDeliver()">إلغاء</button>
     </div>
   </div>
 </div>
 
-<!-- Modal لينك خميس -->
+<!-- Modal رابط العرض -->
 <div class="modal-bg" id="shareModal">
   <div class="modal">
-    <h3 style="margin:0 0 6px;">لينك المشاهدة لخميس</h3>
-    <small style="color:#607068;">يفتح في وضع قراءة فقط بدون أي تعديل</small>
+    <h3 style="margin:0 0 6px;">رابط العرض للشريك</h3>
+    <small style="color:#607068;">وضع قراءة فقط بدون صلاحية تعديل</small>
     <div class="share-box" id="khamisLinkBox"></div>
     <div class="form">
-      <button type="button" class="btn btn-blue" onclick="copyShareLink()">نسخ اللينك</button>
-      <button type="button" class="btn btn-green" onclick="openShareWhatsApp()">إرسال على واتساب</button>
+      <button type="button" class="btn btn-blue" onclick="copyShareLink()">نسخ الرابط</button>
+      <button type="button" class="btn btn-green" onclick="openShareWhatsApp()">إرسال عبر واتساب</button>
       <button type="button" class="btn btn-red" onclick="closeShareModal()">إغلاق</button>
     </div>
   </div>
@@ -251,8 +257,9 @@
 
 <script>
   var DB_URL = "https://mashroa-landy-default-rtdb.europe-west1.firebasedatabase.app/landy_project.json";
-  var STORE_KEY = "landy_v8_github_pages";
+  var STORE_KEY = "landy_v11_abs_dates";
   var VIEW_ONLY = new URLSearchParams(window.location.search).get("mode") === "view";
+  var activeAbsPerson = "khaled";
 
   var DEFAULT_VILLAS = [
     { id: "v1", name: "فيلا نهاد", amount: 1200, paid: false },
@@ -268,13 +275,28 @@
 
   var state = {
     villas: JSON.parse(JSON.stringify(DEFAULT_VILLAS)),
-    absences: { khaled: 0, khamis: 0, worker: 0 },
+    absenceLogs: { khaled: [], khamis: [], worker: [] },
     transactions: [],
     khamisDeliveries: [],
     workerSeparateAtEnd: true,
     workerSettled: false,
     updatedAt: 0
   };
+
+  function normalizeLogs(rawLogs, legacyCounts) {
+    var out = { khaled: [], khamis: [], worker: [] };
+    var keys = ["khaled", "khamis", "worker"];
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (rawLogs && Array.isArray(rawLogs[k])) {
+        out[k] = rawLogs[k].slice(0, 4);
+      } else if (legacyCounts && Number(legacyCounts[k]) > 0) {
+        var n = Math.min(4, Number(legacyCounts[k]));
+        for (var j = 0; j < n; j++) out[k].push({ date: "", note: "مسجل مسبقاً" });
+      }
+    }
+    return out;
+  }
 
   function getKhamisUrl() {
     var base = window.location.origin + window.location.pathname;
@@ -306,6 +328,9 @@
         var p = JSON.parse(raw);
         if (p && p.villas) {
           state = p;
+          state.absenceLogs = normalizeLogs(p.absenceLogs, p.absences);
+          if (!Array.isArray(state.transactions)) state.transactions = [];
+          if (!Array.isArray(state.khamisDeliveries)) state.khamisDeliveries = [];
           if (typeof state.workerSeparateAtEnd !== "boolean") state.workerSeparateAtEnd = true;
           if (typeof state.workerSettled !== "boolean") state.workerSettled = false;
         }
@@ -317,15 +342,15 @@
     if (VIEW_ONLY) return;
     state.updatedAt = Date.now();
     saveLocal();
-    setStatus("جاري الحفظ في Firebase...");
+    setStatus("جاري المزامنة...");
     fetch(DB_URL, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state)
     }).then(function(r) {
-      setStatus(r.ok ? "متزامن مع Firebase ✓" : "محلي (راجع Rules في Firebase)");
+      setStatus(r.ok ? "مُزامن مع Firebase" : "حفظ محلي (تحقق من قواعد الأمان)");
     }).catch(function() {
-      setStatus("محفوظ محلي فقط");
+      setStatus("حفظ محلي فقط");
     });
   }
 
@@ -336,21 +361,18 @@
         if (!data || !data.villas) return;
         if (!VIEW_ONLY && (data.updatedAt || 0) <= (state.updatedAt || 0)) return;
         state = data;
-        if (!state.absences) state.absences = { khaled: 0, khamis: 0, worker: 0 };
-        if (!state.transactions) state.transactions = [];
-        if (!state.khamisDeliveries) state.khamisDeliveries = [];
+        state.absenceLogs = normalizeLogs(data.absenceLogs, data.absences);
+        if (!Array.isArray(state.transactions)) state.transactions = [];
+        if (!Array.isArray(state.khamisDeliveries)) state.khamisDeliveries = [];
         if (typeof state.workerSeparateAtEnd !== "boolean") state.workerSeparateAtEnd = true;
         if (typeof state.workerSettled !== "boolean") state.workerSettled = false;
         saveLocal();
         render();
-        setStatus("متصل بـ Firebase ✓");
+        setStatus("مُتصل بـ Firebase");
       }).catch(function() {});
   }
 
-  function manualSync() {
-    pullCloud();
-    pushCloud();
-  }
+  function manualSync() { pullCloud(); pushCloud(); }
 
   function calc() {
     var exp = 0, col = 0, cnt = 0;
@@ -360,7 +382,11 @@
     }
     var allPaid = state.villas.length > 0 && cnt === state.villas.length;
 
-    var wAbs = state.absences.worker || 0;
+    var logs = state.absenceLogs || { khaled: [], khamis: [], worker: [] };
+    var wAbs = Math.min(4, (logs.worker || []).length);
+    var kAbs = Math.min(4, (logs.khaled || []).length);
+    var mAbs = Math.min(4, (logs.khamis || []).length);
+
     var wCut = wAbs * 250;
     var wAdv = 0, kAdv = 0, mAdv = 0, expenses = 0;
     for (var j = 0; j < state.transactions.length; j++) {
@@ -380,8 +406,6 @@
     var kShare = dist * 0.6;
     var mShare = dist * 0.4;
 
-    var kAbs = state.absences.khaled || 0;
-    var mAbs = state.absences.khamis || 0;
     var kCut = kShare * (kAbs / 4);
     var mCut = mShare * (mAbs / 4);
 
@@ -400,6 +424,24 @@
     };
   }
 
+  function renderAbsList(who, targetId) {
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    var el = document.getElementById(targetId);
+    if (!arr.length) {
+      el.innerHTML = '<small style="color:#607068;">لا توجد أيام غياب مسجلة.</small>';
+      return;
+    }
+    var html = "";
+    for (var i = 0; i < arr.length; i++) {
+      var item = arr[i];
+      html += '<div class="abs-item">'
+           + '<span><b>' + (item.date || "يوم غياب") + '</b>' + (item.note ? ' — ' + item.note : '') + '</span>'
+           + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delAbsenceLog(\'' + who + '\',' + i + ')">حذف</button>')
+           + '</div>';
+    }
+    el.innerHTML = html;
+  }
+
   function render() {
     var c = calc();
     document.getElementById("collectedTotal").innerText = fmt(c.col);
@@ -410,10 +452,10 @@
     var msgEl = document.getElementById("workerModeMsg");
     if (c.deductWorkerNow) {
       msgEl.className = "info";
-      msgEl.innerText = "تم إدخال مستحق العامل (" + fmt(c.wNet) + " ج) ضمن التصفية الحالية.";
+      msgEl.innerText = "تم إدراج مستحق العامل (" + fmt(c.wNet) + " ج) ضمن التصفية الحالية.";
     } else {
       msgEl.className = "warn";
-      msgEl.innerText = "العامل منفصل حالياً (" + fmt(c.wNet) + " ج) — النسب محسوبة على المحصّل ناقص المصاريف (" + fmt(c.expenses) + " ج).";
+      msgEl.innerText = "بند العامل مستقل (" + fmt(c.wNet) + " ج) — التوزيع محسوب على المحصّل بعد المصاريف (" + fmt(c.expenses) + " ج).";
     }
 
     var modeBtn = document.getElementById("btnToggleWorkerMode");
@@ -421,15 +463,14 @@
     modeBtn.className = "btn btn-sm " + (state.workerSeparateAtEnd ? "btn-green" : "btn-soft");
 
     var settledBtn = document.getElementById("btnWorkerSettled");
-    settledBtn.innerText = state.workerSettled ? "تم تأكيد تصفية العامل ✓ (إلغاء)" : "تأكيد تصفية العامل في التقفيل";
+    settledBtn.innerText = state.workerSettled ? "تمت تصفية بند العامل (إلغاء)" : "تأكيد تصفية بند العامل";
 
     document.getElementById("distProfit").innerText = fmt(c.dist) + " ج";
-    document.getElementById("workerPendingStat").innerText = fmt(c.wNet) + " ج" + (state.workerSettled ? " (تم)" : "");
+    document.getElementById("workerPendingStat").innerText = fmt(c.wNet) + " ج" + (state.workerSettled ? " (مُصفّى)" : "");
 
     document.getElementById("khaledShare").innerText = fmt(c.kShare) + " ج";
     document.getElementById("khaledCut").innerText = fmt(c.kCut) + " ج";
     document.getElementById("khaledAdv").innerText = fmt(c.kAdv) + " ج";
-    document.getElementById("khaledAbsNum").innerText = c.kAbs;
     document.getElementById("khaledAbsLbl").innerText = "(" + c.kAbs + "/4)";
     document.getElementById("khaledNet").innerText = fmt(c.kNet) + " ج";
     document.getElementById("khaledNetBox").className = "net" + (c.kNet < 0 ? " neg" : "");
@@ -438,17 +479,19 @@
     document.getElementById("khamisCut").innerText = fmt(c.mCut) + " ج";
     document.getElementById("khamisAdv").innerText = fmt(c.mAdv) + " ج";
     document.getElementById("khamisDel").innerText = fmt(c.mDel) + " ج";
-    document.getElementById("khamisAbsNum").innerText = c.mAbs;
     document.getElementById("khamisAbsLbl").innerText = "(" + c.mAbs + "/4)";
-    document.getElementById("khamisNetLbl").innerText = c.mNet < 0 ? "زيادة/مقدم:" : "الباقي لخميس:";
+    document.getElementById("khamisNetLbl").innerText = c.mNet < 0 ? "فائض مسلّم:" : "الرصيد المتبقي:";
     document.getElementById("khamisNet").innerText = fmt(Math.abs(c.mNet)) + " ج";
     document.getElementById("khamisNetBox").className = "net" + (c.mNet < 0 ? " neg" : "");
 
     document.getElementById("workerCut").innerText = fmt(c.wCut) + " ج";
     document.getElementById("workerAdv").innerText = fmt(c.wAdv) + " ج";
-    document.getElementById("workerAbsNum").innerText = c.wAbs;
     document.getElementById("workerAbsLbl").innerText = "(" + c.wAbs + "/4)";
     document.getElementById("workerNet").innerText = fmt(c.wNet) + " ج";
+
+    renderAbsList("khaled", "khaledAbsList");
+    renderAbsList("khamis", "khamisAbsList");
+    renderAbsList("worker", "workerAbsList");
 
     var dl = "";
     for (var i = 0; i < state.khamisDeliveries.length; i++) {
@@ -457,7 +500,7 @@
          + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delDeliver(' + i + ')">حذف</button>')
          + '</div>';
     }
-    document.getElementById("delList").innerHTML = dl || '<small style="color:#607068;">لا توجد دفعات مُسلّمة بعد.</small>';
+    document.getElementById("delList").innerHTML = dl || '<small style="color:#607068;">لا توجد دفعات مُسلّمة.</small>';
 
     var vl = "";
     for (var j = 0; j < state.villas.length; j++) {
@@ -465,15 +508,15 @@
       vl += '<div class="villa">'
          + '<div><b>' + v.name + '</b><br><small style="color:#607068;">' + fmt(v.amount) + ' جنيه</small></div>'
          + '<div style="display:flex; gap:6px; align-items:center;">'
-         + '<span class="' + (v.paid ? 'badge-paid' : 'badge-unpaid') + '">' + (v.paid ? 'مدفوعة' : 'لم تدفع') + '</span>'
+         + '<span class="' + (v.paid ? 'badge-paid' : 'badge-unpaid') + '">' + (v.paid ? 'تم التحصيل' : 'لم يُحصّل') + '</span>'
          + (VIEW_ONLY ? '' :
-            '<button type="button" class="btn ' + (v.paid ? 'btn-soft' : 'btn-green') + ' btn-sm" onclick="toggleVilla(' + j + ')">' + (v.paid ? 'إلغاء' : 'تم الدفع') + '</button>'
+            '<button type="button" class="btn ' + (v.paid ? 'btn-soft' : 'btn-green') + ' btn-sm" onclick="toggleVilla(' + j + ')">' + (v.paid ? 'إلغاء' : 'تأكيد التحصيل') + '</button>'
             + '<button type="button" class="btn btn-red btn-sm" onclick="delVilla(' + j + ')">حذف</button>')
          + '</div></div>';
     }
     document.getElementById("villasList").innerHTML = vl;
 
-    var labels = { advance_khaled: "سُلفة خالد", advance_khamis: "سُلفة خميس", advance_worker: "سُلفة عامل", expense: "مصروف" };
+    var labels = { advance_khaled: "سُلفة م/ محمد خالد", advance_khamis: "سُلفة محمد خميس", advance_worker: "سُلفة العامل", expense: "مصروف تشغيل" };
     var tl = "";
     for (var k = 0; k < state.transactions.length; k++) {
       var tx = state.transactions[k];
@@ -481,50 +524,55 @@
          + (VIEW_ONLY ? '' : '<button type="button" class="btn btn-red btn-sm" onclick="delTx(' + k + ')">حذف</button>')
          + '</div>';
     }
-    document.getElementById("txList").innerHTML = tl || '<small style="color:#607068;">لا توجد سُلف أو مصاريف.</small>';
+    document.getElementById("txList").innerHTML = tl || '<small style="color:#607068;">لا توجد سُلف أو مصاريف مسجلة.</small>';
 
     if (VIEW_ONLY) {
-      document.getElementById("viewBanner").style.display = "block";
       var els = document.querySelectorAll(".edit-only");
       for (var x = 0; x < els.length; x++) els[x].classList.add("hide");
     }
   }
 
-  function toggleWorkerMode() {
+  function openAbsenceModal(who) {
     if (VIEW_ONLY) return;
-    state.workerSeparateAtEnd = !state.workerSeparateAtEnd;
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    if (arr.length >= 4) { alert("تم تسجيل الحد الأقصى (4 أيام غياب) لهذا الشهر."); return; }
+    activeAbsPerson = who;
+    var names = { khaled: "م/ محمد خالد", khamis: "محمد خميس", worker: "العامل" };
+    document.getElementById("absModalTitle").innerText = "تسجيل يوم غياب — " + (names[who] || who);
+    document.getElementById("absDate").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("absNote").value = "";
+    document.getElementById("absModal").classList.add("open");
+  }
+  function closeAbsenceModal() { document.getElementById("absModal").classList.remove("open"); }
+  function saveAbsenceLog() {
+    if (VIEW_ONLY) return;
+    var date = document.getElementById("absDate").value;
+    var note = document.getElementById("absNote").value.trim();
+    if (!date) { alert("يرجى اختيار تاريخ الغياب"); return; }
+    if (!state.absenceLogs[activeAbsPerson]) state.absenceLogs[activeAbsPerson] = [];
+    if (state.absenceLogs[activeAbsPerson].length >= 4) return;
+    state.absenceLogs[activeAbsPerson].push({ date: date, note: note });
+    closeAbsenceModal();
     render(); pushCloud();
   }
-  function toggleWorkerSettled() {
+  function delAbsenceLog(who, idx) {
     if (VIEW_ONLY) return;
-    state.workerSettled = !state.workerSettled;
+    if (!state.absenceLogs[who]) return;
+    state.absenceLogs[who].splice(idx, 1);
     render(); pushCloud();
   }
-  function toggleVilla(idx) {
-    if (VIEW_ONLY) return;
-    state.villas[idx].paid = !state.villas[idx].paid;
-    render(); pushCloud();
-  }
-  function delVilla(idx) {
-    if (VIEW_ONLY) return;
-    state.villas.splice(idx, 1);
-    render(); pushCloud();
-  }
+
+  function toggleWorkerMode() { if (!VIEW_ONLY) { state.workerSeparateAtEnd = !state.workerSeparateAtEnd; render(); pushCloud(); } }
+  function toggleWorkerSettled() { if (!VIEW_ONLY) { state.workerSettled = !state.workerSettled; render(); pushCloud(); } }
+  function toggleVilla(idx) { if (!VIEW_ONLY) { state.villas[idx].paid = !state.villas[idx].paid; render(); pushCloud(); } }
+  function delVilla(idx) { if (!VIEW_ONLY) { state.villas.splice(idx, 1); render(); pushCloud(); } }
   function addVilla() {
     if (VIEW_ONLY) return;
     var name = prompt("اسم الفيلا:");
     if (!name) return;
-    var amt = Number(prompt("المبلغ بالجنيه:", "1200"));
+    var amt = Number(prompt("قيمة الاشتراك الشهري بالجنيه:", "1200"));
     if (!amt || amt <= 0) return;
     state.villas.push({ id: "v" + Date.now(), name: name, amount: amt, paid: false });
-    render(); pushCloud();
-  }
-  function chgAbs(who, delta) {
-    if (VIEW_ONLY) return;
-    var cur = Number(state.absences[who] || 0) + delta;
-    if (cur < 0) cur = 0;
-    if (cur > 4) cur = 4;
-    state.absences[who] = cur;
     render(); pushCloud();
   }
   function addTx() {
@@ -532,29 +580,23 @@
     var type = document.getElementById("txType").value;
     var amt = Number(document.getElementById("txAmount").value);
     var note = document.getElementById("txNote").value;
-    if (!amt || amt <= 0) { alert("اكتب مبلغ صحيح"); return; }
+    if (!amt || amt <= 0) { alert("يرجى إدخال مبلغ صحيح"); return; }
     state.transactions.unshift({ type: type, amount: amt, note: note });
     document.getElementById("txAmount").value = "";
     document.getElementById("txNote").value = "";
     render(); pushCloud();
   }
-  function delTx(idx) {
-    if (VIEW_ONLY) return;
-    state.transactions.splice(idx, 1);
-    render(); pushCloud();
-  }
+  function delTx(idx) { if (!VIEW_ONLY) { state.transactions.splice(idx, 1); render(); pushCloud(); } }
   function openDeliver() {
     if (VIEW_ONLY) return;
     document.getElementById("delDate").value = new Date().toISOString().slice(0, 10);
     document.getElementById("delModal").classList.add("open");
   }
-  function closeDeliver() {
-    document.getElementById("delModal").classList.remove("open");
-  }
+  function closeDeliver() { document.getElementById("delModal").classList.remove("open"); }
   function saveDeliver() {
     if (VIEW_ONLY) return;
     var amt = Number(document.getElementById("delAmount").value);
-    if (!amt || amt <= 0) { alert("اكتب مبلغ صحيح"); return; }
+    if (!amt || amt <= 0) { alert("يرجى إدخال مبلغ صحيح"); return; }
     state.khamisDeliveries.unshift({
       amount: amt,
       date: document.getElementById("delDate").value,
@@ -564,63 +606,47 @@
     document.getElementById("delNote").value = "";
     closeDeliver(); render(); pushCloud();
   }
-  function delDeliver(idx) {
-    if (VIEW_ONLY) return;
-    state.khamisDeliveries.splice(idx, 1);
-    render(); pushCloud();
-  }
+  function delDeliver(idx) { if (!VIEW_ONLY) { state.khamisDeliveries.splice(idx, 1); render(); pushCloud(); } }
   function showTab(t) {
     document.getElementById("secVillas").style.display = t === "villas" ? "block" : "none";
     document.getElementById("secFin").style.display = t === "fin" ? "block" : "none";
     document.getElementById("tVillas").className = "tab" + (t === "villas" ? " active" : "");
     document.getElementById("tFin").className = "tab" + (t === "fin" ? " active" : "");
   }
-  function openShareModal() {
-    document.getElementById("khamisLinkBox").innerText = getKhamisUrl();
-    document.getElementById("shareModal").classList.add("open");
-  }
-  function closeShareModal() {
-    document.getElementById("shareModal").classList.remove("open");
-  }
+  function openShareModal() { document.getElementById("khamisLinkBox").innerText = getKhamisUrl(); document.getElementById("shareModal").classList.add("open"); }
+  function closeShareModal() { document.getElementById("shareModal").classList.remove("open"); }
   function copyShareLink() {
     var link = getKhamisUrl();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(link).then(function() {
-        alert("تم نسخ لينك خميس ✓");
-      }).catch(function() {
-        prompt("انسخ اللينك:", link);
-      });
-    } else {
-      prompt("انسخ اللينك:", link);
-    }
+      navigator.clipboard.writeText(link).then(function() { alert("تم نسخ الرابط"); }).catch(function() { prompt("انسخ الرابط:", link); });
+    } else { prompt("انسخ الرابط:", link); }
   }
   function openShareWhatsApp() {
-    var link = getKhamisUrl();
-    var txt = encodeURIComponent("لينك متابعة حسابات اللاندسكيب (مشاهدة فقط):\n" + link);
+    var txt = encodeURIComponent("كشف حسابات اللاندسكيب (عرض فقط):\n" + getKhamisUrl());
     window.open("https://wa.me/?text=" + txt, "_blank");
+  }
+  function formatDatesText(who) {
+    var arr = (state.absenceLogs && state.absenceLogs[who]) || [];
+    if (!arr.length) return "";
+    var dates = arr.map(function(x) { return x.date || "يوم"; }).join("، ");
+    return " [" + dates + "]";
   }
   function copyWhatsapp() {
     var c = calc();
     var msg = "*تقرير حسابات اللاندسكيب*\n"
       + "التحصيل: " + fmt(c.col) + " / " + fmt(c.exp) + " ج\n"
-      + "العامل (منفصل): " + fmt(c.wNet) + " ج (غياب " + c.wAbs + "/4)" + (state.workerSettled ? " - تم التصفية" : "") + "\n"
-      + "محمد خالد (60%): " + fmt(c.kNet) + " ج (غياب " + c.kAbs + "/4)\n"
-      + "محمد خميس (40%): " + (c.mNet < 0 ? "زيادة " : "الباقي ") + fmt(Math.abs(c.mNet)) + " ج (مُسلّم " + fmt(c.mDel) + " ج)";
+      + "بند العامل: " + fmt(c.wNet) + " ج (غياب " + c.wAbs + "/4" + formatDatesText("worker") + ")" + (state.workerSettled ? " — مُصفّى" : "") + "\n"
+      + "م/ محمد خالد (60%): " + fmt(c.kNet) + " ج (غياب " + c.kAbs + "/4" + formatDatesText("khaled") + ")\n"
+      + "محمد خميس (40%): " + (c.mNet < 0 ? "فائض " : "متبقي ") + fmt(Math.abs(c.mNet)) + " ج (مُسلّم " + fmt(c.mDel) + " ج • غياب " + c.mAbs + "/4" + formatDatesText("khamis") + ")";
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(function() {
-        alert("تم نسخ تقرير واتساب ✓");
-      }).catch(function() {
-        prompt("انسخ التقرير لواتساب:", msg);
-      });
-    } else {
-      prompt("انسخ التقرير لواتساب:", msg);
-    }
+      navigator.clipboard.writeText(msg).then(function() { alert("تم نسخ التقرير"); }).catch(function() { prompt("انسخ التقرير:", msg); });
+    } else { prompt("انسخ التقرير:", msg); }
   }
   function resetMonth() {
     if (VIEW_ONLY) return;
-    if (!confirm("تصفير الشهر الحالي والاحتفاظ بالفيلل؟")) return;
+    if (!confirm("تصفير بيانات الشهر الحالي مع الإبقاء على قائمة الفيلل؟")) return;
     for (var i = 0; i < state.villas.length; i++) state.villas[i].paid = false;
-    state.absences = { khaled: 0, khamis: 0, worker: 0 };
+    state.absenceLogs = { khaled: [], khamis: [], worker: [] };
     state.transactions = [];
     state.khamisDeliveries = [];
     state.workerSettled = false;
